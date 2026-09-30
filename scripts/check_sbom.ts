@@ -7,7 +7,7 @@ import { program } from 'commander';
 import { execSync } from 'child_process';
 
 function main() {
-  program.option('-d, --dir <string>', 'Path to target extension root');
+  program.requiredOption('-d, --dir <string>', 'Path to target extension root');
   program.parse(process.argv);
   const options = program.opts();
   const extensionRoot = path.resolve(__dirname, '../');

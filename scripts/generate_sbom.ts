@@ -27,15 +27,16 @@ function removeNpmToolEntry(sbomFile: string) {
 
 function main() {
   program.option('-o, --output <string>', 'Path to output file');
-  program.option('-d, --dir <string>', 'Path to target extension root');
+  program.requiredOption('-d, --dir <string>', 'Path to target extension root');
   program.parse(process.argv);
   const options = program.opts();
-  const outputFile = options.output as string;
-  const targetExtensionRoot = options.dir as string;
-  const sbomFile =
-    outputFile && outputFile !== ''
-      ? path.resolve(outputFile)
-      : path.resolve(targetExtensionRoot, 'sbom.cdx.json');
+  const outputFile = options.output as string | undefined;
+  // --dir is relative to the repository root, or absolute.
+  const repoRoot = path.resolve(__dirname, '../');
+  const targetExtensionRoot = path.resolve(repoRoot, options.dir as string);
+  const sbomFile = outputFile
+    ? path.resolve(outputFile)
+    : path.resolve(targetExtensionRoot, 'sbom.cdx.json');
 
   console.log('Generating SBOM...');
   const args = [
@@ -46,6 +47,9 @@ function main() {
     '--output-format JSON',
     `--output-file "${sbomFile}"`
   ];
+  // npx (npm >= 9) walks up parent directories looking for node_modules/.bin,
+  // so the root-pinned cyclonedx-npm is found although cwd is the extension
+  // root. --no makes it fail instead of fetching "latest" from the registry.
   execSync(`npx --no -- cyclonedx-npm ${args.join(' ')}`, {
     cwd: targetExtensionRoot,
     stdio: 'inherit'
