@@ -8,13 +8,23 @@
 Item {
     property bool lightMode: Application.styleHints.colorScheme === Qt.Light
 //                           ^^^^^^^^^^^ entity.name.type.qml
+//                           ^^^^^^^^^^^ meta.doc.type.Application.qml
 //                                      ^ - entity.name.type.qml
+//                                      ^ - meta.doc.type.Application.qml
 //                                       ^^^^^^^^^^ - entity.name.type.qml
+//                                       ^^^^^^^^^^ meta.doc.property.Application.styleHints.qml
+//                                                  ^ - meta.doc.type.Application.qml
+//                                                   ^^^^^^^^^^^ - meta.doc.property.colorScheme.qml
 //                                                                  ^^ support.class.qt.qml
 //                                                                     ^^^^^ support.constant.qt.qml
     x: Utils.format(1)
 //     ^^^^^ entity.name.type.qml
+//     ^^^^^ meta.doc.type.Utils.qml
 //           ^^^^^^ entity.name.function.js
+//           ^^^^^^ - meta.doc.property.format.qml
+    y: Screen.width
+//     ^^^^^^ meta.doc.type.Screen.qml
+//            ^^^^^ meta.doc.property.Screen.width.qml
 }
 
 //------------------------------------------------------------------------------
