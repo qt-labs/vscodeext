@@ -8,13 +8,34 @@
 Label {
     horizontalAlignment: Text.AlignHCenter
 //                       ^^^^ entity.name.type.qml
+//                       ^^^^ meta.doc.type.Text.qml
 //                           ^ punctuation.accessor.qml
+//                           ^ - meta.doc.type.Text.qml
 //                            ^^^^^^^^^^^^ variable.other.enummember.qml
+//                            ^^^^^^^^^^^^ meta.doc.type.Text.qml
+//                            ^^^^^^^^^^^^ meta.doc.member.AlignHCenter.qml
     wrapMode: Text.Wrap | Image.PreserveAspectFit
 //            ^^^^ entity.name.type.qml
 //                 ^^^^ variable.other.enummember.qml
 //                        ^^^^^ entity.name.type.qml
+//                        ^^^^^ meta.doc.type.Image.qml
 //                              ^^^^^^^^^^^^^^^^^ variable.other.enummember.qml
+//                              ^^^^^^^^^^^^^^^^^ meta.doc.member.PreserveAspectFit.qml
+}
+
+//------------------------------------------------------------------------------
+// documentation scopes: the property an enum value is assigned to
+//------------------------------------------------------------------------------
+Text {
+    verticalAlignment: Text.AlignVCenter
+//                     ^^^^^^^^^^^^^^^^^ meta.doc.binding.verticalAlignment.qml
+//                          ^^^^^^^^^^^^ variable.other.enummember.qml
+    Layout.alignment: Text.AlignVCenter
+//                    ^^^^^^^^^^^^^^^^^ meta.doc.binding.Layout.alignment.qml
+    font { capitalization: Font.AllUppercase }
+//                         ^^^^^^^^^^^^^^^^^ meta.doc.binding.capitalization.qml
+    onClicked: { a = Text.AlignVCenter }
+//                   ^^^^^^^^^^^^^^^^^ - meta.doc.binding.onClicked.qml
 }
 
 //------------------------------------------------------------------------------
