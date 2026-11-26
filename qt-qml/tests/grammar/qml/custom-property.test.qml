@@ -301,6 +301,39 @@ PropertyAnimation {
 }
 
 //------------------------------------------------------------------------------
+// documentation scopes: property types
+//------------------------------------------------------------------------------
+Item {
+    property bool lightMode: true
+//           ^^^^ meta.doc.type.bool.qml
+//                ^^^^^^^^^ - meta.doc.type.bool.qml
+    property color dark: "#262626"
+//           ^^^^^ meta.doc.type.color.qml
+    property list<T.Item> items
+//           ^^^^ meta.doc.type.list.qml
+//                ^^^^^^ meta.doc.type.T.Item.qml
+    property Item content
+//           ^^^^ meta.doc.type.Item.qml
+    property alias text: _text.text
+//           ^^^^^ - meta.doc.type.alias.qml
+}
+
+//------------------------------------------------------------------------------
+// documentation scopes: the property a value is assigned to
+//------------------------------------------------------------------------------
+Item {
+    property bool lightMode: Application.styleHints.colorScheme === Qt.Light
+//                           ^^^^^^^^^^^^^^^^^^^^^^ meta.doc.binding.lightMode.qml
+//                           ^^^^^^^^^^^^^^^^^^^^^^ meta.embedded.expression.qml
+//                           ^^^^^^^^^^^^^^^^^^^^^^ - meta.doc.binding..qml
+    readonly property int cap : Font.AllUppercase
+//                              ^^^^^^^^^^^^^^^^^ meta.doc.binding.cap.qml
+//                              ^^^^^^^^^^^^^^^^^ - meta.doc.binding..qml
+    property list<Item> items
+//                      ^^^^^ - meta.doc.binding.items.qml
+}
+
+//------------------------------------------------------------------------------
 // end of file: every object above is closed
 //------------------------------------------------------------------------------
 // end

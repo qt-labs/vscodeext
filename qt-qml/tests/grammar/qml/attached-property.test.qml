@@ -45,11 +45,16 @@ Rectangle {
 //        ^ - entity.name.type.attached.qml
 //         ^^^^^^^^^ - entity.name.type.attached.qml
 //         ^^^^^^^^^ - punctuation.accessor.qml
+//  ^^^^^^ meta.doc.type.Layout.qml
+//        ^ - meta.doc.type.Layout.qml
+//         ^^^^^^^^^ meta.doc.property.Layout.fillWidth.qml
+//  ^^^^^^ - meta.doc.property.Layout.qml
 //                    ^^^^ meta.embedded.expression.qml
     Layout.margins: 16
 //  ^^^^^^ entity.name.type.attached.qml
 //         ^^^^^^^ entity.other.attribute-name.qml
 //         ^^^^^^^ - entity.name.type.attached.qml
+//         ^^^^^^^ meta.doc.property.Layout.margins.qml
     ListView.delayRemove: {
 //  ^^^^^^^^ entity.name.type.attached.qml
 //          ^ punctuation.accessor.qml
@@ -65,10 +70,12 @@ Rectangle {
 //  ^^^^^^^^^ entity.name.type.attached.qml
 //           ^ punctuation.accessor.qml
 //            ^^^^^^^^^^^ entity.name.function.handler.qml
+//            ^^^^^^^^^^^ meta.doc.signal.Component.completed.qml
     anchors.fill: parent
 //  ^^^^^^^ entity.other.attribute-name.qml
 //  ^^^^^^^ - entity.name.type.attached.qml
 //         ^ punctuation.accessor.qml
+//          ^^^^ - meta.doc.type.anchors.qml
 }
 
 //------------------------------------------------------------------------------

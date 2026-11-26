@@ -178,6 +178,65 @@ Item {
 }
 
 //------------------------------------------------------------------------------
+// type name in the object scope
+//------------------------------------------------------------------------------
+Window {
+// <-------- meta.doc.object.Window.qml
+    Rectangle { width: 100 }
+//              ^^^^^ meta.doc.object.Rectangle.qml
+//              ^^^^^ meta.doc.object.Window.qml
+    width: 100
+//  ^^^^^ meta.doc.object.Window.qml
+//  ^^^^^ - meta.doc.object.Rectangle.qml
+    T.Button { }
+//  ^^^^^^^^^^^^ meta.doc.object.T.Button.qml
+    Behavior on x { }
+//  ^^^^^^^^^^^^^^^^^ meta.doc.object.Behavior.qml
+//              ^ meta.doc.on-target.x.qml
+//              ^ meta.doc.property.x.qml
+//           ^^ - meta.doc.on-target.x.qml
+}
+
+// the brace on the next line
+Window
+// <------ meta.doc.object.Window.qml
+{
+// <- meta.doc.object.Window.qml
+    Rectangle // comment
+//  ^^^^^^^^^^^^^^^^^^^^ meta.doc.object.Rectangle.qml
+    // comment
+//  ^^^^^^^^^^ meta.doc.object.Rectangle.qml
+    {
+//  ^ meta.doc.object.Rectangle.qml
+        width: 100
+//      ^^^^^ meta.doc.object.Rectangle.qml
+//      ^^^^^ meta.doc.object.Window.qml
+    }
+//  ^ meta.doc.object.Rectangle.qml
+    height: 100
+//  ^^^^^^ meta.doc.object.Window.qml
+//  ^^^^^^ - meta.doc.object.Rectangle.qml
+    Behavior on x
+//  ^^^^^^^^^^^^^ meta.doc.object.Behavior.qml
+    {
+        enabled: true
+//      ^^^^^^^ meta.doc.object.Behavior.qml
+    }
+    opacity: 1
+//  ^^^^^^^ - meta.doc.object.Behavior.qml
+}
+// <- meta.doc.object.Window.qml
+
+// the type name alone: the scope ends before the next attribute
+Item {
+    Rectangle
+//  ^^^^^^^^^ meta.doc.type.Rectangle.qml
+    width: 10
+//  ^^^^^ - meta.doc.type.Rectangle.qml
+//  ^^^^^ meta.doc.object.Item.qml
+}
+
+//------------------------------------------------------------------------------
 // end of file: every object above is closed
 //------------------------------------------------------------------------------
 // end

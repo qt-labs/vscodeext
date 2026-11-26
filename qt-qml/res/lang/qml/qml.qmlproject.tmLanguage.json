@@ -66,7 +66,7 @@
           "match": "\\b([A-Z][\\w\\.]*)(?:\\s+(\\d+(?:\\.\\d+)?))?",
           "captures": {
             "1": {
-              "name": "entity.name.namespace.qml"
+              "name": "entity.name.namespace.qml meta.doc.module.$1.qml"
             },
             "2": {
               "name": "constant.numeric.version.qml"
@@ -109,10 +109,11 @@
       ]
     },
     "object-type-only": {
+      "name": "meta.doc.object.$1.qml",
       "begin": "\\b([A-Z][\\w\\.]*)(?=\\s*(?:\\/\\/.*|\\/\\*.*)?$)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.object.qml"
+          "name": "entity.name.type.object.qml meta.doc.type.$1.qml"
         }
       },
       "end": "(?<=\\})|(?=[^\\s{/])",
@@ -146,11 +147,11 @@
       ]
     },
     "object-declaration": {
-      "name": "meta.object.qml",
+      "name": "meta.object.qml meta.doc.object.$1.qml",
       "begin": "\\b([A-Z][\\w\\.]*)\\s*(\\{)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.object.qml"
+          "name": "entity.name.type.object.qml meta.doc.type.$1.qml"
         },
         "2": {
           "name": "punctuation.definition.block.qml"
@@ -346,18 +347,59 @@
       ]
     },
     "property-declaration": {
-      "name": "meta.property.qml",
-      "begin": "(?=\\b(?:(?:default|readonly|required|final|virtual|override)\\s+)*property\\s+[\\w\\.])",
-      "end": "(?<=[;}\\]])|$|(?=\\})|(?=\\s*(?:\\/\\/|\\/\\*))",
       "patterns": [
         {
-          "include": "#prop-custom"
+          "name": "meta.property.qml meta.doc.binding.$1.qml",
+          "begin": "(?=\\b(?:(?:default|readonly|required|final|virtual|override)\\s+)*property\\s+[\\w\\.]+(?:<[\\w\\.]+>)?\\s+(\\w+)\\s*:)",
+          "end": "(?<=[;}\\]])|$|(?=\\})|(?=\\s*(?:\\/\\/|\\/\\*))",
+          "patterns": [
+            {
+              "include": "#prop-custom"
+            },
+            {
+              "include": "#attr-general"
+            },
+            {
+              "include": "#prop-value-expr"
+            },
+            {
+              "include": "#semicolon"
+            }
+          ]
         },
         {
-          "include": "#attr-general"
-        },
+          "name": "meta.property.qml",
+          "begin": "(?=\\b(?:(?:default|readonly|required|final|virtual|override)\\s+)*property\\s+[\\w\\.])",
+          "end": "(?<=[;}\\]])|$|(?=\\})|(?=\\s*(?:\\/\\/|\\/\\*))",
+          "patterns": [
+            {
+              "include": "#prop-custom"
+            },
+            {
+              "include": "#attr-general"
+            },
+            {
+              "include": "#prop-value-expr"
+            },
+            {
+              "include": "#semicolon"
+            }
+          ]
+        }
+      ]
+    },
+    "prop-value-expr": {
+      "begin": "\\s*:\\s*(?=[^\\s]|$)",
+      "end": "(;)|(?<=[^|&+\\-*%^=<>!?:,.~(\\[{\\s])(?=\\s*(?:$|\\/\\/))|(?=\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.terminator.statement.qml"
+        }
+      },
+      "contentName": "meta.embedded.expression.qml",
+      "patterns": [
         {
-          "include": "#semicolon"
+          "include": "source.js"
         }
       ]
     },
@@ -423,7 +465,7 @@
           "match": "\\balias\\b"
         },
         {
-          "name": "storage.type.primitive.qml",
+          "name": "storage.type.primitive.qml meta.doc.type.$0.qml",
           "match": "\\b(?:bool|double|enumeration|int|list|real|string|url|var|variant|date|color|font|matrix4x4|point|quaternion|rect|size|vector2d|vector3d|vector4d)\\b(?!\\.)"
         },
         {
@@ -435,7 +477,7 @@
           "match": ">"
         },
         {
-          "name": "entity.name.type.qml",
+          "name": "entity.name.type.qml meta.doc.type.$0.qml",
           "match": "[\\w\\.]+"
         }
       ]
@@ -451,17 +493,17 @@
       ]
     },
     "on-prop": {
-      "name": "meta.object.qml",
+      "name": "meta.object.qml meta.doc.object.$1.qml",
       "begin": "\\b([A-Z][\\w\\.]*)\\s+(on)\\s+([\\w\\.]+)\\s*(\\{)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.object.qml"
+          "name": "entity.name.type.object.qml meta.doc.type.$1.qml"
         },
         "2": {
           "name": "keyword.other.on.qml"
         },
         "3": {
-          "name": "entity.other.attribute-name.qml"
+          "name": "entity.other.attribute-name.qml meta.doc.on-target.$3.qml meta.doc.property.$3.qml"
         },
         "4": {
           "name": "punctuation.definition.block.qml"
@@ -480,16 +522,17 @@
       ]
     },
     "on-prop-type-only": {
+      "name": "meta.doc.object.$1.qml",
       "begin": "\\b([A-Z][\\w\\.]*)\\s+(on)\\s+([\\w\\.]+)(?=\\s*(?:\\/\\/.*|\\/\\*.*)?$)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.object.qml"
+          "name": "entity.name.type.object.qml meta.doc.type.$1.qml"
         },
         "2": {
           "name": "keyword.other.on.qml"
         },
         "3": {
-          "name": "entity.other.attribute-name.qml"
+          "name": "entity.other.attribute-name.qml meta.doc.on-target.$3.qml meta.doc.property.$3.qml"
         }
       },
       "end": "(?<=\\})|(?=[^\\s{/])",
@@ -521,10 +564,11 @@
       ]
     },
     "attr-group-notation": {
+      "name": "meta.doc.group.$1.qml",
       "begin": "\\b(\\w*)\\s*(\\{)",
       "beginCaptures": {
         "1": {
-          "name": "entity.other.attribute-name.qml"
+          "name": "entity.other.attribute-name.qml meta.doc.property.$1.qml"
         },
         "2": {
           "name": "punctuation.definition.block.qml"
@@ -638,7 +682,7 @@
           ]
         },
         "attr-expr": {
-          "begin": "\\b([\\w\\.]*)\\s*:\\s*(?=[^\\s]|$)",
+          "begin": "\\b([\\w\\.]+)\\s*:\\s*(?=[^\\s]|$)",
           "beginCaptures": {
             "1": {
               "name": "entity.other.attribute-name.qml",
@@ -658,7 +702,7 @@
               "name": "punctuation.terminator.statement.qml"
             }
           },
-          "contentName": "meta.embedded.expression.qml",
+          "contentName": "meta.embedded.expression.qml meta.doc.binding.$1.qml",
           "patterns": [
             {
               "include": "source.js"
@@ -668,21 +712,54 @@
       }
     },
     "handler-name": {
-      "name": "entity.name.function.handler.qml",
+      "name": "entity.name.function.handler.qml meta.doc.signal.${1:/downcase}$2.qml",
       "match": "\\bon([A-Z])(\\w*)"
+    },
+    "member-name": {
+      "match": "\\b(?!on[A-Z])([_a-zA-Z]\\w*)\\b",
+      "name": "meta.doc.property.$1.qml"
     },
     "attr-name-parts": {
       "patterns": [
         {
-          "match": "\\b([A-Z]\\w*)(\\.)([_a-zA-Z]\\w*)",
+          "match": "\\b([A-Z]\\w*)(\\.)(on([A-Z])(\\w*))\\b",
           "captures": {
             "1": {
-              "name": "entity.name.type.attached.qml"
+              "name": "entity.name.type.attached.qml meta.doc.type.$1.qml"
             },
             "2": {
               "name": "punctuation.accessor.qml"
             },
             "3": {
+              "name": "entity.name.function.handler.qml meta.doc.signal.$1.${4:/downcase}$5.qml"
+            }
+          }
+        },
+        {
+          "match": "\\b([A-Z]\\w*)(\\.)([_a-zA-Z]\\w*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.attached.qml meta.doc.type.$1.qml"
+            },
+            "2": {
+              "name": "punctuation.accessor.qml"
+            },
+            "3": {
+              "name": "meta.doc.property.$1.$3.qml"
+            }
+          }
+        },
+        {
+          "match": "\\b([_a-z]\\w*)(\\.)([_a-zA-Z]\\w*)",
+          "captures": {
+            "1": {
+              "name": "meta.doc.property.$1.qml"
+            },
+            "2": {
+              "name": "punctuation.accessor.qml"
+            },
+            "3": {
+              "name": "meta.doc.property.$1.$3.qml",
               "patterns": [
                 {
                   "include": "#handler-name"
@@ -692,19 +769,7 @@
           }
         },
         {
-          "match": "\\b([_a-z]\\w*)(\\.)([_a-zA-Z]\\w*)",
-          "captures": {
-            "2": {
-              "name": "punctuation.accessor.qml"
-            },
-            "3": {
-              "patterns": [
-                {
-                  "include": "#handler-name"
-                }
-              ]
-            }
-          }
+          "include": "#member-name"
         },
         {
           "match": "\\.",
