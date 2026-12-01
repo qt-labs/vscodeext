@@ -1,14 +1,9 @@
 // Copyright (C) 2024 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import {
-  languages,
-  workspace,
-  TextDocument,
-  ExtensionContext
-} from 'vscode';
+import { languages, ExtensionContext } from 'vscode';
 
-import { createTmInfra } from '@/textmate/infra';
+import { TmContext } from '@/textmate/context';
 import { QmlHoverProvider } from './qml/hover-provider';
 import { QtRegexHoverProvider } from './regex-hover';
 
@@ -20,19 +15,14 @@ export function registerQtDocsHoverProviders(context: ExtensionContext) {
     { language: 'python' }
   ];
 
-  const textmate = createTmInfra(context);
+  const textmate = new TmContext(context);
   const add = languages.registerHoverProvider;
 
   context.subscriptions.push(
     add([{ language: 'qml' }], new QmlHoverProvider(textmate)),
     add([{ language: 'cmake' }], new QtRegexHoverProvider(QtCMakePattern)),
     add(generalSelector, new QtRegexHoverProvider(QtGeneralPatternsMerged)),
-  );
-
-  context.subscriptions.push(
-    workspace.onDidCloseTextDocument((doc: TextDocument) => {
-      textmate.cache.release(doc);
-    })
+    textmate
   );
 }
 

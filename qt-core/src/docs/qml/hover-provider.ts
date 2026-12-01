@@ -3,7 +3,7 @@
 
 import { Position, TextDocument, HoverProvider } from 'vscode';
 
-import { type TmInfra } from '@/textmate/infra';
+import { type TmContext } from '@/textmate/context';
 import { TmScopesFinder } from '@/textmate/scopes-finder';
 import { createMarkdownHover } from '@/docs/utils';
 import { identifyQmlDocTopic, type QmlDocTopic } from './doc-topic';
@@ -15,7 +15,7 @@ import { identifyQmlDocTopic, type QmlDocTopic } from './doc-topic';
 export class QmlHoverProvider implements HoverProvider {
   private readonly _scopesFinder: TmScopesFinder;
 
-  constructor(tm: TmInfra) {
+  constructor(tm: TmContext) {
     this._scopesFinder = new TmScopesFinder(tm, 'source.qml');
   }
 

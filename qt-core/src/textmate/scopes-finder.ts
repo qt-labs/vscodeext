@@ -3,24 +3,24 @@
 
 import { Position, TextDocument } from 'vscode';
 
-import { TmInfra } from './infra';
+import { TmContext } from './context';
 
 export class TmScopesFinder {
   constructor(
-    private readonly _tm: TmInfra,
+    private readonly _tm: TmContext,
     private readonly _scopeName: string
   ) {}
 
   public async find(doc: TextDocument, pos: Position) {
-    const g = await this._tm.registry.grammarOf(this._scopeName);
+    const g = await this._tm.grammarOf(this._scopeName);
     if (!g) {
       console.log(`No TextMate grammar for ${this._scopeName}`);
       return undefined;
     }
 
-    const startState = this._tm.cache.startStateOf(doc, pos.line, g);
+    const prevState = this._tm.startStateOf(doc, pos.line, g);
     const line = doc.lineAt(pos.line).text;
-    const tokens = g.tokenizeLine(line, startState).tokens;
+    const tokens = g.tokenizeLine(line, prevState).tokens;
     const col = pos.character;
 
     for (const token of tokens) {
