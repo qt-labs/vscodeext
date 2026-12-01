@@ -5,12 +5,9 @@ import { Position, TextDocument, HoverProvider } from 'vscode';
 
 import { type TmContext } from '@/textmate/context';
 import { TmScopesFinder } from '@/textmate/scopes-finder';
+import { type OpenDocArgs } from '@/docs/open-doc-command';
 import { createMarkdownHover } from '@/docs/utils';
 import { identifyQmlDocTopic, type QmlDocTopic } from './doc-topic';
-// import {
-//   OpenQmlDocsCommandId,
-//   type OpenQmlDocsArgs
-// } from './open-docs-command';
 
 export class QmlHoverProvider implements HoverProvider {
   private readonly _scopesFinder: TmScopesFinder;
@@ -29,9 +26,10 @@ export class QmlHoverProvider implements HoverProvider {
     return createMarkdownHover({
       command: 'qt-core.openQtHelpFromEditor',
       arg: {
+        language: 'qml',
         topic,
         sourceUri: doc.uri.toString()
-      }, // satisfies OpenQmlDocsArgs,
+      } satisfies OpenDocArgs,
       label: createLinkTextFor(topic),
       prefix: '$(book) Qt help: '
     });

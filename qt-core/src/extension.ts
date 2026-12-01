@@ -15,6 +15,7 @@ import {
 import { CoreAPIImpl } from '@/api';
 import { registerQtDocsHoverProviders } from '@/docs/hover-provider';
 import { registerQtDocsCommands } from '@/docs/online-docs';
+import { registerOpenQtHelpCommand } from '@/docs/open-doc-command';
 import { registerSetRecommendedSettingsCommand } from '@/recommended-settings';
 import {
   checkDefaultQtInsRootPath,
@@ -82,6 +83,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   registerQtDocsCommands(context);
   registerQtDocsHoverProviders(context);
+  registerOpenQtHelpCommand(context);
   registerWebApps(context);
   registerQtFilesSupport(context);
 
