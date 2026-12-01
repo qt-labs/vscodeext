@@ -5,6 +5,8 @@ import * as path from 'path';
 import { exec, execSync } from 'child_process';
 import { program } from 'commander';
 
+import { findExtensionPackage } from './common';
+
 function main() {
   program.option('--profile <string>', 'Profile to install package');
   program.option('--extension <string>', 'Extension to generate package');
@@ -52,27 +54,29 @@ function main() {
   if (profile) {
     profileArg = ` --profile="${profile}"`;
   }
-  const script = path.join(extensionRoot, 'scripts', 'install-ext.ts');
   if (targetExtension === 'all') {
-    const extensions = [
-      'qt-core',
-      'qt-cpp',
-      'qt-qml',
-      'qt-ui',
-      'qt-python',
-      'qt-csharp'
+    const installArgs = (extensions: string[]) =>
+      extensions
+        .map((ext) => {
+          const vsix = findExtensionPackage(path.join(extensionRoot, ext), ext);
+          return `--install-extension "${vsix}"`;
+        })
+        .join(' ');
+    // qt-core goes first in its own call. The others depend on it, and when
+    // it is installed in the same call VS Code may fetch it from the
+    // Marketplace instead, which replaces the local build.
+    const groups = [
+      ['qt-core'],
+      ['qt-cpp', 'qt-qml', 'qt-ui', 'qt-python', 'qt-csharp']
     ];
-    for (const ext of extensions) {
-      const targetRoot = path.join(extensionRoot, ext);
-      execSync(
-        `ts-node ${script} --dir="${targetRoot}" --name="${ext}"${profileArg}`,
-        {
-          cwd: extensionRoot,
-          stdio: 'inherit'
-        }
-      );
+    for (const group of groups) {
+      execSync(`code ${installArgs(group)} --force${profileArg}`, {
+        cwd: extensionRoot,
+        stdio: 'inherit'
+      });
     }
   } else {
+    const script = path.join(extensionRoot, 'scripts', 'install-ext.ts');
     execSync(
       `ts-node ${script} --dir="${targetExtensionRoot}" --name="${targetExtension}"${profileArg}`,
       {
