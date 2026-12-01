@@ -26,7 +26,10 @@ function main() {
       stdio: 'inherit'
     });
   }
-  execSync(`npm run ci:${targetExtension}`, {
+  // The root packages are already installed, otherwise this script could not
+  // run, and qt-lib is installed above. Only the extensions are left.
+  const ciTarget = targetExtension === 'all' ? 'extensions' : targetExtension;
+  execSync(`npm run ci:${ciTarget}`, {
     cwd: extensionRoot,
     stdio: 'inherit'
   });
