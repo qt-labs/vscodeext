@@ -1,0 +1,59 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+
+import { Position, TextDocument, HoverProvider } from 'vscode';
+
+import { type TmInfra } from '@/textmate/infra';
+import { TmScopesFinder } from '@/textmate/scopes-finder';
+import { createMarkdownHover } from '@/docs/utils';
+import { identifyQmlDocTopic, type QmlDocTopic } from './doc-topic';
+// import {
+//   OpenQmlDocsCommandId,
+//   type OpenQmlDocsArgs
+// } from './open-docs-command';
+
+export class QmlHoverProvider implements HoverProvider {
+  private readonly _scopesFinder: TmScopesFinder;
+
+  constructor(tm: TmInfra) {
+    this._scopesFinder = new TmScopesFinder(tm, 'source.qml');
+  }
+
+  async provideHover(doc: TextDocument, pos: Position) {
+    const scopes = (await this._scopesFinder.find(doc, pos)) ?? [];
+    const topic = identifyQmlDocTopic(scopes);
+    if (!topic) {
+      return undefined;
+    }
+
+    return createMarkdownHover({
+      command: 'qt-core.openQtHelpFromEditor',
+      arg: {
+        topic,
+        sourceUri: doc.uri.toString()
+      }, // satisfies OpenQmlDocsArgs,
+      label: createLinkTextFor(topic),
+      prefix: '$(book) Qt help: '
+    });
+  }
+}
+
+// helpers
+function createLinkTextFor(topic: QmlDocTopic) {
+  switch (topic.kind) {
+    case 'module':
+      return `${topic.moduleName} QML module`;
+
+    case 'qt-enum':
+      return `Qt.${topic.valueName}`;
+
+    case 'type':
+      return `${topic.typeName} QML type`;
+
+    case 'attribute': {
+      const signal = topic.signalHandler ? ' signal' : '';
+      const attached = topic.attached ? ' (attached)' : '';
+      return `${topic.typeName}.${topic.attributeName}${signal}${attached}`;
+    }
+  }
+}

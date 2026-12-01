@@ -13,7 +13,7 @@ import {
   createColorProvider
 } from 'qt-lib';
 import { CoreAPIImpl } from '@/api';
-import { registerQtDocsHoverProvider } from '@/docs/hover-provider';
+import { registerQtDocsHoverProviders } from '@/docs/hover-provider';
 import { registerQtDocsCommands } from '@/docs/online-docs';
 import { registerSetRecommendedSettingsCommand } from '@/recommended-settings';
 import {
@@ -81,7 +81,7 @@ export async function activate(context: vscode.ExtensionContext) {
   );
 
   registerQtDocsCommands(context);
-  registerQtDocsHoverProvider(context);
+  registerQtDocsHoverProviders(context);
   registerWebApps(context);
   registerQtFilesSupport(context);
 
