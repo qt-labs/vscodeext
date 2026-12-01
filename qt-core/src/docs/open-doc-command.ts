@@ -1,22 +1,15 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-// import _ from 'lodash';
 import {
   commands,
+  Uri,
   ExtensionContext
 } from 'vscode';
 
 import { createWrappedLogger } from 'qt-lib';
-// import { type OpenOptions } from '@/webview/shared/doc-viewer';
-// import { type DocRootInfo } from '@/webview/shared/qt-help';
 import { type QmlDocTopic, isQmlDocTopic } from '@/docs/qml/doc-topic';
-// import { type QtHelpDataManager } from '@/webview/qt-help/data/data-manager';
-// import {
-//   findDocTargetForUri,
-//   pickDocRoot
-// } from '@/webview/qt-help/data/doc-version';
-// import { resolveQmlDocUri } from './doc-resolver';
+import { findCurrentQtVersion } from './resolver';
 
 export interface OpenDocArgs {
   language: 'qml'
@@ -43,7 +36,10 @@ function onOpenQtHelpFromEditor(arg: unknown) {
     return;
   }
 
+  const version = findCurrentQtVersion(Uri.parse(arg.sourceUri));
+
   console.log(arg);
+  console.log(version);
 
   // for (const info of candidateDocRoots(data, Uri.parse(arg.sourceUri))) {
   //   const uri = await data.useDocRoot(info, (root) =>
