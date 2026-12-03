@@ -6,6 +6,7 @@ import * as path from 'path';
 import { Database, SqlJsStatic, ParamsObject } from 'sql.js';
 
 import { IndexEntry, TocEntry } from '@/webview/shared/qt-help';
+import { getSqlJs } from './sql';
 
 export class QchReader {
   private readonly _db: Database;
@@ -20,7 +21,8 @@ export class QchReader {
     this._db.run(SqlQueries.createIndexDetailView);
   }
 
-  public static open(sql: SqlJsStatic, qchPath: string) {
+  public static async open(qchPath: string) {
+    const sql = await getSqlJs();
     return new QchReader(sql, qchPath);
   }
 

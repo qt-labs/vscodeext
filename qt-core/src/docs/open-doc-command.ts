@@ -10,7 +10,6 @@ import { openDocViewer } from '@/webview/doc-viewer/controller';
 import { type QmlDocTopic, isQmlDocTopic } from '@/docs/qml/doc-topic';
 
 import { createWrappedLogger } from 'qt-lib';
-import { getSqlJs } from './qch/sql';
 import { QchLibrary } from './qch/qch-library';
 
 export interface OpenDocArgs {
@@ -41,8 +40,7 @@ export function registerOpenQtHelpCommand(context: ExtensionContext) {
 
       // TODO: do not load .qch files repeatedly
       // TODO: fetch library from somewhere else
-      const lib = new QchLibrary(await getSqlJs());
-      lib.build(arg.qt.docsDir);
+      const lib = await QchLibrary.open(arg.qt.docsDir);
 
       const absPath = findDocPathAbs(lib, arg);
       if (absPath) {

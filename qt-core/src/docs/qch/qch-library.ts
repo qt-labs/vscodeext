@@ -3,17 +3,22 @@
 
 import { fsDir } from '@/fs-utils';
 import { QchReader } from '@/docs/qch/qch-reader';
-import { ParamsObject, SqlJsStatic } from 'sql.js';
+import { ParamsObject } from 'sql.js';
 
 export class QchLibrary {
-  private _readers: QchReader[] = [];
+  private constructor(private readonly _readers: QchReader[]) {}
 
-  constructor(private readonly _sql: SqlJsStatic) {}
+  public static async open(rootDir: string) {
+    const files = fsDir(rootDir).findFiles('*.qch');
+    const results = await Promise.allSettled(
+      files.map(async (f) => QchReader.open(f))
+    )
 
-  public build(rootDir: string) {
-    this._readers = fsDir(rootDir)
-      .findFiles('*.qch')
-      .map((filePath) => QchReader.open(this._sql, filePath));
+    const readers = results.flatMap((r) => {
+      return (r.status === 'fulfilled') ? [r.value] : []
+    });
+
+    return new QchLibrary(readers);
   }
 
   public lookupIndex(name: string, fileNameLike?: string, anchor?: string) {

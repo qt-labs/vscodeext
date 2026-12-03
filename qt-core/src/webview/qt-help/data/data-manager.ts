@@ -12,7 +12,6 @@ import {
 } from '@/installation-root';
 import { fsDir, fsFile } from '@/fs-utils';
 import { DocRootInfo } from '@/webview/shared/qt-help';
-import { getSqlJs } from '@/docs/qch/sql';
 import { QchReader } from '@/docs/qch/qch-reader';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
@@ -43,7 +42,7 @@ export class QtHelpDataManager {
     }
 
     this._selectedPackage = p;
-    void this._rebuild(p.fsPath);
+    this._rebuild(p.fsPath);
   }
 
   public getHomeUri() {
@@ -76,12 +75,11 @@ export class QtHelpDataManager {
     return Promise.resolve(results);
   }
 
-  private async _rebuild(docRootDir: string) {
-    const qchFiles = fsDir(docRootDir).findFiles('*.qch');
-    const sqlJs = await getSqlJs();
-
+  private _rebuild(docRootDir: string) {
     this._readersPromise = Promise.all(
-      qchFiles.map((filePath) => QchReader.open(sqlJs, filePath))
+      fsDir(docRootDir)
+        .findFiles('*.qch')
+        .map(async (filePath) => await QchReader.open(filePath))
     );
 
     this._fullTextIndexBuild = this._fullTextIndex.build(docRootDir);
