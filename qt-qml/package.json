@@ -123,11 +123,6 @@
           "light": "res/icons/stop-light.svg",
           "dark": "res/icons/stop-dark.svg"
         }
-      },
-      {
-        "command": "qt-qml.downloadQmlTraceViewer",
-        "title": "%qt-qml.command.downloadQmlTraceViewer.title%",
-        "category": "Qt"
       }
     ],
     "menus": {
@@ -357,12 +352,6 @@
           },
           "default": [],
           "description": "Extra command line arguments to pass to the application when starting QML Profiler",
-          "scope": "machine-overridable"
-        },
-        "qt-qml.profiler.customTraceViewerExePath": {
-          "type": "string",
-          "default": "",
-          "description": "Specify the custom QML trace viewer executable path",
           "scope": "machine-overridable"
         }
       }

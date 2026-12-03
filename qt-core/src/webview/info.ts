@@ -39,6 +39,16 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         panelOptions: { retainContextWhenHidden: true }
       };
 
+    case 'qt-profiler':
+      return {
+        appId,
+        title: texts.qtProfiler.tabText,
+        viewType: 'ViewTypeQtProfiler',
+        viewColumn,
+        iconPathPrefix,
+        panelOptions: { retainContextWhenHidden: true }
+      };
+
     case 'doc-viewer':
       return {
         appId,
@@ -86,16 +96,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         viewType: '',
         viewColumn,
         iconPathPrefix: 'res/icons/qt-ui',
-        panelOptions: { retainContextWhenHidden: false }
-      };
-
-    case 'qml-trace':
-      return {
-        appId,
-        title: texts.qmlTrace.tabText,
-        viewType: '',
-        viewColumn,
-        iconPathPrefix,
         panelOptions: { retainContextWhenHidden: false }
       };
 

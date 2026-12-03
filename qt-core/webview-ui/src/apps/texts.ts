@@ -114,42 +114,6 @@ export const qrc = {
   }
 }
 
-export const qmltrace = {
-  buttons: {
-    openTrace: 'Open with QML trace viewer',
-    openTraceAsText: 'Open as text'
-  },
-
-  tooltips: {
-    openConfigDialog: 'Open configuration dialog'
-  },
-
-  configDialog: {
-    title: 'Configuration',
-    saveButton: 'Save',
-    qmlDirsLabel: 'QML lookup directories',
-    qmlDirsLabelHelp: 'Select project source and/or build directories',
-    tooltips: {
-      browse: 'Browse for a directory',
-      workspaces: 'Add workspace folders',
-      clear: 'Clear all entries',
-    }
-  },
-
-  featureNames: [
-    // the first element is a backend key.
-    // the second element is the label for the UI.
-    //
-    // not all features have to be listed here,
-    // only the ones we want to show in the UI with a custom label.
-    ['javascript', 'JavaScript'],
-    ['compiling', 'Compiling'],
-    ['creating', 'Creating'],
-    ['binding', 'Binding'],
-    ['handlingsignal', 'Signal handling']
-  ]
-}
-
 export const exBrowser = {
   empty: {
     title: 'No data available',

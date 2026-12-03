@@ -4,12 +4,12 @@
 export type WebAppId =
   | 'new-item'
   | 'qt-help'
+  | 'qt-profiler'
   | 'doc-viewer'
   | 'ex-browser'
   | 'welcome-page'
   | 'courses-browser'
   | 'ui-file'
-  | 'qml-trace'
   | 'qrc-editor';
 
 export type OpenInPreference = 'newWindow' | 'addToWorkspace';

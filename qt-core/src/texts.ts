@@ -36,9 +36,8 @@ export const uiFile = {
   tabText: 'UI file'
 };
 
-export const qmlTrace = {
-  tabText: 'QML trace',
-  folderSelectTitle: 'Select directory'
+export const qtProfiler = {
+  tabText: 'Qt Profiler'
 };
 
 export const qrcEditor = {
