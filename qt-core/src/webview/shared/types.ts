@@ -10,7 +10,6 @@ export type WebAppId =
   | 'welcome-page'
   | 'courses-browser'
   | 'ui-file'
-  | 'qml-trace'
   | 'qrc-editor';
 
 export type OpenInPreference = 'newWindow' | 'addToWorkspace';

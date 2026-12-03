@@ -99,16 +99,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         panelOptions: { retainContextWhenHidden: false }
       };
 
-    case 'qml-trace':
-      return {
-        appId,
-        title: texts.qmlTrace.tabText,
-        viewType: '',
-        viewColumn,
-        iconPathPrefix,
-        panelOptions: { retainContextWhenHidden: false }
-      };
-
     case 'qrc-editor':
       return {
         appId,
