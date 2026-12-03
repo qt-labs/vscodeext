@@ -6,29 +6,8 @@ import * as path from 'path';
 import { Uri } from 'vscode';
 
 import { fsFile } from '@/fs-utils';
-import { coreAPI } from '@/extension';
-import { CoreApiAccessor } from '@/core-api/helper';
-import { type QmlDocTopic } from './doc-topic';
-import { QchLibrary } from './qch-library';
-
-export function findCurrentQtFor(uri: Uri) {
-  const qtcore = CoreApiAccessor.forUri(coreAPI, uri);
-  const qtworkspace = qtcore?.workspaceFeatures;
-
-  if (qtworkspace?.isCMake) {
-    const qtinfo = qtcore?.selectedQtPaths?.qtInfo;
-    const version = qtinfo?.version;
-    const docsDir = qtinfo?.installDocs; // e.g. /.../Qt/Docs/Qt-6.11.1
-
-    if (version && docsDir) {
-      return { version, docsDir };
-    }
-  }
-
-  // TODO: try fallback to the recent qt version
-
-  return undefined;
-}
+import { type QmlDocTopic } from './topic';
+import { QchLibrary } from '@/docs/qch/library';
 
 export function resolveDocPathAbs(lib: QchLibrary, topic: QmlDocTopic) {
   switch (topic.kind) {

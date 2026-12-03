@@ -12,7 +12,7 @@ import {
 } from '@/installation-root';
 import { fsDir, fsFile } from '@/fs-utils';
 import { DocRootInfo } from '@/webview/shared/qt-help';
-import { QchReader } from '@/docs/qch/qch-reader';
+import { QchReader } from '@/docs/qch/reader';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
 

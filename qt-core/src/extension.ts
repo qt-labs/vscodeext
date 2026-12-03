@@ -13,9 +13,9 @@ import {
   createColorProvider
 } from 'qt-lib';
 import { CoreAPIImpl } from '@/api';
-import { registerQtDocsHoverProviders } from '@/docs/hover-providers';
+import { registerQtDocsHoverProviders } from '@/docs/hovers';
 import { registerQtDocsCommands } from '@/docs/online-docs';
-import { registerOpenQtHelpCommand } from '@/docs/open-doc-command';
+import { registerOpenQtHelpCommand } from '@/docs/viewer-command';
 import { registerSetRecommendedSettingsCommand } from '@/recommended-settings';
 import {
   checkDefaultQtInsRootPath,

@@ -4,7 +4,7 @@
 import { languages, ExtensionContext } from 'vscode';
 
 import { TmContext } from '@/textmate/context';
-import { QmlHoverProvider } from './qml/hover-provider';
+import { QmlHoverProvider } from './qml/hover';
 import { QtRegexHoverProvider } from './regex-hover';
 
 export function registerQtDocsHoverProviders(context: ExtensionContext) {

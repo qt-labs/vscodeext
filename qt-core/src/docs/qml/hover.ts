@@ -5,10 +5,11 @@ import { Position, TextDocument, HoverProvider } from 'vscode';
 
 import { type TmContext } from '@/textmate/context';
 import { TmScopesFinder } from '@/textmate/scopes-finder';
-import { createMarkdownHover } from '@/docs/utils';
-import { QchLibrary } from './qch-library';
-import { resolveDocPathAbs, findCurrentQtFor } from './resolver';
-import { identifyQmlDocTopic, type QmlDocTopic } from './doc-topic';
+import { createMarkdownHover } from '@/docs/hover-markdown';
+import { QchLibrary } from '@/docs/qch/library';
+import { findCurrentQtFor } from '@/docs/local-docs';
+import { resolveDocPathAbs } from './resolver';
+import { identifyQmlDocTopic, type QmlDocTopic } from './topic';
 
 export class QmlHoverProvider implements HoverProvider {
   private readonly _scopesFinder: TmScopesFinder;

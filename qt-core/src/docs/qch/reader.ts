@@ -5,7 +5,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Database, SqlJsStatic, ParamsObject } from 'sql.js';
 
-import { getSqlJs } from './sql';
+import { getSqlJs } from './sqljs';
 import { IndexEntry, TocEntry } from '@/webview/shared/qch-types';
 
 export class QchReader {

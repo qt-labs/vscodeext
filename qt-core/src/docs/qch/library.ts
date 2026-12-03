@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import { fsDir } from '@/fs-utils';
-import { QchReader } from '@/docs/qch/qch-reader';
+import { QchReader } from './reader';
 import { ParamsObject } from 'sql.js';
 
 export class QchLibrary {
