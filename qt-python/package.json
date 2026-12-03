@@ -65,12 +65,12 @@
       {
         "command": "qt-python.installPySide6",
         "title": "%qt-python.command.installPySide6.title%",
-        "category": "Qt-Python"
+        "category": "Qt"
       },
       {
         "command": "qt-python.createUvEnv",
         "title": "%qt-python.command.createUvEnv.title%",
-        "category": "Qt-Python"
+        "category": "Qt"
       }
     ],
     "menus": {
