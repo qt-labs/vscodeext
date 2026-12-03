@@ -18,7 +18,7 @@ export function registerOpenQtHelpCommand(context: ExtensionContext) {
       }
 
       void openDocViewer(Uri.parse(arg), {
-        origin: 'qt-help',
+        origin: 'hover',
         syncPanelTitle: true
       });
     })

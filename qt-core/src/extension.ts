@@ -13,7 +13,7 @@ import {
   createColorProvider
 } from 'qt-lib';
 import { CoreAPIImpl } from '@/api';
-import { registerQtDocsHoverProviders } from '@/docs/hover-provider';
+import { registerQtDocsHoverProviders } from '@/docs/hover-providers';
 import { registerQtDocsCommands } from '@/docs/online-docs';
 import { registerOpenQtHelpCommand } from '@/docs/open-doc-command';
 import { registerSetRecommendedSettingsCommand } from '@/recommended-settings';
