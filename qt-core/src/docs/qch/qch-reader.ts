@@ -71,7 +71,7 @@ export class QchReader {
   private _execSql<T>(
     sql: string,
     params: ParamsObject,
-    rowMapper: (row: ParamsObject) => T | T[],
+    rowMapper: (row: ParamsObject) => T | T[]
   ) {
     const all: T[] = [];
     const statement = this._db.prepare(sql);
@@ -84,7 +84,7 @@ export class QchReader {
       while (statement.step()) {
         const o = statement.getAsObject();
         const mapped = rowMapper(o);
-        all.push(...Array.isArray(mapped) ? mapped : [mapped]);
+        all.push(...(Array.isArray(mapped) ? mapped : [mapped]));
       }
     } finally {
       statement.free();

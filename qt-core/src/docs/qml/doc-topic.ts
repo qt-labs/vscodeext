@@ -44,10 +44,12 @@ export function isQmlDocTopic(x: unknown): x is QmlDocTopic {
 }
 
 export function identifyQmlDocTopic(scopes: string[]) {
-  return identifyModule(scopes)
-    ?? identifyQtEnum(scopes)
-    ?? identifyAttribute(scopes)
-    ?? identifyType(scopes);
+  return (
+    identifyModule(scopes) ??
+    identifyQtEnum(scopes) ??
+    identifyAttribute(scopes) ??
+    identifyType(scopes)
+  );
 }
 
 // identify
@@ -170,7 +172,5 @@ function prefixGroupIfAny(scopes: string[], attr: string) {
     group = groupRegex.exec(scope)?.[1] ?? group;
   }
 
-  return (group === undefined || group === attr)
-    ? attr
-    : `${group}.${attr}`;
+  return group === undefined || group === attr ? attr : `${group}.${attr}`;
 }

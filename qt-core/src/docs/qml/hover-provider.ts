@@ -39,7 +39,7 @@ export class QmlHoverProvider implements HoverProvider {
         uri: doc.uri.toString(),
         word: doc.getText(doc.getWordRangeAtPosition(pos)),
         line: doc.lineAt(pos.line).text
-      },
+      }
     };
 
     return createMarkdownHover({

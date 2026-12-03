@@ -1,11 +1,7 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import {
-  commands,
-  Uri,
-  ExtensionContext
-} from 'vscode';
+import { commands, Uri, ExtensionContext } from 'vscode';
 import _ from 'lodash';
 import * as path from 'path';
 
@@ -24,11 +20,11 @@ export interface OpenDocArgs {
     uri: string;
     word: string;
     line: string;
-  },
+  };
   qt: {
     version: string;
     docsDir: string;
-  }
+  };
 }
 
 const Command = 'qt-core.openQtHelpFromEditor';
@@ -38,9 +34,7 @@ export function registerOpenQtHelpCommand(context: ExtensionContext) {
   context.subscriptions.push(
     commands.registerCommand(Command, async (arg: unknown) => {
       if (!isOpenDocsArgs(arg)) {
-        logger.text('Invalid argument')
-          .data({ cmd: Command, arg })
-          .info();
+        logger.text('Invalid argument').data({ cmd: Command, arg }).info();
 
         return;
       }
@@ -70,10 +64,10 @@ function findDocPathAbs(lib: QchLibrary, args: OpenDocArgs) {
     case 'module': {
       // Not every import has its own module page, as `QtQuick.Controls.Basic`
       // (a style of `QtQuick.Controls`), so fall back to the parent modules.
-      const parts = topic.moduleName.split(".");
+      const parts = topic.moduleName.split('.');
 
       for (let n = parts.length; n > 0; n--) {
-        const name = parts.slice(0, n).join(".");
+        const name = parts.slice(0, n).join('.');
         const e = lib.lookupIndex(name, '%-qmlmodule.html');
         if (e) {
           return path.join(qt.version, e.filePathRel);
@@ -96,8 +90,8 @@ function findDocPathAbs(lib: QchLibrary, args: OpenDocArgs) {
       if (topic.kind === 'type') {
         return typeDocAbs;
       } else {
-        const attr = normalizeAttrName(topic.attributeName)
-        const membersDocAbs = typeDocAbs.replace(/\.html$/, '-members.html')
+        const attr = normalizeAttrName(topic.attributeName);
+        const membersDocAbs = typeDocAbs.replace(/\.html$/, '-members.html');
         return resolveAttrDoc(membersDocAbs, attr)?.toString();
       }
     }
@@ -153,16 +147,18 @@ function isOpenDocsArgs(x: unknown): x is OpenDocArgs {
     return false;
   }
 
-  return isQmlDocTopic(x.topic)
-    && Array.isArray(x.scopes)
-    && x.scopes.every(e => typeof e === 'string')
-    && isValidObject(x.sourceDoc)
-    && typeof x.sourceDoc.uri === 'string'
-    && typeof x.sourceDoc.word === 'string'
-    && typeof x.sourceDoc.line === 'string'
-    && isValidObject(x.qt)
-    && typeof x.qt.version === 'string'
-    && typeof x.qt.docsDir === 'string';
+  return (
+    isQmlDocTopic(x.topic) &&
+    Array.isArray(x.scopes) &&
+    x.scopes.every((e) => typeof e === 'string') &&
+    isValidObject(x.sourceDoc) &&
+    typeof x.sourceDoc.uri === 'string' &&
+    typeof x.sourceDoc.word === 'string' &&
+    typeof x.sourceDoc.line === 'string' &&
+    isValidObject(x.qt) &&
+    typeof x.qt.version === 'string' &&
+    typeof x.qt.docsDir === 'string'
+  );
 }
 
 function isValidObject(x: unknown): x is Record<string, unknown> {

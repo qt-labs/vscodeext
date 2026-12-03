@@ -1,5 +1,5 @@
 // Copyright (C) 2026 The Qt Company Ltd.
-// SPDXLicenseIdentifier: LicenseRefQtCommercial OR LGPL3.0only
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import { fsDir } from '@/fs-utils';
 import { QchReader } from '@/docs/qch/qch-reader';
@@ -16,21 +16,30 @@ export class QchLibrary {
       .map((filePath) => QchReader.open(this._sql, filePath));
   }
 
-  public lookupIndex(name: string, nameLike?: string, anchor?: string) {
-    const table = 'IndexDetailView';
-    const conditions = [
-      'Name = :name',
-      anchor ? `Anchor = '${anchor}'` : '',
-      nameLike ? `FileName LIKE '${nameLike}'` : ''
-    ];
+  public lookupIndex(name: string, fileNameLike?: string, anchor?: string) {
+    const conds: string[] = [];
+    const params: ParamsObject = {};
 
+    function add(cond: string, pname: string, pvalue: string | undefined) {
+      // note, '' is a valid value, e.g.
+      // 'Anchor = ''' means the page itself, not a section
+      if (pvalue !== undefined) {
+        conds.push(cond);
+        params[pname] = pvalue;
+      }
+    }
+
+    add('Name = :name', ':name', name);
+    add('Anchor = :anchor', ':anchor', anchor);
+    add('FileName LIKE :fileNameLike', ':fileNameLike', fileNameLike);
+
+    const table = 'IndexDetailView';
     const query = `
       SELECT *
         FROM ${table}
-        WHERE ${conditions.join(' AND ').trim()}
-        LIMIT 1
+        WHERE ${conds.join(' AND ')}
+      LIMIT 1
     `;
-    const params: ParamsObject = { ':name': name };
 
     for (const r of this._readers) {
       const hit = r.readIndexesFrom(query, params)[0];
@@ -42,7 +51,6 @@ export class QchLibrary {
     return undefined;
   }
 }
-
 
 // export function findQmlDocUri(docRoot: string, topic: QmlDocTopic) {
 //   console.log(docRoot, topic);

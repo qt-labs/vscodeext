@@ -1,12 +1,7 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import {
-  workspace,
-  Disposable,
-  TextDocument,
-  ExtensionContext,
-} from 'vscode';
+import { workspace, Disposable, TextDocument, ExtensionContext } from 'vscode';
 import * as tm from 'vscode-textmate';
 
 import { TmGrammarRegistry } from './grammar-registry';
@@ -19,11 +14,9 @@ export class TmContext implements Disposable {
 
   constructor(context: ExtensionContext) {
     this._registry = new TmGrammarRegistry(context.extensionPath);
-    this._onDocClose = workspace.onDidCloseTextDocument(
-      (doc) => {
-        this._cache.release(doc);
-      }
-    )
+    this._onDocClose = workspace.onDidCloseTextDocument((doc) => {
+      this._cache.release(doc);
+    });
   }
 
   dispose() {

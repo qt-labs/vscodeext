@@ -38,10 +38,7 @@ export class CoreApiAccessor {
   }
 
   // factories
-  static forUri(
-    api: CoreAPI | undefined,
-    uri: Uri
-  ) {
+  static forUri(api: CoreAPI | undefined, uri: Uri) {
     const folder = workspace.getWorkspaceFolder(uri);
     return CoreApiAccessor.forFolder(api, folder);
   }
@@ -88,9 +85,7 @@ class QtInfoHelper {
 }
 
 class QtInfoResultHelper {
-  constructor(
-    private readonly _infoResult: QtInfoResult
-  ) {}
+  constructor(private readonly _infoResult: QtInfoResult) {}
 
   public get info() {
     const i = this._infoResult.info;
@@ -99,8 +94,7 @@ class QtInfoResultHelper {
 }
 
 class QtWorkspaceFeaturesHelper {
-  constructor(private readonly _features: QtWorkspaceFeatures) {
-  }
+  constructor(private readonly _features: QtWorkspaceFeatures) {}
 
   public get isCMake() {
     return !!this._features.projectTypes.cmake;
