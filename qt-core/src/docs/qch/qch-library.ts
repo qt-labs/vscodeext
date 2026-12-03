@@ -6,7 +6,10 @@ import { QchReader } from '@/docs/qch/qch-reader';
 import { ParamsObject } from 'sql.js';
 
 export class QchLibrary {
-  private constructor(private readonly _readers: QchReader[]) {}
+  private constructor(
+    private readonly _rootDir: string,
+    private readonly _readers: QchReader[]
+  ) {}
 
   public static async open(rootDir: string) {
     const files = fsDir(rootDir).findFiles('*.qch');
@@ -18,7 +21,11 @@ export class QchLibrary {
       return (r.status === 'fulfilled') ? [r.value] : []
     });
 
-    return new QchLibrary(readers);
+    return new QchLibrary(rootDir, readers);
+  }
+
+  public get rootDir() {
+    return this._rootDir;
   }
 
   public lookupIndex(name: string, fileNameLike?: string, anchor?: string) {

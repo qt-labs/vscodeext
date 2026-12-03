@@ -62,7 +62,6 @@ function createTmRegistry(extensionPath: string) {
         );
       }
 
-      console.log(`Unknown scope name: ${scopeName}`);
       return Promise.resolve(null);
     },
 
