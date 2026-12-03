@@ -29,14 +29,6 @@ export enum CommandId {
   QrcRunVscodeUiAction,
   QrcRunClipboardAction,
 
-  // qml trace file (.qtd, .qzt)
-  QmlTraceGetConfigs,
-  QmlTraceOpenFileInTextEditor,
-  QmlTraceOpenFileInTraceViewer,
-  QmlTraceSetConfigs,
-  QmlTraceSelectFolder,
-  QmlTraceGetWorkspaceFolders,
-
   // Qt profiler
   QtProfilerGetConfig,
   QtProfilerReadTraceData,

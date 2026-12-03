@@ -62,7 +62,6 @@ export const cppSettings = {
 
 export const qmlSettings = {
   skipQmllsDownload: qml.itemBool('doNotAskForQmllsDownload'),
-  customTraceViewer: qml.itemString('customTraceViewerExePath'),
 
   qmllsFor: (scope?: ConfigurationScope) => {
     const scoped = new SettingSection(`${qml.name}.qmlls`, scope);
