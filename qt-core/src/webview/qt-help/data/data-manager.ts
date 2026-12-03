@@ -3,7 +3,7 @@
 
 import _ from 'lodash';
 import * as path from 'path';
-import { Uri, ExtensionContext } from 'vscode';
+import { Uri } from 'vscode';
 
 import { coreAPI } from '@/extension';
 import {
@@ -22,8 +22,6 @@ export class QtHelpDataManager {
   private readonly _fullTextIndex = new HtmlFullTextIndex();
   private _fullTextIndexBuild: Promise<void> = Promise.resolve();
   private _selectedPackage: DocRootInfo | undefined;
-
-  constructor(private readonly _context: ExtensionContext) {}
 
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   public readAllDocRoots() {
@@ -80,7 +78,7 @@ export class QtHelpDataManager {
 
   private async _rebuild(docRootDir: string) {
     const qchFiles = fsDir(docRootDir).findFiles('*.qch');
-    const sqlJs = await getSqlJs(this._context);
+    const sqlJs = await getSqlJs();
 
     this._readersPromise = Promise.all(
       qchFiles.map((filePath) => QchReader.open(sqlJs, filePath))

@@ -16,7 +16,22 @@ export class QchLibrary {
       .map((filePath) => QchReader.open(this._sql, filePath));
   }
 
-   public readIndexes(query: string, params: ParamsObject) {
+  public lookupIndex(name: string, nameLike?: string, anchor?: string) {
+    const table = 'IndexDetailView';
+    const conditions = [
+      'Name = :name',
+      anchor ? `Anchor = '${anchor}'` : '',
+      nameLike ? `FileName LIKE '${nameLike}'` : ''
+    ];
+
+    const query = `
+      SELECT *
+        FROM ${table}
+        WHERE ${conditions.join(' AND ').trim()}
+        LIMIT 1
+    `;
+    const params: ParamsObject = { ':name': name };
+
     for (const r of this._readers) {
       const hit = r.readIndexesFrom(query, params)[0];
       if (hit) {

@@ -10,19 +10,25 @@ import _ from 'lodash';
 import * as path from 'path';
 
 import { fsFile } from '@/fs-utils';
-import { coreAPI } from '@/extension';
 import { openDocViewer } from '@/webview/doc-viewer/controller';
 import { type QmlDocTopic, isQmlDocTopic } from '@/docs/qml/doc-topic';
-import { CoreApiAccessor } from '@/core-api/helper';
 
 import { createWrappedLogger } from 'qt-lib';
 import { getSqlJs } from './qch/sql';
 import { QchLibrary } from './qch/qch-library';
 
 export interface OpenDocArgs {
-  language: 'qml'
   topic: QmlDocTopic;
-  sourceUri: string;
+  scopes: string[];
+  sourceDoc: {
+    uri: string;
+    word: string;
+    line: string;
+  },
+  qt: {
+    version: string;
+    docsDir: string;
+  }
 }
 
 const Command = 'qt-core.openQtHelpFromEditor';
@@ -39,7 +45,12 @@ export function registerOpenQtHelpCommand(context: ExtensionContext) {
         return;
       }
 
-      const absPath = await findDocPathAbs(context, arg);
+      // TODO: do not load .qch files repeatedly
+      // TODO: fetch library from somewhere else
+      const lib = new QchLibrary(await getSqlJs());
+      lib.build(arg.qt.docsDir);
+
+      const absPath = findDocPathAbs(lib, arg);
       if (absPath) {
         void openDocViewer(Uri.parse(absPath), {
           origin: 'qt-help',
@@ -51,150 +62,109 @@ export function registerOpenQtHelpCommand(context: ExtensionContext) {
 }
 
 // helpers
-async function findDocPathAbs(context: ExtensionContext, args: OpenDocArgs) {
-  const uri = Uri.parse(args.sourceUri);
-  const version = findCurrentQtVersion(uri);
-  if (!version?.docsDir) {
-    return undefined;
-  }
-
+function findDocPathAbs(lib: QchLibrary, args: OpenDocArgs) {
+  const qt = args.qt;
   const topic = args.topic;
-  const lib = new QchLibrary(await getSqlJs(context));
-  lib.build(version.docsDir);
 
-  if (topic.kind === 'module') {
-    // Not every import has its own module page, as `QtQuick.Controls.Basic`
-    // (a style of `QtQuick.Controls`), so fall back to the parent modules.
-    const parts = topic.moduleName.split(".");
+  switch (topic.kind) {
+    case 'module': {
+      // Not every import has its own module page, as `QtQuick.Controls.Basic`
+      // (a style of `QtQuick.Controls`), so fall back to the parent modules.
+      const parts = topic.moduleName.split(".");
 
-    for (let n = parts.length; n > 0; n--) {
-      const name = parts.slice(0, n).join(".");
-      const e = lib.readIndexes(`
-        SELECT DISTINCT * FROM IndexDetailView
-        WHERE Name = :name
-          AND Anchor = ''
-          AND FileName LIKE '%-qmlmodule.html'
-        `,
-        { ':name': name }
-      );
+      for (let n = parts.length; n > 0; n--) {
+        const name = parts.slice(0, n).join(".");
+        const e = lib.lookupIndex(name, '%-qmlmodule.html');
+        if (e) {
+          return path.join(qt.version, e.filePathRel);
+        }
+      }
+      break;
+    }
 
-      if (e) {
-        return path.join(version.docsDir, e.filePathRel);
+    case 'type':
+    case 'attribute': {
+      // 'T.Button' with 'import QtQuick.Templates as T' -> 'Button'
+      const typeName = topic.typeName.split('.').at(-1) ?? '';
+      const e = lib.lookupIndex(typeName, 'qml-%', '');
+      if (!e) {
+        return undefined;
+      }
+
+      const typeDocAbs = path.join(qt.docsDir, e.filePathRel);
+
+      if (topic.kind === 'type') {
+        return typeDocAbs;
+      } else {
+        const attr = normalizeAttrName(topic.attributeName)
+        const membersDocAbs = typeDocAbs.replace(/\.html$/, '-members.html')
+        return resolveAttrDoc(membersDocAbs, attr)?.toString();
       }
     }
-  }
 
-  if (topic.kind === 'qt-enum') {
-    const e = lib.readIndexes(`
-      SELECT DISTINCT * FROM IndexDetailView
-      WHERE Name = :name
-      `,
-      { ':name': `Qt::${topic.valueName}` }
-    );
-
-    const docPath = path.join(version.docsDir, e?.filePathRel ?? '');
-    return Uri.file(docPath)
-      .with({ fragment: e?.anchor ?? '' })
-      .toString();
-  }
-
-  if (topic.kind === 'type' || topic.kind === 'attribute') {
-    // 'T.Button' with 'import QtQuick.Templates as T' -> 'Button'
-    const typeName = topic.typeName.split('.').at(-1) ?? '';
-    const e = lib.readIndexes(`
-      SELECT DISTINCT * FROM IndexDetailView
-      WHERE Name = :name
-        AND Anchor = ''
-        AND FileName LIKE 'qml-%'
-      `,
-      { ':name': typeName }
-    );
-
-    if (!e) {
-      return undefined;
-    }
-
-    if (topic.kind === 'type') {
-      return path.join(version.docsDir, e.filePathRel);
-    } else {
-      return findMemberDocUri(
-        version.docsDir,
-        e.filePathRel,
-        topic.attributeName
-      ).toString();
+    case 'qt-enum': {
+      const e = lib.lookupIndex(`Qt::${topic.valueName}`);
+      const docPath = path.join(qt.docsDir, e?.filePathRel ?? '');
+      return Uri.file(docPath)
+        .with({ fragment: e?.anchor ?? '' })
+        .toString();
     }
   }
 
   return undefined;
 }
 
-function findCurrentQtVersion(uri: Uri) {
-  const qtcore = CoreApiAccessor.forUri(coreAPI, uri);
-  const qtinfo = qtcore?.selectedQtPaths?.qtInfo;
-  const qtworkspace = qtcore?.workspaceFeatures;
+function normalizeAttrName(name: string) {
+  name = _.escapeRegExp(name); // to handle the cases like 'font.pixelSize'
 
-  if (qtworkspace?.isCMake && qtinfo) {
-    return {
-      version: qtinfo.version,
-      docsDir: qtinfo.installDocs // should be like /.../Qt/Docs/Qt-6.11.1
-    }
+  // 'widthChanged' -> 'width'
+  const changedSuffix = 'Changed';
+  if (name.endsWith(changedSuffix)) {
+    return name.slice(0, -changedSuffix.length);
   }
 
-  return undefined;
+  return name;
 }
 
-function findMemberDocUri(
-  docRoot: string,
-  typeDocPathRel: string,
-  attributeName: string
-) {
-  const membersPathRel = typeDocPathRel.replace(/\.html$/, '-members.html');
-  const membersPathAbs = path.join(docRoot, membersPathRel);
-
-  const href =
-    findMemberLink(membersPathAbs, attributeName) ??
-    findChangedPropertyLink(membersPathAbs, attributeName);
-
-  if (!href) {
-    return Uri.file(membersPathAbs);
-  }
-
-  const [targetFile = '', fragment = ''] = href.split('#');
-  const targetPath = path.resolve(path.dirname(membersPathAbs), targetFile);
-
-  return Uri.file(targetPath).with({ fragment });
-}
-
-function findMemberLink(membersPath: string, attributeName: string) {
-  const file = fsFile(membersPath);
+function resolveAttrDoc(typeMembersDocAbs: string, attributeName: string) {
+  // check existence
+  const file = fsFile(typeMembersDocAbs);
   if (!file.exists()) {
     return undefined;
   }
 
-  const html = file.readAll().toString();
-  const name = _.escapeRegExp(attributeName);
-  const linkPattern = new RegExp(`<a href="([^"]+)"[^>]*>${name}</a>`);
-
-  return linkPattern.exec(html)?.[1];
-}
-
-function findChangedPropertyLink(membersPath: string, signalName: string) {
-  // 'widthChanged' -> 'width'
-  const suffix = 'Changed';
-  if (!signalName.endsWith(suffix)) {
+  // find a link
+  const regex = new RegExp(`<a href="([^"]+)"[^>]*>${attributeName}</a>`);
+  const typeDocAll = file.readAll().toString();
+  const hit = regex.exec(typeDocAll)?.[1];
+  if (!hit) {
     return undefined;
   }
 
-  const propertyName = signalName.slice(0, -suffix.length);
-  return findMemberLink(membersPath, propertyName);
+  // dealing with anchors if any
+  const [baseRel = '', anchor = ''] = hit.split('#');
+  const baseAbs = path.resolve(path.dirname(typeMembersDocAbs), baseRel);
+
+  return Uri.file(baseAbs).with({ fragment: anchor });
 }
 
 function isOpenDocsArgs(x: unknown): x is OpenDocArgs {
-  if (typeof x !== 'object' || x === null) {
+  if (!isValidObject(x)) {
     return false;
   }
 
-  const r = x as Record<string, unknown>;
-  return (r.language === 'qml' && isQmlDocTopic(r.topic))
-    && typeof r.sourceUri === 'string';
+  return isQmlDocTopic(x.topic)
+    && Array.isArray(x.scopes)
+    && x.scopes.every(e => typeof e === 'string')
+    && isValidObject(x.sourceDoc)
+    && typeof x.sourceDoc.uri === 'string'
+    && typeof x.sourceDoc.word === 'string'
+    && typeof x.sourceDoc.line === 'string'
+    && isValidObject(x.qt)
+    && typeof x.qt.version === 'string'
+    && typeof x.qt.docsDir === 'string';
+}
+
+function isValidObject(x: unknown): x is Record<string, unknown> {
+  return typeof x === 'object' && x !== null;
 }
