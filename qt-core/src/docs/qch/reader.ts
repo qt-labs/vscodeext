@@ -26,6 +26,10 @@ export class QchReader {
     return new QchReader(sql, qchPath);
   }
 
+  public dispose() {
+    this._db.close();
+  }
+
   public readToc(): TocEntry[] {
     function rowToTocEntries(row: ParamsObject): TocEntry[] {
       const all: TocEntry[] = [];

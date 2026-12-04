@@ -6,10 +6,19 @@ import * as path from 'path';
 import { Uri } from 'vscode';
 
 import { fsFile } from '@/fs-utils';
-import { type QmlDocTopic } from './topic';
 import { QchLibrary } from '@/docs/qch/library';
+import { type QmlDocTopic } from './topic';
 
-export function resolveDocPathAbs(lib: QchLibrary, topic: QmlDocTopic) {
+export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
+  const lib = await QchLibrary.open(rootDir);
+  const docPathAbs = resolveDocPathAbsFromLib(lib, topic);
+  lib.dispose();
+
+  return docPathAbs;
+}
+
+// helpers
+function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
   switch (topic.kind) {
     case 'module': {
       // Not every import has its own module page, as `QtQuick.Controls.Basic`
@@ -58,7 +67,6 @@ export function resolveDocPathAbs(lib: QchLibrary, topic: QmlDocTopic) {
   return undefined;
 }
 
-// helpers
 function normalizeAttrName(name: string) {
   name = _.escapeRegExp(name); // to handle the cases like 'font.pixelSize'
 

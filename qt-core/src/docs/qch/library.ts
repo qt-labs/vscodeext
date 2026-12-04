@@ -11,6 +11,10 @@ export class QchLibrary {
     private readonly _readers: QchReader[]
   ) {}
 
+  public dispose() {
+    this._readers.forEach((r) => { r.dispose() });
+  }
+
   public static async open(rootDir: string) {
     const files = fsDir(rootDir).findFiles('*.qch');
     const results = await Promise.allSettled(

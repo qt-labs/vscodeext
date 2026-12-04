@@ -6,7 +6,6 @@ import { Position, TextDocument, HoverProvider } from 'vscode';
 import { type TmContext } from '@/textmate/context';
 import { TmScopesFinder } from '@/textmate/scopes-finder';
 import { createMarkdownHover } from '@/docs/hover-markdown';
-import { QchLibrary } from '@/docs/qch/library';
 import { findCurrentQtFor } from '@/docs/local-docs';
 import { resolveDocPathAbs } from './resolver';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic';
@@ -31,10 +30,7 @@ export class QmlHoverProvider implements HoverProvider {
       return undefined;
     }
 
-    // // TODO: do not load .qch files repeatedly
-    // // TODO: fetch library from somewhere else.
-    const lib = await QchLibrary.open(qt.docsDir);
-    const docPathAbs = resolveDocPathAbs(lib, topic);
+    const docPathAbs = await resolveDocPathAbs(qt.docsDir, topic);
     if (!docPathAbs) {
       return undefined;
     }
