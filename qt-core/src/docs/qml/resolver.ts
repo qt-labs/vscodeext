@@ -100,5 +100,3 @@ function resolveAttrDoc(typeMembersDocAbs: string, attributeName: string) {
 
   return Uri.file(baseAbs).with({ fragment: anchor });
 }
-
-

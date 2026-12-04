@@ -12,17 +12,19 @@ export class QchLibrary {
   ) {}
 
   public dispose() {
-    this._readers.forEach((r) => { r.dispose() });
+    this._readers.forEach((r) => {
+      r.dispose();
+    });
   }
 
   public static async open(rootDir: string) {
     const files = fsDir(rootDir).findFiles('*.qch');
     const results = await Promise.allSettled(
       files.map(async (f) => QchReader.open(f))
-    )
+    );
 
     const readers = results.flatMap((r) => {
-      return (r.status === 'fulfilled') ? [r.value] : []
+      return r.status === 'fulfilled' ? [r.value] : [];
     });
 
     return new QchLibrary(rootDir, readers);
