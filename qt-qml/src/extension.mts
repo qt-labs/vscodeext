@@ -51,8 +51,6 @@ import {
   acquirePortTaskProvider,
   AcquirePortTaskProvider
 } from './tasks/acquire-port.mjs';
-import { registerTraceViewerCommand } from './traceviewer/installer.mts';
-import { QtQmlAPIImpl } from './api.mts';
 
 export let projectManager: QMLProjectManager;
 export let coreAPI: CoreAPI | undefined;
@@ -112,8 +110,7 @@ export async function activate(context: vscode.ExtensionContext) {
     registerClearQmlPreviewCacheCommand(),
     registerStartQmlProfilerCommand(),
     registerAttachQmlProfilerCommand(),
-    registerStopQmlProfilerCommand(),
-    registerTraceViewerCommand(context)
+    registerStopQmlProfilerCommand()
   );
   taskProviders.push(
     vscode.tasks.registerTaskProvider(
@@ -127,11 +124,6 @@ export async function activate(context: vscode.ExtensionContext) {
   // go through ProjectManager.onProjectAdded(...). Perform only the background
   // qmlls release check here; project startup already happened above.
   checkQmllsReleaseInBackground();
-
-  const api = new QtQmlAPIImpl(context);
-  context.subscriptions.push(api);
-
-  return api;
 }
 
 function checkQmllsReleaseInBackground() {

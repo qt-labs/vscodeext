@@ -12,7 +12,6 @@ import {
   PySideProject,
   QtWorkspaceFeatures,
   CoreKey,
-  getQtQmlApi,
   type QtBridgePreviewLaunch,
   type QtBridgeProject,
   qmlSettings
@@ -191,7 +190,7 @@ function setupProcessForProfiler(
 
   // Wire up trace completion
   manager.onRecordingCompleted(() => {
-    void onRecordingCompleted(manager, traceName, folder);
+    onRecordingCompleted(manager, traceName, folder);
   });
 
   manager.onConnectionClosed(() => {
@@ -217,7 +216,7 @@ function setupProcessForProfiler(
   ui.setProfilerRunning();
 }
 
-async function onRecordingCompleted(
+function onRecordingCompleted(
   manager: QmlProfilerConnectionManager,
   traceName: string,
   folder: vscode.WorkspaceFolder | undefined
@@ -242,11 +241,8 @@ async function onRecordingCompleted(
 
   cleanupSession();
 
-  // Automatically open the trace file in the profiler viewer
-  const api = (await getQtQmlApi())?.traceFile;
-  if (api) {
-    api.open(vscode.Uri.file(filePath));
-  }
+  // Automatically open the trace file in the Qt Profiler
+  void vscode.commands.executeCommand('vscode.open', vscode.Uri.file(filePath));
 }
 
 // ─────────────────────────── CMake launch ────────────────────────────────────
@@ -510,7 +506,7 @@ function attachProfiler(host: string, port: number) {
   });
 
   manager.onRecordingCompleted(() => {
-    void onRecordingCompleted(manager, traceName, folder);
+    onRecordingCompleted(manager, traceName, folder);
   });
 
   manager.onServiceUnavailable(() => {

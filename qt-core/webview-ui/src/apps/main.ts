@@ -8,12 +8,12 @@ type Loader = () => Promise<{ default: Component }>;
 const loaders: Record<WebAppId, Loader> = {
   'new-item': () => import('./new-item/NewItemApp.svelte'),
   'qt-help': () => import('./qt-help/QtHelpApp.svelte'),
+  'qt-profiler': () => import('./qt-profiler/QtProfilerApp.svelte'),
   'doc-viewer': () => import('./doc-viewer/DocViewerApp.svelte'),
   'ex-browser': () => import('./ex-browser/ExBrowserApp.svelte'),
   'welcome-page': () => import('./welcome/WelcomePageApp.svelte'),
   'courses-browser': () => import('./courses/CoursesBrowserApp.svelte'),
   'ui-file': () => import('./ui-file/UiFileApp.svelte'),
-  'qml-trace': () => import('./qml-trace/QmlTraceApp.svelte'),
   'qrc-editor': () => import('./qrc-editor/QrcEditorApp.svelte')
 };
 

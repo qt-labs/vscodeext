@@ -10,24 +10,26 @@ import {
   CustomDocumentOpenContext as DocContext,
   CustomReadonlyEditorProvider as EditorProvider
 } from 'vscode';
+import * as path from 'path';
 
-import { getQtQmlApi } from 'qt-lib';
-import { setupWebApp } from '@/webview/utils';
+import { setupWebApp, exposeDirs } from '@/webview/utils';
 import { EXTENSION_ID } from '@/constants';
-import { QmlTraceDoc as Doc } from './doc';
-import { QmlTraceController as Controller } from './controller';
+import { QtProfilerDoc as Doc } from './doc';
+import { QtProfilerController as Controller } from './controller';
 
-export function addQmlTraceFileSupport(context: Context) {
-  const type = `${EXTENSION_ID}.qmlTrace`;
-  const provider = new QmlTraceEditorProvider(context);
+export function addQtProfilerSupport(context: Context) {
+  const type = `${EXTENSION_ID}.qtProfiler`;
+  const provider = new QtProfilerEditorProvider(context);
 
   context.subscriptions.push(
     provider,
-    window.registerCustomEditorProvider(type, provider)
+    window.registerCustomEditorProvider(type, provider, {
+      webviewOptions: { retainContextWhenHidden: true }
+    })
   );
 }
 
-class QmlTraceEditorProvider implements EditorProvider<Doc> {
+class QtProfilerEditorProvider implements EditorProvider<Doc> {
   private readonly _controllers = new Map<Panel, Controller>();
 
   constructor(private readonly _context: Context) {}
@@ -45,12 +47,17 @@ class QmlTraceEditorProvider implements EditorProvider<Doc> {
   public async resolveCustomEditor(doc: Doc, panel: Panel, token: Token) {
     void token;
 
-    setupWebApp('qml-trace', this._context, panel);
-    const controller = new Controller(doc, panel);
+    const qtProfilerDistUri = Uri.file(
+      path.join(this._context.extensionPath, 'res/others/qtprofiler')
+    );
+
+    setupWebApp('qt-profiler', this._context, panel);
+    exposeDirs(panel, [qtProfilerDistUri]);
+
+    const controller = new Controller(doc, panel, qtProfilerDistUri);
     this._controllers.set(panel, controller);
 
-    panel.onDidDispose(async () => {
-      (await getQtQmlApi())?.traceFile.close(doc.uri);
+    panel.onDidDispose(() => {
       controller.dispose();
       this._controllers.delete(panel);
     });
