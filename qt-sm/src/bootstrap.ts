@@ -100,7 +100,11 @@ async function downloadFile(
             res.statusCode < 400 &&
             res.headers.location
           ) {
-            doRequest(res.headers.location, redirectCount + 1);
+            res.resume();
+            doRequest(
+              new URL(res.headers.location, reqUrl).toString(),
+              redirectCount + 1
+            );
             return;
           }
           if (
@@ -108,6 +112,7 @@ async function downloadFile(
             res.statusCode < 200 ||
             res.statusCode >= 300
           ) {
+            res.resume();
             reject(new Error(`HTTP ${String(res.statusCode)} for ${reqUrl}`));
             return;
           }
