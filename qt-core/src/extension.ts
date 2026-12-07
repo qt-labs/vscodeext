@@ -55,11 +55,7 @@ const logger = createLogger('extension');
 export let coreAPI: CoreAPIImpl | undefined;
 export let projectManager: CoreProjectManager;
 
-let qtcoreExtContext: vscode.ExtensionContext | undefined;
-
 export async function activate(context: vscode.ExtensionContext) {
-  qtcoreExtContext = context;
-
   initLogger(EXTENSION_ID);
   telemetry.activate(context);
   logger.info(`Activating ${context.extension.id}`);
@@ -109,14 +105,6 @@ export function deactivate() {
   logger.info(`Deactivating ${EXTENSION_ID}`);
   telemetry.dispose();
   projectManager.dispose();
-}
-
-export function getQtCoreExtContext() {
-  if (!qtcoreExtContext) {
-    throw new Error('getQtCoreContext() called before init');
-  }
-
-  return qtcoreExtContext;
 }
 
 export function initCoreValues() {

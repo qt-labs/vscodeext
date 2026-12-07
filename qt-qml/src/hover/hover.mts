@@ -28,9 +28,9 @@ export function addHoverProvider(context: ExtensionContext) {
 class QmlHoverProvider implements HoverProvider {
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async provideHover(doc: TextDocument, pos: Position) {
-    const core = getQtCoreApi();
     const qt = findCurrentQtFor(doc.uri);
-    const scopes = await core.services.textmate.findScopesAt(doc, pos) ?? [];
+    const tm = getQtCoreApi().services.textmate;
+    const scopes = await tm.findScopesAt('source.qml', doc, pos) ?? [];
     const topic = identifyQmlDocTopic(scopes);
     if (!topic) {
       return undefined;

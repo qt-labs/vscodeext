@@ -64,6 +64,7 @@ class QtExtInfoGetter {
 
   get uri() { return this.extension?.extensionUri; }
   get path() { return this.extension?.extensionPath }
+  get isActive() { return this.extension?.isActive ?? false; }
   get version() { return this._readJsonString('version') ?? ''; }
   get preRelease() { return this._readJsonBoolean('preRelease') ?? false; }
   get displayName() { return this._readJsonString('displayName') ?? ''; }

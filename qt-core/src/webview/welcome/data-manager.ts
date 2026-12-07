@@ -98,7 +98,7 @@ export class WelcomePageDataManager {
         id: info.fullId,
         name: info.name,
         version: info.version,
-        active: info.extension?.isActive ?? false,
+        active: info.isActive,
         preRelease: info.preRelease
       } satisfies ExtInfo);
     }

@@ -8,7 +8,6 @@ import { spawnSync } from 'child_process';
 
 import {
   CoreAPI,
-  CoreServices,
   createLogger,
   QtWorkspaceConfig,
   QtWorkspaceConfigMessage,
@@ -17,10 +16,7 @@ import {
   QtAdditionalPath,
   ConfigType
 } from 'qt-lib';
-import { SqlJsStatic } from 'sql.js';
-import { getTmContext } from './textmate/context';
-import { TmScopesFinder } from './textmate/scopes-finder';
-import { getSqlJs as getSqlJsPromise } from './docs/sqljs';
+import { createCoreServices } from './api-services';
 
 const logger = createLogger('api');
 
@@ -280,16 +276,5 @@ export class CoreAPIImpl implements CoreAPI {
     return { info: result };
   }
 
-  readonly services: CoreServices = {
-    sqlJs: {
-      get: async (): Promise<SqlJsStatic> => getSqlJsPromise()
-    },
-    textmate: {
-      findScopesAt: async (doc: vscode.TextDocument, pos: vscode.Position) => {
-        const tm = getTmContext();
-        const finder = new TmScopesFinder(tm, 'source.qml');
-        return await finder.find(doc, pos);
-      }
-    }
-  };
+  readonly services = createCoreServices()
 }

@@ -6,7 +6,7 @@ import * as tm from 'vscode-textmate';
 import * as oniguruma from 'vscode-oniguruma';
 import { extensions } from 'vscode';
 
-import { fsFile } from 'qt-lib';
+import { fsFile, getQtExtInfo } from 'qt-lib';
 
 type Grammar = Promise<tm.IGrammar | null>;
 
@@ -14,12 +14,10 @@ export class TmGrammarRegistry {
   private _registry: tm.Registry | undefined;
   private readonly _grammars = new Map<string, Grammar>();
 
-  constructor(private readonly _extensionPath: string) {}
-
   public async grammarOf(scopeName: string) {
     let grammar = this._grammars.get(scopeName);
     if (!grammar) {
-      this._registry ??= createTmRegistry(this._extensionPath);
+      this._registry ??= createTmRegistry();
       grammar = this._registry.loadGrammar(scopeName);
       this._grammars.set(scopeName, grammar);
     }
@@ -46,9 +44,9 @@ interface RawGrammarContribution {
   injectTo?: string[];
 }
 
-function createTmRegistry(extensionPath: string) {
+function createTmRegistry() {
   return new tm.Registry({
-    onigLib: createOnigLib(extensionPath),
+    onigLib: createOnigLib(),
 
     loadGrammar: async (scopeName) => {
       const absPath = findGrammarContributions().find(
@@ -73,8 +71,9 @@ function createTmRegistry(extensionPath: string) {
   });
 }
 
-async function createOnigLib(extensionPath: string) {
-  const wasmPath = path.join(extensionPath, 'res', 'others', 'onig.wasm');
+async function createOnigLib() {
+  const qtcore = getQtExtInfo('qt-core');
+  const wasmPath = path.join(qtcore.path ?? '', 'res', 'others', 'onig.wasm');
   const wasmBytes = fsFile(wasmPath).readAll();
 
   return oniguruma.loadWASM(wasmBytes).then(() => {

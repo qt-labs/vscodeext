@@ -118,6 +118,7 @@ export interface SqlJsService {
 
 export interface TextmateService {
   findScopesAt(
+    scope: string,
     doc: vscode.TextDocument,
     pos: vscode.Position
   ): Promise<string[] | undefined>;

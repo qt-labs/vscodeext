@@ -3,7 +3,7 @@
 
 import { Position, TextDocument, HoverProvider } from 'vscode';
 
-import { createMarkdownHover } from './hover-markdown';
+import { createMarkdownHover } from 'qt-lib';
 
 export class QtRegexHoverProvider implements HoverProvider {
   constructor(private readonly _pattern: RegExp) {}
