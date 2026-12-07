@@ -26,7 +26,7 @@ function getBootstrapUrl(): string | undefined {
   if (host.isX64) {
     arch = 'x86_64';
   } else if (host.isArm64) {
-    arch = 'aarch64';
+    arch = 'arm64';
   }
   if (!arch) {
     return undefined;
