@@ -8,6 +8,7 @@ import { spawnSync } from 'child_process';
 
 import {
   CoreAPI,
+  CoreServices,
   createLogger,
   QtWorkspaceConfig,
   QtWorkspaceConfigMessage,
@@ -279,15 +280,16 @@ export class CoreAPIImpl implements CoreAPI {
     return { info: result };
   }
 
-  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
-  async getSqlJs(): Promise<SqlJsStatic> {
-    return getSqlJsPromise();
-  }
-
-  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
-  async findScopesAt(doc: vscode.TextDocument, pos: vscode.Position) {
-    const tm = getTmContext();
-    const finder = new TmScopesFinder(tm, 'source.qml');
-    return await finder.find(doc, pos);
-  }
+  readonly services: CoreServices = {
+    sqlJs: {
+      get: async (): Promise<SqlJsStatic> => getSqlJsPromise()
+    },
+    textmate: {
+      findScopesAt: async (doc: vscode.TextDocument, pos: vscode.Position) => {
+        const tm = getTmContext();
+        const finder = new TmScopesFinder(tm, 'source.qml');
+        return await finder.find(doc, pos);
+      }
+    }
+  };
 }

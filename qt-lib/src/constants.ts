@@ -1,6 +1,8 @@
 // Copyright (C) 2024 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
+import { extensions } from "vscode";
+
 export const QtInsRootConfigName = 'qtInstallationRoot';
 export const AdditionalQtPathsName = 'additionalQtPaths';
 export const CORE_EXTENSION_ID = 'qt-core';
@@ -16,23 +18,64 @@ export const CoreKey = {
   GLOBAL_WORKSPACE: 'global'
 };
 
-export const QT_EXTENSION_PUBLISHER = 'theqtcompany';
+export const AllQtExtIds = [
+  'qt-core',
+  'qt-cpp',
+  'qt-qml',
+  'qt-ui',
+  'qt-python',
+  'qt-csharp'
+] as const;
 
-export interface QtExtensionInfo {
-  // Extension name without the publisher prefix, e.g. 'qt-core'
-  name: string;
-  displayName: string;
+export type QtExtIdType = (typeof AllQtExtIds)[number];
+
+export function getQtExtInfo(id: QtExtIdType) {
+  return new QtExtInfoGetter(id);
 }
 
-export const QtExtensions: readonly QtExtensionInfo[] = [
-  { name: 'qt-core', displayName: 'Qt Core' },
-  { name: 'qt-cpp', displayName: 'Qt C++' },
-  { name: 'qt-qml', displayName: 'Qt QML' },
-  { name: 'qt-ui', displayName: 'Qt UI (Deprecated)' },
-  { name: 'qt-python', displayName: 'Qt Python' },
-  { name: 'qt-csharp', displayName: 'Qt Bridge C#' }
-];
+class QtExtInfoGetter {
+  public static readonly publisher = 'theqtcompany';
+  public static readonly names: Record<string, string> = {
+    'qt-core': 'Qt Core',
+    'qt-cpp': 'Qt C++',
+    'qt-qml': 'Qt QML',
+    'qt-ui': 'Qt UI (Deprecated)',
+    'qt-python': 'Qt Python',
+    'qt-csharp': 'Qt Bridge C#'
+  };
 
-export function getQtExtensionFullId(name: string) {
-  return `${QT_EXTENSION_PUBLISHER}.${name}`;
+  public readonly name: string;
+  public readonly fullId: string;
+  public readonly extension: ReturnType<typeof extensions.getExtension>;
+  public readonly jsonObject: Record<string, unknown>;
+
+  public constructor(public readonly id: QtExtIdType) {
+    this.name = QtExtInfoGetter.names[id] ?? '-';
+    this.fullId = `${QtExtInfoGetter.publisher}.${this.id}`;
+    this.extension = extensions.getExtension(this.fullId);
+
+    const json: unknown = this.extension?.packageJSON;
+    if ((typeof json === 'object') && (json !== null)) {
+      this.jsonObject = json as Record<string, unknown>;
+    } else {
+      this.jsonObject = {};
+    }
+  }
+
+  get uri() { return this.extension?.extensionUri; }
+  get path() { return this.extension?.extensionPath }
+  get version() { return this._readJsonString('version') ?? ''; }
+  get preRelease() { return this._readJsonBoolean('preRelease') ?? false; }
+  get displayName() { return this._readJsonString('displayName') ?? ''; }
+  get settingKey() { return `@ext:${this.fullId}`; }
+
+  private _readJsonString(key: string) {
+    const v = this.jsonObject[key];
+    return typeof v === 'string' ? v : undefined;
+  }
+
+  private _readJsonBoolean(key: string) {
+    const v = this.jsonObject[key];
+    return typeof v === 'boolean' ? v : undefined;
+  }
 }

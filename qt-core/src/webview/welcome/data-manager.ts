@@ -5,8 +5,7 @@ import _ from 'lodash';
 import * as vscode from 'vscode';
 import Parser from 'rss-parser';
 
-import { getQtExtensionFullId, QtExtensions } from 'qt-lib';
-
+import { AllQtExtIds, getQtExtInfo } from 'qt-lib';
 import {
   ExtInfo,
   DataType,
@@ -93,10 +92,15 @@ export class WelcomePageDataManager {
       return;
     }
 
-    for (const ext of QtExtensions) {
-      this._extInfoList.push(
-        readExtInfo(getQtExtensionFullId(ext.name), ext.displayName)
-      );
+    for (const extId of AllQtExtIds) {
+      const info = getQtExtInfo(extId);
+      this._extInfoList.push({
+        id: info.fullId,
+        name: info.name,
+        version: info.version,
+        active: info.extension?.isActive ?? false,
+        preRelease: info.preRelease
+      } satisfies ExtInfo);
     }
   }
 
@@ -249,27 +253,4 @@ export class WelcomePageDataManager {
     await storage.update(cacheKey, rssCache);
     return rssCache;
   }
-}
-
-// helpers
-function readExtInfo(id: string, fallbackName: string): ExtInfo {
-  const ext = vscode.extensions.getExtension(id);
-  if (ext) {
-    const json: unknown = ext.packageJSON;
-    return {
-      id,
-      name: String(_.get(json, 'displayName', '')),
-      version: String(_.get(json, 'version', '')),
-      active: ext.isActive,
-      preRelease: Boolean(_.get(json, 'preRelease', false))
-    };
-  }
-
-  return {
-    id,
-    name: fallbackName,
-    version: '',
-    active: false,
-    preRelease: false
-  };
 }

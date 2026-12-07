@@ -112,6 +112,22 @@ export interface QtInfoResult {
   err?: Error;
 }
 
+export interface SqlJsService {
+  get(): Promise<SqlJsStatic>;
+}
+
+export interface TextmateService {
+  findScopesAt(
+    doc: vscode.TextDocument,
+    pos: vscode.Position
+  ): Promise<string[] | undefined>;
+}
+
+export interface CoreServices {
+  readonly sqlJs: SqlJsService;
+  readonly textmate: TextmateService;
+}
+
 export interface CoreAPI {
   notify(config: QtWorkspaceConfigMessage): void;
   getValue<T>(
@@ -128,8 +144,7 @@ export interface CoreAPI {
   getQtInfoFromPath(qtPathsExe: string): QtInfoResult;
   reset(): void;
 
-  getSqlJs(): Promise<SqlJsStatic>;
-  findScopesAt(doc: vscode.TextDocument, pos: vscode.Position): Promise<string[] | undefined>;
+  readonly services: CoreServices;
 }
 
 export async function getCoreApi(): Promise<CoreAPI | undefined> {

@@ -7,8 +7,8 @@ import { coreAPI, projectManager } from '@/extension';
 import { EXTENSION_ID, COMMAND_SHOW_LOG } from '@/constants';
 import {
   getLogOutputChannel,
-  getQtExtensionFullId,
-  QtExtensions,
+  AllQtExtIds,
+  getQtExtInfo,
   telemetry
 } from 'qt-lib';
 
@@ -17,11 +17,11 @@ export function resetCommand() {
     telemetry.sendAction('reset');
     coreAPI?.reset();
     projectManager.reset();
-    QtExtensions.filter((extension) => extension.name !== EXTENSION_ID).forEach(
-      (extension) => {
-        void vscode.commands.executeCommand(`${extension.name}.reset`);
+    AllQtExtIds.forEach((id) => {
+      if (id !== EXTENSION_ID) {
+        void vscode.commands.executeCommand(`${id}.reset`);
       }
-    );
+    })
   });
 }
 
@@ -30,7 +30,7 @@ export function registerOpenSettingsCommand() {
     telemetry.sendAction('openSettings');
     void vscode.commands.executeCommand(
       'workbench.action.openSettings',
-      QtExtensions.map((e) => `@ext:${getQtExtensionFullId(e.name)}`).join(' ')
+      AllQtExtIds.map((id) => (getQtExtInfo(id).settingKey)).join(' ')
     );
   });
 }
