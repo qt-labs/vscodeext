@@ -1,16 +1,18 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import _ from 'lodash';
+// import _ from 'lodash';
 import * as path from 'path';
 import { Uri } from 'vscode';
 
-import { fsFile } from '@/fs-utils';
-import { QchLibrary } from '@/docs/qch/library';
-import { type QmlDocTopic } from './topic';
+import { fsFile, Qch } from 'qt-lib';
+import { type QmlDocTopic } from './topic.mts';
+import { getQtCoreApi } from '@/extension.mjs';
 
 export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
-  const lib = await QchLibrary.open(rootDir);
+  const core = getQtCoreApi();
+  const sqlJs = await core.getSqlJs();
+  const lib = await Qch.QchLibrary.open(sqlJs, rootDir);
   const docPathAbs = resolveDocPathAbsFromLib(lib, topic);
   lib.dispose();
 
@@ -18,7 +20,7 @@ export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
 }
 
 // helpers
-function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
+function resolveDocPathAbsFromLib(lib: Qch.QchLibrary, topic: QmlDocTopic) {
   switch (topic.kind) {
     case 'module': {
       // Not every import has its own module page, as `QtQuick.Controls.Basic`
@@ -68,8 +70,6 @@ function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
 }
 
 function normalizeAttrName(name: string) {
-  name = _.escapeRegExp(name); // to handle the cases like 'font.pixelSize'
-
   // 'widthChanged' -> 'width'
   const changedSuffix = 'Changed';
   if (name.endsWith(changedSuffix)) {

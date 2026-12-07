@@ -20,7 +20,7 @@ import {
   isBookmarkEdit,
   isOpenInTarget
 } from '@/webview/shared/doc-viewer';
-import { fsFile } from '@/fs-utils';
+import { fsFile } from 'qt-lib';
 import { WebviewDispatcher } from '@/webview/dispatcher';
 import { Command, CommandId } from '@/webview/shared/message';
 import { DocViewerInfra } from './infra';

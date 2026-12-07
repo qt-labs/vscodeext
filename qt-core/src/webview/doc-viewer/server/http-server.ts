@@ -7,7 +7,7 @@ import * as http from 'http';
 import { Uri, Disposable } from 'vscode';
 
 import { createWrappedLogger, DisposableStore } from 'qt-lib';
-import { fsFile } from '@/fs-utils';
+import { fsFile } from 'qt-lib';
 import { DocViewerCssManager } from './css-manager';
 import { HttpContext, sendForbidden } from './common';
 import {

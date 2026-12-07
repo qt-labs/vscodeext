@@ -25,7 +25,6 @@ export interface ParsedTitle {
   version?: string;
 }
 
-// helpers
 export function isSameDocPageRef(a: DocPageRef, b: DocPageRef) {
   return (
     a.filePathRel === b.filePathRel &&

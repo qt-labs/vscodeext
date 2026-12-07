@@ -16,6 +16,10 @@ import {
   QtAdditionalPath,
   ConfigType
 } from 'qt-lib';
+import { SqlJsStatic } from 'sql.js';
+import { getTmContext } from './textmate/context';
+import { TmScopesFinder } from './textmate/scopes-finder';
+import { getSqlJs as getSqlJsPromise } from './docs/sqljs';
 
 const logger = createLogger('api');
 
@@ -273,5 +277,17 @@ export class CoreAPIImpl implements CoreAPI {
     }
     this._qtInfoCache.set(qtAdditionalPath.path, result);
     return { info: result };
+  }
+
+  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
+  async getSqlJs(): Promise<SqlJsStatic> {
+    return getSqlJsPromise();
+  }
+
+  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
+  async findScopesAt(doc: vscode.TextDocument, pos: vscode.Position) {
+    const tm = getTmContext();
+    const finder = new TmScopesFinder(tm, 'source.qml');
+    return await finder.find(doc, pos);
   }
 }

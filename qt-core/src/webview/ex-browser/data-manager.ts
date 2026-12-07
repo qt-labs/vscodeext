@@ -11,7 +11,7 @@ import {
   ExPackagePoolDir,
   ExResolvedPaths
 } from '@/webview/shared/ex-browser';
-import { fsDir, fsFile } from '@/fs-utils';
+import { fsDir, fsFile } from 'qt-lib';
 import * as consts from './constants';
 import * as catHelpers from './helpers-category';
 import * as searchHelpers from './helpers-search';

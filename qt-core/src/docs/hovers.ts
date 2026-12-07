@@ -3,8 +3,6 @@
 
 import { languages, ExtensionContext } from 'vscode';
 
-import { TmContext } from '@/textmate/context';
-import { QmlHoverProvider } from './qml/hover';
 import { QtRegexHoverProvider } from './regex-hover';
 
 export function registerQtDocsHoverProviders(context: ExtensionContext) {
@@ -15,14 +13,11 @@ export function registerQtDocsHoverProviders(context: ExtensionContext) {
     { language: 'python' }
   ];
 
-  const textmate = new TmContext(context);
   const add = languages.registerHoverProvider;
 
   context.subscriptions.push(
-    add([{ language: 'qml' }], new QmlHoverProvider(textmate)),
     add([{ language: 'cmake' }], new QtRegexHoverProvider(QtCMakePattern)),
     add(generalSelector, new QtRegexHoverProvider(QtGeneralPatternsMerged)),
-    textmate
   );
 }
 

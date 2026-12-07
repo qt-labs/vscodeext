@@ -4,7 +4,7 @@
 import * as path from 'path';
 
 import { QtAdditionalPath, CoreAPI, compareVersions } from 'qt-lib';
-import { fsDir } from '@/fs-utils';
+import { fsDir } from 'qt-lib';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 
 export interface DocRootFindContext {

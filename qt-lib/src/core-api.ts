@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import * as vscode from 'vscode';
+import { SqlJsStatic } from 'sql.js';
 import { CORE_EXTENSION_ID } from './constants';
 
 export interface QtAdditionalPath {
@@ -126,6 +127,9 @@ export interface CoreAPI {
   getQtInfo(qtPathsExecutable: QtAdditionalPath): QtInfoResult;
   getQtInfoFromPath(qtPathsExe: string): QtInfoResult;
   reset(): void;
+
+  getSqlJs(): Promise<SqlJsStatic>;
+  findScopesAt(doc: vscode.TextDocument, pos: vscode.Position): Promise<string[] | undefined>;
 }
 
 export async function getCoreApi(): Promise<CoreAPI | undefined> {

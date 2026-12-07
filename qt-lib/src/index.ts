@@ -21,3 +21,6 @@ export * from './mingw';
 export * from './disposable';
 export * from './dotnet';
 export * from './settings/settings';
+export * from './fs-utils';
+export * from './markdown';
+export * as Qch from './qch/index';

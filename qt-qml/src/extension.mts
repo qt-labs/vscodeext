@@ -53,6 +53,7 @@ import {
 } from './tasks/acquire-port.mjs';
 import { registerTraceViewerCommand } from './traceviewer/installer.mts';
 import { QtQmlAPIImpl } from './api.mts';
+import { addHoverProvider } from './hover/hover.mts';
 
 export let projectManager: QMLProjectManager;
 export let coreAPI: CoreAPI | undefined;
@@ -60,6 +61,14 @@ export let coreAPI: CoreAPI | undefined;
 const taskProviders: vscode.Disposable[] = [];
 
 const logger = createLogger('extension');
+
+export function getQtCoreApi() {
+  if (!coreAPI) {
+    throw Error('Failed to get Core API');
+  }
+
+  return coreAPI;
+}
 
 export async function activate(context: vscode.ExtensionContext) {
   initLogger(consts.EXTENSION_ID);
@@ -127,6 +136,8 @@ export async function activate(context: vscode.ExtensionContext) {
   // go through ProjectManager.onProjectAdded(...). Perform only the background
   // qmlls release check here; project startup already happened above.
   checkQmllsReleaseInBackground();
+
+  addHoverProvider(context);
 
   const api = new QtQmlAPIImpl(context);
   context.subscriptions.push(api);

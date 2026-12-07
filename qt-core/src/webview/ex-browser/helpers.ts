@@ -31,7 +31,7 @@ import {
   ExPackagePoolDir,
   ExBrowserViewConfig
 } from '@/webview/shared/ex-browser';
-import { fsDir } from '@/fs-utils';
+import { fsDir } from 'qt-lib';
 import { generateProjectConfigs } from '@/project-config-generator';
 import { OpenInPreference } from '../shared/types';
 

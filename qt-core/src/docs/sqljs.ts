@@ -9,14 +9,13 @@ let sqlPromise: Promise<SqlJsStatic> | undefined;
 
 export async function getSqlJs() {
   if (!sqlPromise) {
-    // note,
-    // the distPath needs to have 'sql-wasm.wasm'
+    // we need 'sql-wasm.wasm'
     const context = getQtCoreExtContext();
-    const distPath = path.join(context.extensionPath, 'res/others');
+    const wasmDistPath = path.join(context.extensionPath, 'res', 'others');
 
     sqlPromise = initSqlJs({
       locateFile: (file) => {
-        return path.join(distPath, file);
+        return path.join(wasmDistPath, file);
       }
     });
   }

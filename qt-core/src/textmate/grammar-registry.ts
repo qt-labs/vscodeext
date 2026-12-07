@@ -6,7 +6,7 @@ import * as tm from 'vscode-textmate';
 import * as oniguruma from 'vscode-oniguruma';
 import { extensions } from 'vscode';
 
-import { fsFile } from '@/fs-utils';
+import { fsFile } from 'qt-lib';
 
 type Grammar = Promise<tm.IGrammar | null>;
 
@@ -65,8 +65,6 @@ function createTmRegistry(extensionPath: string) {
       return Promise.resolve(null);
     },
 
-    // e.g. scopes in QML JavaScript, as `qsTr()`, come from the
-    // `qml-js.injection` grammar of qt-qml
     getInjections: (scopeName) => {
       return findGrammarContributions()
         .filter((g) => g.injectTo.includes(scopeName))

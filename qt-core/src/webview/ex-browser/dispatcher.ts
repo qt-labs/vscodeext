@@ -18,7 +18,7 @@ import {
 import { getNewProjectBaseDir } from '@/qtcli/commands';
 import { QtcliRestClient, QtcliRestError } from '@/qtcli/rest';
 import * as texts from '@/texts';
-import { fsDir, fsFile } from '@/fs-utils';
+import { fsDir, fsFile } from 'qt-lib';
 import * as helpers from './helpers';
 import { ExDataManager } from './data-manager';
 import { ExImageUriResolver } from './resolvers';

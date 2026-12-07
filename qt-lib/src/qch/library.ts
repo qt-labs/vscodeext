@@ -1,9 +1,9 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import { fsDir } from '@/fs-utils';
+import { fsDir } from '../fs-utils';
 import { QchReader } from './reader';
-import { ParamsObject } from 'sql.js';
+import { SqlJsStatic, ParamsObject } from 'sql.js';
 
 export class QchLibrary {
   private constructor(
@@ -17,10 +17,10 @@ export class QchLibrary {
     });
   }
 
-  public static async open(rootDir: string) {
+  public static async open(sqljs: SqlJsStatic, rootDir: string) {
     const files = fsDir(rootDir).findFiles('*.qch');
     const results = await Promise.allSettled(
-      files.map(async (f) => QchReader.open(f))
+      files.map((f) => new QchReader(sqljs, f))
     );
 
     const readers = results.flatMap((r) => {

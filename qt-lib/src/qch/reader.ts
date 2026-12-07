@@ -5,13 +5,12 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Database, SqlJsStatic, ParamsObject } from 'sql.js';
 
-import { getSqlJs } from './sqljs';
-import { IndexEntry, TocEntry } from '@/webview/shared/qch-types';
+import { IndexEntry, TocEntry } from './types';
 
 export class QchReader {
   private readonly _db: Database;
 
-  private constructor(
+  constructor(
     private readonly _sql: SqlJsStatic,
     private readonly _filePath: string
   ) {
@@ -19,11 +18,6 @@ export class QchReader {
 
     this._db = new this._sql.Database(data);
     this._db.run(SqlQueries.createIndexDetailView);
-  }
-
-  public static async open(qchPath: string) {
-    const sql = await getSqlJs();
-    return new QchReader(sql, qchPath);
   }
 
   public dispose() {
