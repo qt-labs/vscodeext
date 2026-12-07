@@ -1,4 +1,4 @@
-# Qt Software Management (Beta)
+# Qt Software Management
 
 **Your Qt development environment, within Visual Studio Code.**
 
