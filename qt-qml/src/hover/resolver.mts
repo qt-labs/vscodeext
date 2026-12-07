@@ -11,7 +11,7 @@ import { getQtCoreApi } from '@/extension.mjs';
 
 export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
   const core = getQtCoreApi();
-  const sqlJs = await core.getSqlJs();
+  const sqlJs = await core.services.sqlJs.get();
   const lib = await Qch.QchLibrary.open(sqlJs, rootDir);
   const docPathAbs = resolveDocPathAbsFromLib(lib, topic);
   lib.dispose();

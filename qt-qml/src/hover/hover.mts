@@ -30,7 +30,7 @@ class QmlHoverProvider implements HoverProvider {
   async provideHover(doc: TextDocument, pos: Position) {
     const core = getQtCoreApi();
     const qt = findCurrentQtFor(doc.uri);
-    const scopes = await core.findScopesAt(doc, pos) ?? [];
+    const scopes = await core.services.textmate.findScopesAt(doc, pos) ?? [];
     const topic = identifyQmlDocTopic(scopes);
     if (!topic) {
       return undefined;
