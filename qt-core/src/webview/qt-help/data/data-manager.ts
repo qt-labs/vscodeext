@@ -12,10 +12,10 @@ import {
 } from '@/installation-root';
 import { fsFile } from 'qt-lib';
 import { QchDir } from '@/qch-dir';
+import { getSqlJs } from '@/sqljs';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
-import { getSqlJs } from '@/api-services';
 
 export class QtHelpDataManager {
   private _libraryPromise: Promise<QchDir | undefined> =

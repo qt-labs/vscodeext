@@ -1,37 +1,17 @@
 // Copyright (C) 2024 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import * as path from 'path';
 import { TextDocument, Position } from 'vscode';
-import initSqlJs, { SqlJsStatic } from 'sql.js';
 
-import { CoreServices, getQtExtInfo } from 'qt-lib';
+import { CoreServices } from 'qt-lib';
 import { QchDir } from './qch-dir';
+import { getSqlJs } from './sqljs';
 import { getTmContext } from './textmate/context';
 import { TmScopesFinder } from './textmate/scopes-finder';
-
-let sqlPromise: Promise<SqlJsStatic> | undefined;
-
-export async function getSqlJs() {
-  if (!sqlPromise) {
-    // here we need 'sql-wasm.wasm'
-    const qtcore = getQtExtInfo('qt-core');
-    const wasmDist = path.join(qtcore.path ?? '', 'res', 'others');
-
-    sqlPromise = initSqlJs({
-      locateFile: (file) => {
-        return path.join(wasmDist, file);
-      }
-    });
-  }
-
-  return sqlPromise;
-}
 
 export function createCoreServices(): CoreServices {
   return {
     qch: createQchService(),
-    sqlJs: createSqlJsService(),
     textmate: createTextmateService()
   };
 }
@@ -45,24 +25,13 @@ function createQchService() {
       fileNameLike?: string,
       anchor?: string
     ) => {
-      const sqlJs = await sqlPromise;
-      if (!sqlJs) {
-        console.log('sqlJs is invalid');
-        return [];
-      }
-
+      const sqlJs = await getSqlJs();
       const lib = QchDir.open(sqlJs, rootDir);
       const result = lib.lookupIndex(name, fileNameLike, anchor);
       lib.dispose();
 
       return result ? [result] : [];
     }
-  };
-}
-
-function createSqlJsService() {
-  return {
-    start: getSqlJs
   };
 }
 

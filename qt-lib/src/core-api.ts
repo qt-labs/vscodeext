@@ -113,10 +113,6 @@ export interface QtInfoResult {
   err?: Error;
 }
 
-export interface SqlJsService {
-  start(): Promise<unknown>;
-}
-
 export interface QchService {
   lookupIndex(
     rootDir: string,
@@ -136,7 +132,6 @@ export interface TextmateService {
 
 export interface CoreServices {
   readonly qch: QchService;
-  readonly sqlJs: SqlJsService;
   readonly textmate: TextmateService;
 }
 

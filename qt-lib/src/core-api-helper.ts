@@ -56,7 +56,7 @@ export class CoreApiFolderView {
   }
 }
 
-// internal types
+// internal
 class QtPathsExecHelper {
   constructor(
     private readonly _api: CoreAPI,
