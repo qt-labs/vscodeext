@@ -6,7 +6,7 @@ import { TextDocument, Position } from 'vscode';
 import initSqlJs, { SqlJsStatic } from 'sql.js';
 
 import { CoreServices, getQtExtInfo } from 'qt-lib';
-import { QchLibrary } from './qch/library';
+import { QchDir } from './qch-dir';
 import { getTmContext } from './textmate/context';
 import { TmScopesFinder } from './textmate/scopes-finder';
 
@@ -51,7 +51,7 @@ function createQchService() {
         return [];
       }
 
-      const lib = QchLibrary.open(sqlJs, rootDir);
+      const lib = QchDir.open(sqlJs, rootDir);
       const result = lib.lookupIndex(name, fileNameLike, anchor);
       lib.dispose();
 

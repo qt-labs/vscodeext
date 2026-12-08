@@ -7,7 +7,7 @@ import { Database, SqlJsStatic, ParamsObject } from 'sql.js';
 
 import { IndexEntry, TocEntry } from 'qt-lib';
 
-export class QchReader {
+export class QchFile {
   private readonly _db: Database;
 
   constructor(

@@ -11,14 +11,14 @@ import {
   getCurrentGlobalQtInstallationRoot
 } from '@/installation-root';
 import { fsFile } from 'qt-lib';
-import { QchLibrary } from '@/qch/library';
+import { QchDir } from '@/qch-dir';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
 import { getSqlJs } from '@/api-services';
 
 export class QtHelpDataManager {
-  private _libraryPromise: Promise<QchLibrary | undefined> =
+  private _libraryPromise: Promise<QchDir | undefined> =
     Promise.resolve(undefined);
   private readonly _fullTextIndex = new HtmlFullTextIndex();
   private _fullTextIndexBuild: Promise<void> = Promise.resolve();
@@ -76,7 +76,7 @@ export class QtHelpDataManager {
   private _rebuild(docRootDir: string) {
     const prev = this._libraryPromise;
     this._libraryPromise = getSqlJs().then((sqlJs) =>
-      QchLibrary.open(sqlJs, docRootDir)
+      QchDir.open(sqlJs, docRootDir)
     );
 
     void prev.then(

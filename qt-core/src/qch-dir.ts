@@ -3,14 +3,14 @@
 
 import { SqlJsStatic, ParamsObject } from 'sql.js';
 import { createLogger, fsDir } from 'qt-lib';
-import { QchReader } from './reader';
+import { QchFile } from './qch-file';
 
 const logger = createLogger('qch-library');
 
-export class QchLibrary {
+export class QchDir {
   private constructor(
     private readonly _rootDir: string,
-    private readonly _readers: QchReader[]
+    private readonly _readers: QchFile[]
   ) {}
 
   public dispose() {
@@ -23,14 +23,14 @@ export class QchLibrary {
     const files = fsDir(rootDir).findFiles('*.qch');
     const readers = files.flatMap((f) => {
       try {
-        return [new QchReader(sqljs, f)];
+        return [new QchFile(sqljs, f)];
       } catch (e) {
         logger.warn(`Failed to open ${f}: ${String(e)}`);
         return [];
       }
     });
 
-    return new QchLibrary(rootDir, readers);
+    return new QchDir(rootDir, readers);
   }
 
   public get rootDir() {
