@@ -21,7 +21,7 @@ export function resetCommand() {
       if (id !== EXTENSION_ID) {
         void vscode.commands.executeCommand(`${id}.reset`);
       }
-    })
+    });
   });
 }
 
@@ -30,7 +30,7 @@ export function registerOpenSettingsCommand() {
     telemetry.sendAction('openSettings');
     void vscode.commands.executeCommand(
       'workbench.action.openSettings',
-      AllQtExtIds.map((id) => (getQtExtInfo(id).settingsFilter)).join(' ')
+      AllQtExtIds.map((id) => getQtExtInfo(id).settingsFilter).join(' ')
     );
   });
 }

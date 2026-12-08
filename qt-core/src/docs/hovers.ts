@@ -17,7 +17,7 @@ export function registerQtDocsHoverProviders(context: ExtensionContext) {
 
   context.subscriptions.push(
     add([{ language: 'cmake' }], new QtRegexHoverProvider(QtCMakePattern)),
-    add(generalSelector, new QtRegexHoverProvider(QtGeneralPatternsMerged)),
+    add(generalSelector, new QtRegexHoverProvider(QtGeneralPatternsMerged))
   );
 }
 

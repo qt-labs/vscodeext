@@ -276,5 +276,5 @@ export class CoreAPIImpl implements CoreAPI {
     return { info: result };
   }
 
-  readonly services = createCoreServices()
+  readonly services = createCoreServices();
 }

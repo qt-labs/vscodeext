@@ -8,7 +8,7 @@ import {
   TextDocument,
   HoverProvider,
   ExtensionContext
- } from 'vscode';
+} from 'vscode';
 
 import { createMarkdownHover, CoreApiFolderView } from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
@@ -29,7 +29,7 @@ class QmlHoverProvider implements HoverProvider {
   async provideHover(doc: TextDocument, pos: Position) {
     const qt = findCurrentQtFor(doc.uri);
     const tm = getQtCoreApi().services.textmate;
-    const scopes = await tm.findScopesAt('source.qml', doc, pos) ?? [];
+    const scopes = (await tm.findScopesAt('source.qml', doc, pos)) ?? [];
     const topic = identifyQmlDocTopic(scopes);
     if (!topic) {
       return undefined;

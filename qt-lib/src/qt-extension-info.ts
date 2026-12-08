@@ -1,7 +1,7 @@
 // Copyright (C) 2024 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import { extensions } from "vscode";
+import { extensions } from 'vscode';
 
 export const AllQtExtIds = [
   'qt-core',
@@ -41,17 +41,30 @@ class QtExtInfoView {
     this.extension = extensions.getExtension(this.fullId);
 
     const json: unknown = this.extension?.packageJSON;
-    this.packageJson = (typeof json === 'object') && (json !== null)
-      ? this.packageJson = json as Record<string, unknown>
-      : {};
+    this.packageJson =
+      typeof json === 'object' && json !== null
+        ? (this.packageJson = json as Record<string, unknown>)
+        : {};
   }
 
-  get path() { return this.extension?.extensionPath }
-  get version() { return getStr(this.packageJson, 'version', ''); }
-  get isActive() { return this.extension?.isActive ?? false; }
-  get isPreRelease() { return getBool(this.packageJson, 'preRelease', false); }
-  get displayName() { return getStr(this.packageJson, 'displayName', ''); }
-  get settingsFilter() { return `@ext:${this.fullId}`; }
+  get path() {
+    return this.extension?.extensionPath;
+  }
+  get version() {
+    return getStr(this.packageJson, 'version', '');
+  }
+  get isActive() {
+    return this.extension?.isActive ?? false;
+  }
+  get isPreRelease() {
+    return getBool(this.packageJson, 'preRelease', false);
+  }
+  get displayName() {
+    return getStr(this.packageJson, 'displayName', '');
+  }
+  get settingsFilter() {
+    return `@ext:${this.fullId}`;
+  }
 }
 
 function getStr(r: Record<string, unknown>, key: string, fallback: string) {

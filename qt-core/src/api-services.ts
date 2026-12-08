@@ -15,7 +15,7 @@ export function createCoreServices(): CoreServices {
   return {
     sqlJs: createSqlJsService(),
     textmate: createTextmateService()
-  }
+  };
 }
 
 export function createSqlJsService() {
@@ -35,7 +35,7 @@ export function createSqlJsService() {
 
       return sqlPromise;
     }
-  }
+  };
 }
 
 export function createTextmateService() {
@@ -45,5 +45,5 @@ export function createTextmateService() {
       const finder = new TmScopesFinder(tm, scope);
       return await finder.find(doc, pos);
     }
-  }
+  };
 }
