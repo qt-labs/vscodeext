@@ -876,7 +876,8 @@ async function removeVersion(
         let lastPct = 0;
         const callbacks: JobCallbacks = {
           onProgress: (info) => {
-            const pct = Math.round(info.progress);
+            // Never back: VS Code cannot move the bar back.
+            const pct = Math.max(lastPct, Math.round(info.progress));
             reportInstalledPackagesProgress(`Removing Qt ${version}`, pct);
             progress.report({
               message: `${String(pct)}%`,
@@ -1171,7 +1172,10 @@ async function installPackageByIdImpl(
   }>;
 
   let activeProgress: ProgressReporter | undefined;
+  // The percent shown for the current phase, and how far the bar of the
+  // active notification is filled.
   let lastPct = 0;
+  let barPct = 0;
   let currentPhase: ProgressType | undefined;
   let cancelledByUser = false;
 
@@ -1182,8 +1186,20 @@ async function installPackageByIdImpl(
   const installDone = packages
     .install(target, [pkgRef], options, {
       onProgress: (info) => {
-        const pct = Math.round(info.progress);
-        const phase = info.type;
+        // The install phase follows the download and never goes back to
+        // it: a later report typed otherwise still belongs to the install.
+        const phase =
+          currentPhase === ProgressType.Install
+            ? ProgressType.Install
+            : info.type;
+        // Within a phase the progress shown never goes back. The service
+        // can report a slightly lower value than before, and VS Code
+        // cannot move a notification's bar back: a negative increment
+        // does not empty it, so starting over would overfill it.
+        const pct = Math.max(
+          phase === currentPhase ? lastPct : 0,
+          Math.round(info.progress)
+        );
         reportInstalledPackagesProgress(
           `${phase === ProgressType.Install ? 'Installing' : 'Downloading'} ${viewLabel}`,
           pct
@@ -1192,10 +1208,13 @@ async function installPackageByIdImpl(
         // Switch from download to install notification when phase changes
         if (phase !== currentPhase) {
           currentPhase = phase;
-          lastPct = 0;
 
           if (phase === ProgressType.Install) {
             endDownloadPhase?.();
+            // Reports wait for the install notification to show up, so
+            // that none goes to the download notification just closed.
+            activeProgress = undefined;
+            barPct = 0;
             // Like the notification, the install phase cannot be cancelled.
             setInstalledPackagesOperationCancellable(false);
             // Start install phase notification (non-cancellable)
@@ -1214,23 +1233,15 @@ async function installPackageByIdImpl(
           }
         }
 
+        lastPct = pct;
         if (!activeProgress) {
           return;
         }
-
-        if (pct < lastPct) {
-          activeProgress.report({
-            message: `${String(pct)}%`,
-            increment: -100
-          });
-          lastPct = 0;
-        }
-        const increment = pct - lastPct;
-        lastPct = pct;
         activeProgress.report({
           message: `${String(pct)}%`,
-          increment
+          increment: pct - barPct
         });
+        barPct = pct;
       },
       onMessage: (info) => {
         logger.info(`InstallPackageById: ${info.message}`);
