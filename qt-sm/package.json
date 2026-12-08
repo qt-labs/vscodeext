@@ -2,7 +2,7 @@
   "name": "qt-sm",
   "displayName": "Qt Software Management (Beta)",
   "description": "Qt Software Management",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "homepage": "https://www.qt.io/",
   "icon": "res/icons/qt.png",
   "publisher": "theqtcompany",
