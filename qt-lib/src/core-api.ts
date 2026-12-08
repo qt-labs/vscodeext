@@ -122,7 +122,7 @@ export interface QchService {
     rootDir: string,
     name: string,
     fileNameLike?: string,
-    anchor?: string,
+    anchor?: string
   ): Promise<IndexEntry[]>;
 }
 

@@ -26,7 +26,7 @@ export function createQchService() {
       rootDir: string,
       name: string,
       fileNameLike?: string,
-      anchor?: string,
+      anchor?: string
     ) => {
       const sqlJs = await sqlPromise;
       if (!sqlJs) {
