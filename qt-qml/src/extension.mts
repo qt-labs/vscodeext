@@ -62,14 +62,6 @@ const taskProviders: vscode.Disposable[] = [];
 
 const logger = createLogger('extension');
 
-export function getQtCoreApi() {
-  if (!coreAPI) {
-    throw Error('Failed to get Core API');
-  }
-
-  return coreAPI;
-}
-
 export async function activate(context: vscode.ExtensionContext) {
   initLogger(consts.EXTENSION_ID);
   telemetry.activate(context);

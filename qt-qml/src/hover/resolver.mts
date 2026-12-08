@@ -5,13 +5,15 @@
 import * as path from 'path';
 import { Uri } from 'vscode';
 
-import { fsFile } from 'qt-lib';
+import { fsFile, getCoreApi } from 'qt-lib';
 import { type QmlDocTopic } from './topic.mts';
-import { getQtCoreApi } from '@/extension.mjs';
 
 export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
-  const core = getQtCoreApi();
-  const qch = core.services.qch;
+  const core = await getCoreApi();
+  const qch = core?.services.qch;
+  if (!qch) {
+    return undefined;
+  }
 
   switch (topic.kind) {
     case 'module': {

@@ -10,9 +10,8 @@ import {
   ExtensionContext
 } from 'vscode';
 
-import { createMarkdownHover, CoreApiFolderAccessor } from 'qt-lib';
+import { createMarkdownHover, CoreApiFolderAccessor, getCoreApi } from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
-import { getQtCoreApi } from '@/extension.mjs';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic.mts';
 
 export function addHoverProvider(context: ExtensionContext) {
@@ -27,9 +26,9 @@ export function addHoverProvider(context: ExtensionContext) {
 class QmlHoverProvider implements HoverProvider {
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async provideHover(doc: TextDocument, pos: Position) {
-    const qt = findCurrentQtFor(doc.uri);
-    const tm = getQtCoreApi().services.textmate;
-    const scopes = (await tm.findScopesAt('source.qml', doc, pos)) ?? [];
+    const qt = await findCurrentQtFor(doc.uri);
+    const tm = (await getCoreApi())?.services.textmate;
+    const scopes = (await tm?.findScopesAt('source.qml', doc, pos)) ?? [];
     const topic = identifyQmlDocTopic(scopes);
     if (!topic) {
       return undefined;
@@ -70,12 +69,12 @@ function createLinkTextFor(topic: QmlDocTopic) {
 }
 
 // helpers
-function findCurrentQtFor(uri: Uri) {
-  const qtcore = CoreApiFolderAccessor.fromUri(getQtCoreApi(), uri);
+async function findCurrentQtFor(uri: Uri) {
+  const qtcore = await CoreApiFolderAccessor.fromUri(uri);
+  const qtinfo = qtcore?.selectedQtPaths?.qtInfo;
   const qtworkspace = qtcore?.workspaceFeatures;
 
   if (qtworkspace?.isCMake) {
-    const qtinfo = qtcore?.selectedQtPaths?.qtInfo;
     const version = qtinfo?.version;
     const docsDir = qtinfo?.installDocs; // e.g. /.../Qt/Docs/Qt-6.11.1
 

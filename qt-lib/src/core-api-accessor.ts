@@ -8,7 +8,8 @@ import {
   QtInfo,
   QtInfoResult,
   QtWorkspaceFeatures,
-  PySideEnvData
+  PySideEnvData,
+  getCoreApi
 } from './core-api';
 import { CoreKey } from './constants';
 
@@ -39,15 +40,13 @@ export class CoreApiFolderAccessor {
   }
 
   // factories
-  static fromUri(api: CoreAPI | undefined, uri: Uri) {
+  static async fromUri(uri: Uri) {
     const folder = workspace.getWorkspaceFolder(uri);
-    return CoreApiFolderAccessor.fromFolder(api, folder);
+    return await CoreApiFolderAccessor.fromFolder(folder);
   }
 
-  static fromFolder(
-    api: CoreAPI | undefined,
-    folder: WorkspaceFolder | undefined
-  ) {
+  static async fromFolder(folder: WorkspaceFolder | undefined) {
+    const api = await getCoreApi();
     if (!api || !folder) {
       return undefined;
     }
@@ -109,7 +108,7 @@ class QtWorkspaceFeaturesHelper {
 class PySideEnvDataHelper {
   constructor(private readonly _data: PySideEnvData) {}
 
-  public qmlImportPath() {
+  public get qmlImportPath() {
     return this._data.qmlImportPath;
   }
 }
