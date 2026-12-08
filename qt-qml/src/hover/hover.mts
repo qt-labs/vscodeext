@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import {
+  workspace,
   languages,
   Uri,
   Position,
@@ -10,7 +11,7 @@ import {
   ExtensionContext
 } from 'vscode';
 
-import { createMarkdownHover, CoreApiFolderAccessor, getCoreApi } from 'qt-lib';
+import { createMarkdownHover, getCoreApi } from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic.mts';
 
@@ -68,15 +69,38 @@ function createLinkTextFor(topic: QmlDocTopic) {
   }
 }
 
+import { CoreKey, QtWorkspaceFeatures } from 'qt-lib';
+
 // helpers
 async function findCurrentQtFor(uri: Uri) {
-  const qtcore = await CoreApiFolderAccessor.fromUri(uri);
-  const qtinfo = qtcore?.selectedQtPaths?.qtInfo;
-  const qtworkspace = qtcore?.workspaceFeatures;
+  const api = await getCoreApi();
+  const folder = workspace.getWorkspaceFolder(uri);
+  if (!api || !folder) {
+    return undefined;
+  }
 
-  if (qtworkspace?.isCMake) {
-    const version = qtinfo?.version;
-    const docsDir = qtinfo?.installDocs; // e.g. /.../Qt/Docs/Qt-6.11.1
+  const qtworkspace = api.getValue<QtWorkspaceFeatures>(
+    folder,
+    CoreKey.WORKSPACE_FEATURES
+  );
+
+  if (qtworkspace?.projectTypes.cmake === true) {
+    const selectedQtPaths = api.getValue<string>(
+      folder,
+      CoreKey.SELECTED_QT_PATHS
+    );
+
+    if (!selectedQtPaths) {
+      return undefined;
+    }
+
+    const qtInfo = api.getQtInfoFromPath(selectedQtPaths).info;
+    if (!qtInfo) {
+      return undefined;
+    }
+
+    const version = qtInfo.get('QT_VERSION');
+    const docsDir = qtInfo.get('QT_INSTALL_DOCS'); // e.g. /.../Qt/Docs/Qt-6.11.1
 
     if (version && docsDir) {
       return { version, docsDir };
