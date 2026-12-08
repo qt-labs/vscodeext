@@ -1,9 +1,9 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import { fsDir } from '../fs-utils';
-import { QchReader } from './reader';
 import { SqlJsStatic, ParamsObject } from 'sql.js';
+import { fsDir } from 'qt-lib';
+import { QchReader } from './reader';
 
 export class QchLibrary {
   private constructor(

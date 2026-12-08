@@ -25,4 +25,4 @@ export * from './settings/settings';
 export * from './qt-extension-info';
 export * from './fs-utils';
 export * from './markdown';
-export * from './qch';
+export * from './qch-types';

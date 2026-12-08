@@ -5,7 +5,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Database, SqlJsStatic, ParamsObject } from 'sql.js';
 
-import { IndexEntry, TocEntry } from './types';
+import { IndexEntry, TocEntry } from 'qt-lib';
 
 export class QchReader {
   private readonly _db: Database;

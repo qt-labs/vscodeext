@@ -5,22 +5,14 @@
 import * as path from 'path';
 import { Uri } from 'vscode';
 
-import { fsFile, QchLibrary } from 'qt-lib';
+import { fsFile } from 'qt-lib';
 import { type QmlDocTopic } from './topic.mts';
 import { getQtCoreApi } from '@/extension.mjs';
 
 export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
   const core = getQtCoreApi();
-  const sqlJs = await core.services.sqlJs.get();
-  const lib = await QchLibrary.open(sqlJs, rootDir);
-  const docPathAbs = resolveDocPathAbsFromLib(lib, topic);
-  lib.dispose();
+  const qch = core.services.qch;
 
-  return docPathAbs;
-}
-
-// helpers
-function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
   switch (topic.kind) {
     case 'module': {
       // Not every import has its own module page, as `QtQuick.Controls.Basic`
@@ -29,9 +21,10 @@ function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
 
       for (let n = parts.length; n > 0; n--) {
         const name = parts.slice(0, n).join('.');
-        const e = lib.lookupIndex(name, '%-qmlmodule.html');
-        if (e) {
-          return path.join(lib.rootDir, e.filePathRel);
+        const all = await qch.lookupIndex(rootDir, name, '%-qmlmodule.html');
+        const first = all[0];
+        if (first) {
+          return path.join(rootDir, first.filePathRel);
         }
       }
       break;
@@ -41,12 +34,13 @@ function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
     case 'attribute': {
       // 'T.Button' with 'import QtQuick.Templates as T' -> 'Button'
       const typeName = topic.typeName.split('.').at(-1) ?? '';
-      const e = lib.lookupIndex(typeName, 'qml-%', '');
-      if (!e) {
+      const all = await qch.lookupIndex(rootDir, typeName, 'qml-%', '');
+      const first = all[0];
+      if (!first) {
         return undefined;
       }
 
-      const typeDocAbs = path.join(lib.rootDir, e.filePathRel);
+      const typeDocAbs = path.join(rootDir, first.filePathRel);
 
       if (topic.kind === 'type') {
         return typeDocAbs;
@@ -58,10 +52,11 @@ function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
     }
 
     case 'qt-enum': {
-      const e = lib.lookupIndex(`Qt::${topic.valueName}`);
-      const docPath = path.join(lib.rootDir, e?.filePathRel ?? '');
+      const all = await qch.lookupIndex(rootDir, `Qt::${topic.valueName}`);
+      const first = all[0];
+      const docPath = path.join(rootDir, first?.filePathRel ?? '');
       return Uri.file(docPath)
-        .with({ fragment: e?.anchor ?? '' })
+        .with({ fragment: first?.anchor ?? '' })
         .toString();
     }
   }
@@ -69,6 +64,7 @@ function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
   return undefined;
 }
 
+// helpers
 function normalizeAttrName(name: string) {
   // 'widthChanged' -> 'width'
   const changedSuffix = 'Changed';

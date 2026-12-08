@@ -5880,6 +5880,74 @@
     },
     {
       "type": "library",
+      "name": "vscode-oniguruma",
+      "version": "2.0.1",
+      "bom-ref": "qt-core@1.19.0|vscode-oniguruma@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/vscode-oniguruma@2.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/vscode-oniguruma/-/vscode-oniguruma-2.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a68254f221c85a70b7be0a61267acb67223761da91951dbbc73a839a93d763303ddd1e0693ccfb4faa2a0f30e81e3a22900d9a4bcd9cadd5c592310b09d26c8d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/vscode-oniguruma"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vscode-textmate",
+      "version": "9.4.0",
+      "bom-ref": "qt-core@1.19.0|vscode-textmate@9.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/vscode-textmate@9.4.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/vscode-textmate/-/vscode-textmate-9.4.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "02dcf8782b3c4767e917d84755ae8cc249842fb606be3950070090b8cc51b9602bacedcef98fdc4d462b0385083376e3e224792041e337b6a73debaccf0bb930"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/vscode-textmate"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "which",
       "version": "5.0.0",
       "bom-ref": "qt-core@1.19.0|which@5.0.0",
@@ -7424,6 +7492,8 @@
         "qt-core@1.19.0|rss-parser@3.13.0",
         "qt-core@1.19.0|sql.js@1.15.2",
         "qt-core@1.19.0|svelte-tiny-virtual-list@4.0.0",
+        "qt-core@1.19.0|vscode-oniguruma@2.0.1",
+        "qt-core@1.19.0|vscode-textmate@9.4.0",
         "qt-core@1.19.0|which@5.0.0"
       ]
     },
@@ -8161,6 +8231,12 @@
       "dependsOn": [
         "qt-core@1.19.0|pako@1.0.11"
       ]
+    },
+    {
+      "ref": "qt-core@1.19.0|vscode-oniguruma@2.0.1"
+    },
+    {
+      "ref": "qt-core@1.19.0|vscode-textmate@9.4.0"
     },
     {
       "ref": "qt-core@1.19.0|which@5.0.0",

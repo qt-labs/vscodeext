@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import * as vscode from 'vscode';
-import { SqlJsStatic } from 'sql.js';
+
 import { CORE_EXTENSION_ID } from './constants';
+import { IndexEntry } from './qch-types';
 
 export interface QtAdditionalPath {
   name?: string | undefined;
@@ -113,7 +114,16 @@ export interface QtInfoResult {
 }
 
 export interface SqlJsService {
-  get(): Promise<SqlJsStatic>;
+  start(): Promise<unknown>;
+}
+
+export interface QchService {
+  lookupIndex(
+    rootDir: string,
+    name: string,
+    fileNameLike?: string,
+    anchor?: string,
+  ): Promise<IndexEntry[]>;
 }
 
 export interface TextmateService {
@@ -125,6 +135,7 @@ export interface TextmateService {
 }
 
 export interface CoreServices {
+  readonly qch: QchService;
   readonly sqlJs: SqlJsService;
   readonly textmate: TextmateService;
 }

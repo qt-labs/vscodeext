@@ -10,11 +10,12 @@ import {
   getCurrentGlobalAdditionalQtPaths,
   getCurrentGlobalQtInstallationRoot
 } from '@/installation-root';
-import { fsDir, fsFile, QchReader } from 'qt-lib';
-import { createSqlJsService } from '@/api-services';
+import { fsDir, fsFile } from 'qt-lib';
+import { QchReader } from '@/qch/reader';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
+import { createSqlJsService } from '@/api-services';
 
 export class QtHelpDataManager {
   private _readersPromise: Promise<QchReader[]> = Promise.resolve([]);
@@ -76,7 +77,8 @@ export class QtHelpDataManager {
   }
 
   private async _rebuild(docRootDir: string) {
-    const sqlJs = await createSqlJsService().get();
+    const sqlJs = await createSqlJsService().start();
+
     this._readersPromise = Promise.all(
       fsDir(docRootDir)
         .findFiles('*.qch')

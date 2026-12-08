@@ -133,6 +133,3180 @@
   "components": [
     {
       "type": "library",
+      "name": "colors",
+      "group": "@colors",
+      "version": "1.6.0",
+      "bom-ref": "@colors/colors@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40colors/colors@1.6.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@colors/colors"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "diagnostics",
+      "group": "@dabh",
+      "version": "2.0.3",
+      "bom-ref": "@dabh/diagnostics@2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40dabh/diagnostics@2.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@dabh/diagnostics"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eslint-utils",
+      "group": "@eslint-community",
+      "version": "4.10.1",
+      "bom-ref": "@eslint-community/eslint-utils@4.10.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint-community/eslint-utils@4.10.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint-community/eslint-utils"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "regexpp",
+      "group": "@eslint-community",
+      "version": "4.12.2",
+      "bom-ref": "@eslint-community/regexpp@4.12.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint-community/regexpp@4.12.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint-community/regexpp"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "config-array",
+      "group": "@eslint",
+      "version": "0.21.2",
+      "bom-ref": "@eslint/config-array@0.21.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/config-array@0.21.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/config-array"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "3.1.5",
+          "bom-ref": "@eslint/config-array@0.21.2|minimatch@3.1.5",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@3.1.5",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/@eslint/config-array/node_modules/minimatch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "config-helpers",
+      "group": "@eslint",
+      "version": "0.4.2",
+      "bom-ref": "@eslint/config-helpers@0.4.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/config-helpers@0.4.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/config-helpers"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "core",
+      "group": "@eslint",
+      "version": "0.17.0",
+      "bom-ref": "@eslint/core@0.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/core@0.17.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eslintrc",
+      "group": "@eslint",
+      "version": "3.3.6",
+      "bom-ref": "@eslint/eslintrc@3.3.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/eslintrc@3.3.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/eslintrc"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "globals",
+          "version": "14.0.0",
+          "bom-ref": "@eslint/eslintrc@3.3.6|globals@14.0.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/globals@14.0.0",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/@eslint/eslintrc/node_modules/globals"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "3.1.5",
+          "bom-ref": "@eslint/eslintrc@3.3.6|minimatch@3.1.5",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@3.1.5",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/@eslint/eslintrc/node_modules/minimatch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "js",
+      "group": "@eslint",
+      "version": "9.39.5",
+      "bom-ref": "@eslint/js@9.39.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/js@9.39.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "object-schema",
+      "group": "@eslint",
+      "version": "2.1.7",
+      "bom-ref": "@eslint/object-schema@2.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/object-schema@2.1.7",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/object-schema"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "plugin-kit",
+      "group": "@eslint",
+      "version": "0.4.1",
+      "bom-ref": "@eslint/plugin-kit@0.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40eslint/plugin-kit@0.4.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@eslint/plugin-kit"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "core",
+      "group": "@humanfs",
+      "version": "0.19.2",
+      "bom-ref": "@humanfs/core@0.19.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40humanfs/core@0.19.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@humanfs/core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "node",
+      "group": "@humanfs",
+      "version": "0.16.8",
+      "bom-ref": "@humanfs/node@0.16.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40humanfs/node@0.16.8",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@humanfs/node"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "types",
+      "group": "@humanfs",
+      "version": "0.15.0",
+      "bom-ref": "@humanfs/types@0.15.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40humanfs/types@0.15.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@humanfs/types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "module-importer",
+      "group": "@humanwhocodes",
+      "version": "1.0.1",
+      "bom-ref": "@humanwhocodes/module-importer@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40humanwhocodes/module-importer@1.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@humanwhocodes/module-importer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "retry",
+      "group": "@humanwhocodes",
+      "version": "0.4.3",
+      "bom-ref": "@humanwhocodes/retry@0.4.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40humanwhocodes/retry@0.4.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@humanwhocodes/retry"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "1ds-core-js",
+      "group": "@microsoft",
+      "version": "4.3.10",
+      "bom-ref": "@microsoft/1ds-core-js@4.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/1ds-core-js@4.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/1ds-core-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "1ds-post-js",
+      "group": "@microsoft",
+      "version": "4.3.10",
+      "bom-ref": "@microsoft/1ds-post-js@4.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/1ds-post-js@4.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/1ds-post-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "applicationinsights-channel-js",
+      "group": "@microsoft",
+      "version": "3.3.10",
+      "bom-ref": "@microsoft/applicationinsights-channel-js@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/applicationinsights-channel-js@3.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/applicationinsights-channel-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "applicationinsights-common",
+      "group": "@microsoft",
+      "version": "3.3.10",
+      "bom-ref": "@microsoft/applicationinsights-common@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/applicationinsights-common@3.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/applicationinsights-common"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "applicationinsights-core-js",
+      "group": "@microsoft",
+      "version": "3.3.10",
+      "bom-ref": "@microsoft/applicationinsights-core-js@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/applicationinsights-core-js@3.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/applicationinsights-core-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "applicationinsights-shims",
+      "group": "@microsoft",
+      "version": "3.0.1",
+      "bom-ref": "@microsoft/applicationinsights-shims@3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/applicationinsights-shims@3.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/applicationinsights-shims"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "applicationinsights-web-basic",
+      "group": "@microsoft",
+      "version": "3.3.10",
+      "bom-ref": "@microsoft/applicationinsights-web-basic@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/applicationinsights-web-basic@3.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/applicationinsights-web-basic"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dynamicproto-js",
+      "group": "@microsoft",
+      "version": "2.0.3",
+      "bom-ref": "@microsoft/dynamicproto-js@2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40microsoft/dynamicproto-js@2.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@microsoft/dynamicproto-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ts-async",
+      "group": "@nevware21",
+      "version": "0.5.4",
+      "bom-ref": "@nevware21/ts-async@0.5.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40nevware21/ts-async@0.5.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@nevware21/ts-async"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ts-utils",
+      "group": "@nevware21",
+      "version": "0.15.0",
+      "bom-ref": "@nevware21/ts-utils@0.15.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40nevware21/ts-utils@0.15.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@nevware21/ts-utils"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "entities",
+      "group": "@nodable",
+      "version": "2.1.0",
+      "bom-ref": "@nodable/entities@2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40nodable/entities@2.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@nodable/entities"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "async",
+      "group": "@types",
+      "version": "3.2.24",
+      "bom-ref": "@types/async@3.2.24",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/async@3.2.24",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/async"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chai",
+      "group": "@types",
+      "version": "5.2.2",
+      "bom-ref": "@types/chai@5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/chai@5.2.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/chai"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "deep-eql",
+      "group": "@types",
+      "version": "4.0.2",
+      "bom-ref": "@types/deep-eql@4.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/deep-eql@4.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/deep-eql"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estree",
+      "group": "@types",
+      "version": "1.0.9",
+      "bom-ref": "@types/estree@1.0.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/estree@1.0.9",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/estree"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-schema",
+      "group": "@types",
+      "version": "7.0.15",
+      "bom-ref": "@types/json-schema@7.0.15",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/json-schema@7.0.15",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/json-schema"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "node",
+      "group": "@types",
+      "version": "20.17.0",
+      "bom-ref": "@types/node@20.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@20.17.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/node"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "triple-beam",
+      "group": "@types",
+      "version": "1.3.5",
+      "bom-ref": "@types/triple-beam@1.3.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/triple-beam@1.3.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/triple-beam"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vscode",
+      "group": "@types",
+      "version": "1.94.0",
+      "bom-ref": "@types/vscode@1.94.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/vscode@1.94.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@types/vscode"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "extension-telemetry",
+      "group": "@vscode",
+      "version": "1.1.0",
+      "bom-ref": "@vscode/extension-telemetry@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vscode/extension-telemetry@1.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/@vscode/extension-telemetry"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "abort-controller",
+      "version": "3.0.0",
+      "bom-ref": "abort-controller@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/abort-controller@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/abort-controller"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "acorn-jsx",
+      "version": "5.3.2",
+      "bom-ref": "acorn-jsx@5.3.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/acorn-jsx@5.3.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/acorn-jsx"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "acorn",
+      "version": "8.18.0",
+      "bom-ref": "acorn@8.18.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/acorn@8.18.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/acorn"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ajv",
+      "version": "6.14.0",
+      "bom-ref": "ajv@6.14.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ajv@6.14.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/ajv"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "bom-ref": "ansi-styles@4.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ansi-styles@4.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/ansi-styles"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argparse",
+      "version": "2.0.1",
+      "bom-ref": "argparse@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Python-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/argparse@2.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/argparse"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "assertion-error",
+      "version": "2.0.1",
+      "bom-ref": "assertion-error@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/assertion-error@2.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/assertion-error"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "async",
+      "version": "3.2.6",
+      "bom-ref": "async@3.2.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/async@3.2.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/async"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "bom-ref": "balanced-match@1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/balanced-match@1.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/balanced-match"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "bom-ref": "base64-js@1.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/base64-js@1.5.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/base64-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "1.1.18",
+      "bom-ref": "brace-expansion@1.1.18",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/brace-expansion@1.1.18",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/brace-expansion"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "buffer",
+      "version": "6.0.3",
+      "bom-ref": "buffer@6.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/buffer@6.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/buffer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "callsites",
+      "version": "3.1.0",
+      "bom-ref": "callsites@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/callsites@3.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/callsites"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chai",
+      "version": "5.2.1",
+      "bom-ref": "chai@5.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/chai@5.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/chai"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chalk",
+      "version": "4.1.2",
+      "bom-ref": "chalk@4.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/chalk@4.1.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/chalk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "check-error",
+      "version": "2.1.1",
+      "bom-ref": "check-error@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/check-error@2.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/check-error"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "color-convert",
+      "version": "2.0.1",
+      "bom-ref": "color-convert@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/color-convert@2.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/color-convert"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "color-name",
+      "version": "1.1.4",
+      "bom-ref": "color-name@1.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/color-name@1.1.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/color-name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "color-string",
+      "version": "1.9.1",
+      "bom-ref": "color-string@1.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/color-string@1.9.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/color-string"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "color",
+      "version": "3.2.1",
+      "bom-ref": "color@3.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/color@3.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/color"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "color-convert",
+          "version": "1.9.3",
+          "bom-ref": "color@3.2.1|color-convert@1.9.3",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/color-convert@1.9.3",
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/color/node_modules/color-convert"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "color-name",
+          "version": "1.1.3",
+          "bom-ref": "color@3.2.1|color-name@1.1.3",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/color-name@1.1.3",
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/color/node_modules/color-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorspace",
+      "version": "1.1.4",
+      "bom-ref": "colorspace@1.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/colorspace@1.1.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/colorspace"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "concat-map",
+      "version": "0.0.1",
+      "bom-ref": "concat-map@0.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/concat-map@0.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/concat-map"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "bom-ref": "cross-spawn@7.0.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/cross-spawn"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "4.3.7",
+      "bom-ref": "debug@4.3.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/debug@4.3.7",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/debug"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "deep-eql",
+      "version": "5.0.2",
+      "bom-ref": "deep-eql@5.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/deep-eql@5.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/deep-eql"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "deep-is",
+      "version": "0.1.4",
+      "bom-ref": "deep-is@0.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/deep-is@0.1.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/deep-is"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "enabled",
+      "version": "2.0.0",
+      "bom-ref": "enabled@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/enabled@2.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/enabled"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "escape-string-regexp",
+      "version": "4.0.0",
+      "bom-ref": "escape-string-regexp@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/escape-string-regexp@4.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/escape-string-regexp"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eslint-scope",
+      "version": "8.4.0",
+      "bom-ref": "eslint-scope@8.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/eslint-scope@8.4.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/eslint-scope"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eslint-visitor-keys",
+      "version": "3.4.3",
+      "bom-ref": "eslint-visitor-keys@3.4.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/eslint-visitor-keys@3.4.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/eslint-visitor-keys"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eslint",
+      "version": "9.39.5",
+      "bom-ref": "eslint@9.39.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/eslint@9.39.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/eslint"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "eslint-visitor-keys",
+          "version": "4.2.1",
+          "bom-ref": "eslint@9.39.5|eslint-visitor-keys@4.2.1",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/eslint-visitor-keys@4.2.1",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/eslint/node_modules/eslint-visitor-keys"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "3.1.5",
+          "bom-ref": "eslint@9.39.5|minimatch@3.1.5",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@3.1.5",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/eslint/node_modules/minimatch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "espree",
+      "version": "10.4.0",
+      "bom-ref": "espree@10.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/espree@10.4.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/espree"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "eslint-visitor-keys",
+          "version": "4.2.1",
+          "bom-ref": "espree@10.4.0|eslint-visitor-keys@4.2.1",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/eslint-visitor-keys@4.2.1",
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/espree/node_modules/eslint-visitor-keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "esquery",
+      "version": "1.6.0",
+      "bom-ref": "esquery@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/esquery@1.6.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/esquery"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "esrecurse",
+      "version": "4.3.0",
+      "bom-ref": "esrecurse@4.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/esrecurse@4.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/esrecurse"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estraverse",
+      "version": "5.3.0",
+      "bom-ref": "estraverse@5.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/estraverse@5.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/estraverse"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "esutils",
+      "version": "2.0.3",
+      "bom-ref": "esutils@2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/esutils@2.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/esutils"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "event-target-shim",
+      "version": "5.0.1",
+      "bom-ref": "event-target-shim@5.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/event-target-shim@5.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/event-target-shim"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "events",
+      "version": "3.3.0",
+      "bom-ref": "events@3.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/events@3.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/events"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "bom-ref": "fast-deep-equal@3.1.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-deep-equal@3.1.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fast-deep-equal"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-json-stable-stringify",
+      "version": "2.1.0",
+      "bom-ref": "fast-json-stable-stringify@2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-json-stable-stringify@2.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fast-json-stable-stringify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-levenshtein",
+      "version": "2.0.6",
+      "bom-ref": "fast-levenshtein@2.0.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-levenshtein@2.0.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fast-levenshtein"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-xml-builder",
+      "version": "1.2.0",
+      "bom-ref": "fast-xml-builder@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-xml-builder@1.2.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fast-xml-builder"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-xml-parser",
+      "version": "5.8.0",
+      "bom-ref": "fast-xml-parser@5.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-xml-parser@5.8.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fast-xml-parser"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fecha",
+      "version": "4.2.3",
+      "bom-ref": "fecha@4.2.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fecha@4.2.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fecha"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "file-entry-cache",
+      "version": "8.0.0",
+      "bom-ref": "file-entry-cache@8.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/file-entry-cache@8.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/file-entry-cache"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "find-up",
+      "version": "5.0.0",
+      "bom-ref": "find-up@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/find-up@5.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/find-up"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flat-cache",
+      "version": "4.0.1",
+      "bom-ref": "flat-cache@4.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/flat-cache@4.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/flat-cache"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flatted",
+      "version": "3.4.4",
+      "bom-ref": "flatted@3.4.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/flatted@3.4.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/flatted"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fn.name",
+      "version": "1.1.0",
+      "bom-ref": "fn.name@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fn.name@1.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/fn.name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "glob-parent",
+      "version": "6.0.2",
+      "bom-ref": "glob-parent@6.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/glob-parent@6.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/glob-parent"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "has-flag",
+      "version": "4.0.0",
+      "bom-ref": "has-flag@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/has-flag@4.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/has-flag"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "bom-ref": "ieee754@1.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ieee754@1.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/ieee754"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ignore",
+      "version": "5.3.2",
+      "bom-ref": "ignore@5.3.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ignore@5.3.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/ignore"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "import-fresh",
+      "version": "3.3.0",
+      "bom-ref": "import-fresh@3.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/import-fresh@3.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/import-fresh"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "imurmurhash",
+      "version": "0.1.4",
+      "bom-ref": "imurmurhash@0.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/imurmurhash@0.1.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/imurmurhash"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inherits",
+      "version": "2.0.4",
+      "bom-ref": "inherits@2.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/inherits@2.0.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/inherits"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-arrayish",
+      "version": "0.3.2",
+      "bom-ref": "is-arrayish@0.3.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-arrayish@0.3.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/is-arrayish"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "bom-ref": "is-extglob@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-extglob@2.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/is-extglob"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-glob",
+      "version": "4.0.3",
+      "bom-ref": "is-glob@4.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-glob@4.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/is-glob"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-stream",
+      "version": "2.0.1",
+      "bom-ref": "is-stream@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-stream@2.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/is-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "isexe",
+      "version": "2.0.0",
+      "bom-ref": "isexe@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/isexe@2.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/isexe"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "js-yaml",
+      "version": "4.3.1",
+      "bom-ref": "js-yaml@4.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/js-yaml@4.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/js-yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-buffer",
+      "version": "3.0.1",
+      "bom-ref": "json-buffer@3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/json-buffer@3.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/json-buffer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-schema-traverse",
+      "version": "0.4.1",
+      "bom-ref": "json-schema-traverse@0.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/json-schema-traverse@0.4.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/json-schema-traverse"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-stable-stringify-without-jsonify",
+      "version": "1.0.1",
+      "bom-ref": "json-stable-stringify-without-jsonify@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/json-stable-stringify-without-jsonify@1.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/json-stable-stringify-without-jsonify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "keyv",
+      "version": "4.5.4",
+      "bom-ref": "keyv@4.5.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/keyv@4.5.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/keyv"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kuler",
+      "version": "2.0.0",
+      "bom-ref": "kuler@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/kuler@2.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/kuler"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "levn",
+      "version": "0.4.1",
+      "bom-ref": "levn@0.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/levn@0.4.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/levn"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "locate-path",
+      "version": "6.0.0",
+      "bom-ref": "locate-path@6.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/locate-path@6.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/locate-path"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lodash.merge",
+      "version": "4.6.2",
+      "bom-ref": "lodash.merge@4.6.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lodash.merge@4.6.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/lodash.merge"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "logform",
+      "version": "2.6.1",
+      "bom-ref": "logform@2.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/logform@2.6.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/logform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "loupe",
+      "version": "3.1.4",
+      "bom-ref": "loupe@3.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/loupe@3.1.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/loupe"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "module-alias",
+      "version": "2.2.3",
+      "bom-ref": "module-alias@2.2.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/module-alias@2.2.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/module-alias"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "bom-ref": "ms@2.1.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/ms"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "natural-compare",
+      "version": "1.4.0",
+      "bom-ref": "natural-compare@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/natural-compare@1.4.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/natural-compare"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "one-time",
+      "version": "1.0.0",
+      "bom-ref": "one-time@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/one-time@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/one-time"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "optionator",
+      "version": "0.9.4",
+      "bom-ref": "optionator@0.9.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/optionator@0.9.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/optionator"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "p-limit",
+      "version": "3.1.0",
+      "bom-ref": "p-limit@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/p-limit@3.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/p-limit"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "p-locate",
+      "version": "5.0.0",
+      "bom-ref": "p-locate@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/p-locate@5.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/p-locate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "parent-module",
+      "version": "1.0.1",
+      "bom-ref": "parent-module@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/parent-module@1.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/parent-module"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-exists",
+      "version": "4.0.0",
+      "bom-ref": "path-exists@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/path-exists@4.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/path-exists"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-expression-matcher",
+      "version": "1.5.0",
+      "bom-ref": "path-expression-matcher@1.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/path-expression-matcher@1.5.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/path-expression-matcher"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-key",
+      "version": "3.1.1",
+      "bom-ref": "path-key@3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/path-key@3.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/path-key"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pathval",
+      "version": "2.0.1",
+      "bom-ref": "pathval@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/pathval@2.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/pathval"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "prelude-ls",
+      "version": "1.2.1",
+      "bom-ref": "prelude-ls@1.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/prelude-ls@1.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/prelude-ls"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "prettier",
+      "version": "3.3.3",
+      "bom-ref": "prettier@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/prettier@3.3.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/prettier"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "process",
+      "version": "0.11.10",
+      "bom-ref": "process@0.11.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/process@0.11.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/process"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "punycode",
+      "version": "2.3.1",
+      "bom-ref": "punycode@2.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/punycode@2.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/punycode"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "debugadapter",
       "group": "@vscode",
       "version": "1.68.0",
@@ -146,19 +3320,6 @@
         }
       ],
       "purl": "pkg:npm/%40vscode/debugadapter@1.68.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@vscode/debugadapter/-/debugadapter-1.68.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "0fa824e45c36cb8155f2862696da17a63f950197b1c49168a4dfe6719e98720cd013d760ab62f8e408f718bc52709383e8678b20b731248680f25defd757ac1a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -181,19 +3342,6 @@
         }
       ],
       "purl": "pkg:npm/%40vscode/debugprotocol@1.68.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@vscode/debugprotocol/-/debugprotocol-1.68.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d89dbb772b1a5e6be77ee8451a17debb17c7457ba7a8d3f1b41a11de4a224ce03daddc563434dad732052c214c48727d30f4cf28570179b96cc9a089088950c6"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -215,19 +3363,6 @@
         }
       ],
       "purl": "pkg:npm/async-mutex@0.5.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/async-mutex/-/async-mutex-0.5.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d40f78075f23909dc362adbce2884fc685db7d30391ec43bfcc7f80c485cc8bc77073dbb461e7d89271b07a10f88ff81fa3a2e7ba602c5c31749b142d6d64ac0"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -249,19 +3384,6 @@
         }
       ],
       "purl": "pkg:npm/get-port@7.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/get-port/-/get-port-7.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "401f4d284783837c71570082c0943dfb1c9c6b3ea9041ea243beb0896325d7ddbb9f42a2afa6a53e23fecae88808b2d4e23a4c7b4f1d5dfa5e6ee429a45036cf"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -283,19 +3405,6 @@
         }
       ],
       "purl": "pkg:npm/module-alias@2.2.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/module-alias/-/module-alias-2.2.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "db78390458f8cdd40bfdbeada2bec98be418e2911f347efce0132c958f506f4527256440b7e95018b62645a334283070206db77df10110b8590cfdab862f5ffd"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -317,19 +3426,6 @@
         }
       ],
       "purl": "pkg:npm/pend@1.2.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/pend/-/pend-1.2.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "1776acbf8d94b97721773b7ec57a9f5b538695505efa6c5ada6a88d29839c801d93ef16663763a76b49ffc643503ce9681610df4ace1fd6ae029aea219c1d72e"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -351,19 +3447,6 @@
         }
       ],
       "purl": "pkg:npm/promise-duplex@8.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/promise-duplex/-/promise-duplex-8.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "265ae74fa2993110feb787313fb821fdd9463f6a65d35fe34cf837a532ef14b0537474db4d375cfa0db9ab4aacc02df388ef5102bdcbd5bda7ffefb8cb6dc642"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -385,19 +3468,6 @@
         }
       ],
       "purl": "pkg:npm/promise-readable@8.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/promise-readable/-/promise-readable-8.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "a5e540cfee3dc51a281753a6db06123a5b8aa4e0299e988954e2a043a211fd9016a35e6d05ae19b5c28a493032b5188d255964be297d368161aa2858e1297517"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -419,19 +3489,6 @@
         }
       ],
       "purl": "pkg:npm/promise-socket@8.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/promise-socket/-/promise-socket-8.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "e506f9ef5f5070e9b7ff3aedd032e202c257badbf6bdbe074710a2395ae8d5ec8038c6a4eaf17681322807a7f43359a728c0ac5d6d520bf3bee06dcfea9ee46f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -453,19 +3510,6 @@
         }
       ],
       "purl": "pkg:npm/promise-writable@8.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/promise-writable/-/promise-writable-8.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "427effe6d138d9f8cb5167af3e6fd2166573dbab517619b198f5e038949e2302e7908d95e2ed3fb7e0ab4576fc89cd49cbdaaabce1d5626fac00881e97ef9e54"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -500,23 +3544,31 @@
         }
       ],
       "purl": "pkg:npm/semver@7.8.5",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/semver"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sql.js",
+      "version": "1.17.0",
+      "bom-ref": "qt-qml@1.19.0|sql.js@1.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/sql.js@1.17.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/sql.js"
         }
       ]
     },
@@ -534,19 +3586,6 @@
         }
       ],
       "purl": "pkg:npm/tslib@2.8.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/tslib/-/tslib-2.8.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "8d657304ba659c29a8693af5dd5f5d61b890f7dc2f651774bcd59a0d183e6956117230c5de70e4b3114313ff9f9179ca8699d45249b1e692bfbfc982b4b56a64"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -568,19 +3607,6 @@
         }
       ],
       "purl": "pkg:npm/vscode-jsonrpc@9.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-9.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "49b41257dc917a6011c5e5f0e8b539b12e99ab47bdfc3802097e727a51f6eb76505ae91b4e4f0417c7e34ebaf577389ab1fe06c2525bbd3c059d3ae74055995d"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -602,19 +3628,6 @@
         }
       ],
       "purl": "pkg:npm/vscode-languageclient@10.1.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vscode-languageclient/-/vscode-languageclient-10.1.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "11bc0817e2946f0c43e63ba640da62042bfb0493374627abbf885c6f0fe9e6376c9f0145a51fc1d959b0a9f1f8a795ec2b8ea7907dee800dd6b7025e9071c913"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -636,19 +3649,6 @@
             }
           ],
           "purl": "pkg:npm/balanced-match@4.0.4",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "04bae011c453c17da8ea01b118e08dc8cbc64a9df96287ee633c3d87520c4d198aaadb40659554ebb6dd6fd3ebdaf50703cfa3de2dad25f8cee82ebee26c864c"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
@@ -670,19 +3670,6 @@
             }
           ],
           "purl": "pkg:npm/brace-expansion@5.0.9",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.9.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "49c43822ebc8105d533253fb66dfaf8c9ffff7394f6f64837315b13376e4f2ceade8619d27b28ed5d09c4e274e3c929e3d6df42c4ff6713ef00b23e1a3dfd6c6"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
@@ -704,19 +3691,6 @@
             }
           ],
           "purl": "pkg:npm/minimatch@10.2.6",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
@@ -740,19 +3714,6 @@
         }
       ],
       "purl": "pkg:npm/vscode-languageserver-protocol@3.18.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.18.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "0c5e3df96795e69cb8ccee618686e9eb48e3b0348ad2502a0343ae2812c1be9e36dc73d641c09b859cf7260c9f21ec2c133d9ff14f97ef9c4d2051dd897666db"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -774,19 +3735,6 @@
         }
       ],
       "purl": "pkg:npm/vscode-languageserver-textdocument@1.0.14",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vscode-languageserver-textdocument/-/vscode-languageserver-textdocument-1.0.14.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "110caa24c8b9e761386537f8ea2cd0e058fa5eabaac42c924772796520f54a2b0c7fa45fa5e3961f118113c1abe95d3fdc61c819d0330e7f05f3ed674c60a7a1"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -808,19 +3756,6 @@
         }
       ],
       "purl": "pkg:npm/vscode-languageserver-types@3.18.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vscode-languageserver-types/-/vscode-languageserver-types-3.18.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5c897327b429fe3cd223576ceff1703c05ab3de4d903ba40b655b885d27527ac575892fa751f506270e124e74bcdd2a1510e4c9ba9af50cc3edc370e4106ac3f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -842,28 +3777,1373 @@
         }
       ],
       "purl": "pkg:npm/yauzl@3.4.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "8c81fdc8b47dc2aaf4c0e4b44e906fa3f83fd948191f9a9e3d56e3811962885d0162f399c9a0649cab05fb1f4886dd0eeacaa09c1f77ac220274e64579c26e0f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
       "properties": [
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/yauzl"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "bom-ref": "readable-stream@3.6.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/readable-stream@3.6.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/readable-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "resolve-from",
+      "version": "4.0.0",
+      "bom-ref": "resolve-from@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/resolve-from@4.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/resolve-from"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "bom-ref": "safe-buffer@5.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/safe-buffer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safe-stable-stringify",
+      "version": "2.5.0",
+      "bom-ref": "safe-stable-stringify@2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/safe-stable-stringify@2.5.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/safe-stable-stringify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "bom-ref": "shebang-command@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/shebang-command@2.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/shebang-command"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "bom-ref": "shebang-regex@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/shebang-regex@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/shebang-regex"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "simple-swizzle",
+      "version": "0.2.2",
+      "bom-ref": "simple-swizzle@0.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/simple-swizzle@0.2.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/simple-swizzle"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stack-trace",
+      "version": "0.0.10",
+      "bom-ref": "stack-trace@0.0.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/stack-trace@0.0.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/stack-trace"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "string_decoder",
+      "version": "1.3.0",
+      "bom-ref": "string_decoder@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/string_decoder@1.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/string_decoder"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "strip-json-comments",
+      "version": "3.1.1",
+      "bom-ref": "strip-json-comments@3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/strip-json-comments@3.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/strip-json-comments"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "strnum",
+      "version": "2.3.0",
+      "bom-ref": "strnum@2.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/strnum@2.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/strnum"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "supports-color",
+      "version": "7.2.0",
+      "bom-ref": "supports-color@7.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/supports-color@7.2.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/supports-color"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "text-hex",
+      "version": "1.0.0",
+      "bom-ref": "text-hex@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/text-hex@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/text-hex"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "triple-beam",
+      "version": "1.4.1",
+      "bom-ref": "triple-beam@1.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/triple-beam@1.4.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/triple-beam"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tslib",
+      "version": "2.8.1",
+      "bom-ref": "tslib@2.8.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tslib@2.8.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/tslib"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "type-check",
+      "version": "0.4.0",
+      "bom-ref": "type-check@0.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/type-check@0.4.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/type-check"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "5.6.3",
+      "bom-ref": "typescript@5.6.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/typescript@5.6.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/typescript"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "undici-types",
+      "version": "6.19.8",
+      "bom-ref": "undici-types@6.19.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/undici-types@6.19.8",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/undici-types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "untildify",
+      "version": "5.0.0",
+      "bom-ref": "untildify@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/untildify@5.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/untildify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uri-js",
+      "version": "4.4.1",
+      "bom-ref": "uri-js@4.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/uri-js@4.4.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/uri-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "bom-ref": "util-deprecate@1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/util-deprecate@1.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/util-deprecate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "which",
+      "version": "2.0.2",
+      "bom-ref": "which@2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/which@2.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/which"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "winston-transport-vscode",
+      "version": "0.1.0",
+      "bom-ref": "winston-transport-vscode@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/winston-transport-vscode@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/winston-transport-vscode"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "winston-transport",
+      "version": "4.8.0",
+      "bom-ref": "winston-transport@4.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/winston-transport@4.8.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/winston-transport"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "readable-stream",
+          "version": "4.5.2",
+          "bom-ref": "winston-transport@4.8.0|readable-stream@4.5.2",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/readable-stream@4.5.2",
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "../qt-lib/node_modules/winston-transport/node_modules/readable-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "winston",
+      "version": "3.15.0",
+      "bom-ref": "winston@3.15.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/winston@3.15.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/winston"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "word-wrap",
+      "version": "1.2.5",
+      "bom-ref": "word-wrap@1.2.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/word-wrap@1.2.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/word-wrap"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xml-naming",
+      "version": "0.1.0",
+      "bom-ref": "xml-naming@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xml-naming@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/xml-naming"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yocto-queue",
+      "version": "0.1.0",
+      "bom-ref": "yocto-queue@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/yocto-queue@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "../qt-lib/node_modules/yocto-queue"
+        }
+      ]
     }
   ],
   "dependencies": [
+    {
+      "ref": "@colors/colors@1.6.0"
+    },
+    {
+      "ref": "@dabh/diagnostics@2.0.3",
+      "dependsOn": [
+        "colorspace@1.1.4",
+        "enabled@2.0.0",
+        "kuler@2.0.0"
+      ]
+    },
+    {
+      "ref": "@eslint-community/eslint-utils@4.10.1",
+      "dependsOn": [
+        "eslint-visitor-keys@3.4.3",
+        "eslint@9.39.5"
+      ]
+    },
+    {
+      "ref": "@eslint-community/regexpp@4.12.2"
+    },
+    {
+      "ref": "@eslint/config-array@0.21.2",
+      "dependsOn": [
+        "@eslint/config-array@0.21.2|minimatch@3.1.5",
+        "@eslint/object-schema@2.1.7",
+        "debug@4.3.7"
+      ]
+    },
+    {
+      "ref": "@eslint/config-array@0.21.2|minimatch@3.1.5",
+      "dependsOn": [
+        "brace-expansion@1.1.18"
+      ]
+    },
+    {
+      "ref": "@eslint/config-helpers@0.4.2",
+      "dependsOn": [
+        "@eslint/core@0.17.0"
+      ]
+    },
+    {
+      "ref": "@eslint/core@0.17.0",
+      "dependsOn": [
+        "@types/json-schema@7.0.15"
+      ]
+    },
+    {
+      "ref": "@eslint/eslintrc@3.3.6",
+      "dependsOn": [
+        "@eslint/eslintrc@3.3.6|globals@14.0.0",
+        "@eslint/eslintrc@3.3.6|minimatch@3.1.5",
+        "ajv@6.14.0",
+        "debug@4.3.7",
+        "espree@10.4.0",
+        "ignore@5.3.2",
+        "import-fresh@3.3.0",
+        "js-yaml@4.3.1",
+        "strip-json-comments@3.1.1"
+      ]
+    },
+    {
+      "ref": "@eslint/eslintrc@3.3.6|globals@14.0.0"
+    },
+    {
+      "ref": "@eslint/eslintrc@3.3.6|minimatch@3.1.5",
+      "dependsOn": [
+        "brace-expansion@1.1.18"
+      ]
+    },
+    {
+      "ref": "@eslint/js@9.39.5"
+    },
+    {
+      "ref": "@eslint/object-schema@2.1.7"
+    },
+    {
+      "ref": "@eslint/plugin-kit@0.4.1",
+      "dependsOn": [
+        "@eslint/core@0.17.0",
+        "levn@0.4.1"
+      ]
+    },
+    {
+      "ref": "@humanfs/core@0.19.2",
+      "dependsOn": [
+        "@humanfs/types@0.15.0"
+      ]
+    },
+    {
+      "ref": "@humanfs/node@0.16.8",
+      "dependsOn": [
+        "@humanfs/core@0.19.2",
+        "@humanfs/types@0.15.0",
+        "@humanwhocodes/retry@0.4.3"
+      ]
+    },
+    {
+      "ref": "@humanfs/types@0.15.0"
+    },
+    {
+      "ref": "@humanwhocodes/module-importer@1.0.1"
+    },
+    {
+      "ref": "@humanwhocodes/retry@0.4.3"
+    },
+    {
+      "ref": "@microsoft/1ds-core-js@4.3.10",
+      "dependsOn": [
+        "@microsoft/applicationinsights-core-js@3.3.10",
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-async@0.5.4",
+        "@nevware21/ts-utils@0.15.0"
+      ]
+    },
+    {
+      "ref": "@microsoft/1ds-post-js@4.3.10",
+      "dependsOn": [
+        "@microsoft/1ds-core-js@4.3.10",
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-async@0.5.4",
+        "@nevware21/ts-utils@0.15.0"
+      ]
+    },
+    {
+      "ref": "@microsoft/applicationinsights-channel-js@3.3.10",
+      "dependsOn": [
+        "@microsoft/applicationinsights-common@3.3.10",
+        "@microsoft/applicationinsights-core-js@3.3.10",
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-async@0.5.4",
+        "@nevware21/ts-utils@0.15.0",
+        "tslib@2.8.1"
+      ]
+    },
+    {
+      "ref": "@microsoft/applicationinsights-common@3.3.10",
+      "dependsOn": [
+        "@microsoft/applicationinsights-core-js@3.3.10",
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-utils@0.15.0",
+        "tslib@2.8.1"
+      ]
+    },
+    {
+      "ref": "@microsoft/applicationinsights-core-js@3.3.10",
+      "dependsOn": [
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-async@0.5.4",
+        "@nevware21/ts-utils@0.15.0",
+        "tslib@2.8.1"
+      ]
+    },
+    {
+      "ref": "@microsoft/applicationinsights-shims@3.0.1",
+      "dependsOn": [
+        "@nevware21/ts-utils@0.15.0"
+      ]
+    },
+    {
+      "ref": "@microsoft/applicationinsights-web-basic@3.3.10",
+      "dependsOn": [
+        "@microsoft/applicationinsights-channel-js@3.3.10",
+        "@microsoft/applicationinsights-common@3.3.10",
+        "@microsoft/applicationinsights-core-js@3.3.10",
+        "@microsoft/applicationinsights-shims@3.0.1",
+        "@microsoft/dynamicproto-js@2.0.3",
+        "@nevware21/ts-async@0.5.4",
+        "@nevware21/ts-utils@0.15.0",
+        "tslib@2.8.1"
+      ]
+    },
+    {
+      "ref": "@microsoft/dynamicproto-js@2.0.3",
+      "dependsOn": [
+        "@nevware21/ts-utils@0.15.0"
+      ]
+    },
+    {
+      "ref": "@nevware21/ts-async@0.5.4",
+      "dependsOn": [
+        "@nevware21/ts-utils@0.15.0"
+      ]
+    },
+    {
+      "ref": "@nevware21/ts-utils@0.15.0"
+    },
+    {
+      "ref": "@nodable/entities@2.1.0"
+    },
+    {
+      "ref": "@types/async@3.2.24"
+    },
+    {
+      "ref": "@types/chai@5.2.2",
+      "dependsOn": [
+        "@types/deep-eql@4.0.2"
+      ]
+    },
+    {
+      "ref": "@types/deep-eql@4.0.2"
+    },
+    {
+      "ref": "@types/estree@1.0.9"
+    },
+    {
+      "ref": "@types/json-schema@7.0.15"
+    },
+    {
+      "ref": "@types/node@20.17.0",
+      "dependsOn": [
+        "undici-types@6.19.8"
+      ]
+    },
+    {
+      "ref": "@types/triple-beam@1.3.5"
+    },
+    {
+      "ref": "@types/vscode@1.94.0"
+    },
+    {
+      "ref": "@vscode/extension-telemetry@1.1.0",
+      "dependsOn": [
+        "@microsoft/1ds-core-js@4.3.10",
+        "@microsoft/1ds-post-js@4.3.10",
+        "@microsoft/applicationinsights-web-basic@3.3.10"
+      ]
+    },
+    {
+      "ref": "abort-controller@3.0.0",
+      "dependsOn": [
+        "event-target-shim@5.0.1"
+      ]
+    },
+    {
+      "ref": "acorn-jsx@5.3.2",
+      "dependsOn": [
+        "acorn@8.18.0"
+      ]
+    },
+    {
+      "ref": "acorn@8.18.0"
+    },
+    {
+      "ref": "ajv@6.14.0",
+      "dependsOn": [
+        "fast-deep-equal@3.1.3",
+        "fast-json-stable-stringify@2.1.0",
+        "json-schema-traverse@0.4.1",
+        "uri-js@4.4.1"
+      ]
+    },
+    {
+      "ref": "ansi-styles@4.3.0",
+      "dependsOn": [
+        "color-convert@2.0.1"
+      ]
+    },
+    {
+      "ref": "argparse@2.0.1"
+    },
+    {
+      "ref": "assertion-error@2.0.1"
+    },
+    {
+      "ref": "async@3.2.6"
+    },
+    {
+      "ref": "balanced-match@1.0.2"
+    },
+    {
+      "ref": "base64-js@1.5.1"
+    },
+    {
+      "ref": "brace-expansion@1.1.18",
+      "dependsOn": [
+        "balanced-match@1.0.2",
+        "concat-map@0.0.1"
+      ]
+    },
+    {
+      "ref": "buffer@6.0.3",
+      "dependsOn": [
+        "base64-js@1.5.1",
+        "ieee754@1.2.1"
+      ]
+    },
+    {
+      "ref": "callsites@3.1.0"
+    },
+    {
+      "ref": "chai@5.2.1",
+      "dependsOn": [
+        "assertion-error@2.0.1",
+        "check-error@2.1.1",
+        "deep-eql@5.0.2",
+        "loupe@3.1.4",
+        "pathval@2.0.1"
+      ]
+    },
+    {
+      "ref": "chalk@4.1.2",
+      "dependsOn": [
+        "ansi-styles@4.3.0",
+        "supports-color@7.2.0"
+      ]
+    },
+    {
+      "ref": "check-error@2.1.1"
+    },
+    {
+      "ref": "color-convert@2.0.1",
+      "dependsOn": [
+        "color-name@1.1.4"
+      ]
+    },
+    {
+      "ref": "color-name@1.1.4"
+    },
+    {
+      "ref": "color-string@1.9.1",
+      "dependsOn": [
+        "color-name@1.1.4",
+        "simple-swizzle@0.2.2"
+      ]
+    },
+    {
+      "ref": "color@3.2.1",
+      "dependsOn": [
+        "color-string@1.9.1",
+        "color@3.2.1|color-convert@1.9.3"
+      ]
+    },
+    {
+      "ref": "color@3.2.1|color-convert@1.9.3",
+      "dependsOn": [
+        "color@3.2.1|color-name@1.1.3"
+      ]
+    },
+    {
+      "ref": "color@3.2.1|color-name@1.1.3"
+    },
+    {
+      "ref": "colorspace@1.1.4",
+      "dependsOn": [
+        "color@3.2.1",
+        "text-hex@1.0.0"
+      ]
+    },
+    {
+      "ref": "concat-map@0.0.1"
+    },
+    {
+      "ref": "cross-spawn@7.0.6",
+      "dependsOn": [
+        "path-key@3.1.1",
+        "shebang-command@2.0.0",
+        "which@2.0.2"
+      ]
+    },
+    {
+      "ref": "debug@4.3.7",
+      "dependsOn": [
+        "ms@2.1.3"
+      ]
+    },
+    {
+      "ref": "deep-eql@5.0.2"
+    },
+    {
+      "ref": "deep-is@0.1.4"
+    },
+    {
+      "ref": "enabled@2.0.0"
+    },
+    {
+      "ref": "escape-string-regexp@4.0.0"
+    },
+    {
+      "ref": "eslint-scope@8.4.0",
+      "dependsOn": [
+        "esrecurse@4.3.0",
+        "estraverse@5.3.0"
+      ]
+    },
+    {
+      "ref": "eslint-visitor-keys@3.4.3"
+    },
+    {
+      "ref": "eslint@9.39.5",
+      "dependsOn": [
+        "@eslint-community/eslint-utils@4.10.1",
+        "@eslint-community/regexpp@4.12.2",
+        "@eslint/config-array@0.21.2",
+        "@eslint/config-helpers@0.4.2",
+        "@eslint/core@0.17.0",
+        "@eslint/eslintrc@3.3.6",
+        "@eslint/js@9.39.5",
+        "@eslint/plugin-kit@0.4.1",
+        "@humanfs/node@0.16.8",
+        "@humanwhocodes/module-importer@1.0.1",
+        "@humanwhocodes/retry@0.4.3",
+        "@types/estree@1.0.9",
+        "ajv@6.14.0",
+        "chalk@4.1.2",
+        "cross-spawn@7.0.6",
+        "debug@4.3.7",
+        "escape-string-regexp@4.0.0",
+        "eslint-scope@8.4.0",
+        "eslint@9.39.5|eslint-visitor-keys@4.2.1",
+        "eslint@9.39.5|minimatch@3.1.5",
+        "espree@10.4.0",
+        "esquery@1.6.0",
+        "esutils@2.0.3",
+        "fast-deep-equal@3.1.3",
+        "file-entry-cache@8.0.0",
+        "find-up@5.0.0",
+        "glob-parent@6.0.2",
+        "ignore@5.3.2",
+        "imurmurhash@0.1.4",
+        "is-glob@4.0.3",
+        "json-stable-stringify-without-jsonify@1.0.1",
+        "lodash.merge@4.6.2",
+        "natural-compare@1.4.0",
+        "optionator@0.9.4"
+      ]
+    },
+    {
+      "ref": "eslint@9.39.5|eslint-visitor-keys@4.2.1"
+    },
+    {
+      "ref": "eslint@9.39.5|minimatch@3.1.5",
+      "dependsOn": [
+        "brace-expansion@1.1.18"
+      ]
+    },
+    {
+      "ref": "espree@10.4.0",
+      "dependsOn": [
+        "acorn-jsx@5.3.2",
+        "acorn@8.18.0",
+        "espree@10.4.0|eslint-visitor-keys@4.2.1"
+      ]
+    },
+    {
+      "ref": "espree@10.4.0|eslint-visitor-keys@4.2.1"
+    },
+    {
+      "ref": "esquery@1.6.0",
+      "dependsOn": [
+        "estraverse@5.3.0"
+      ]
+    },
+    {
+      "ref": "esrecurse@4.3.0",
+      "dependsOn": [
+        "estraverse@5.3.0"
+      ]
+    },
+    {
+      "ref": "estraverse@5.3.0"
+    },
+    {
+      "ref": "esutils@2.0.3"
+    },
+    {
+      "ref": "event-target-shim@5.0.1"
+    },
+    {
+      "ref": "events@3.3.0"
+    },
+    {
+      "ref": "fast-deep-equal@3.1.3"
+    },
+    {
+      "ref": "fast-json-stable-stringify@2.1.0"
+    },
+    {
+      "ref": "fast-levenshtein@2.0.6"
+    },
+    {
+      "ref": "fast-xml-builder@1.2.0",
+      "dependsOn": [
+        "path-expression-matcher@1.5.0",
+        "xml-naming@0.1.0"
+      ]
+    },
+    {
+      "ref": "fast-xml-parser@5.8.0",
+      "dependsOn": [
+        "@nodable/entities@2.1.0",
+        "fast-xml-builder@1.2.0",
+        "path-expression-matcher@1.5.0",
+        "strnum@2.3.0",
+        "xml-naming@0.1.0"
+      ]
+    },
+    {
+      "ref": "fecha@4.2.3"
+    },
+    {
+      "ref": "file-entry-cache@8.0.0",
+      "dependsOn": [
+        "flat-cache@4.0.1"
+      ]
+    },
+    {
+      "ref": "find-up@5.0.0",
+      "dependsOn": [
+        "locate-path@6.0.0",
+        "path-exists@4.0.0"
+      ]
+    },
+    {
+      "ref": "flat-cache@4.0.1",
+      "dependsOn": [
+        "flatted@3.4.4",
+        "keyv@4.5.4"
+      ]
+    },
+    {
+      "ref": "flatted@3.4.4"
+    },
+    {
+      "ref": "fn.name@1.1.0"
+    },
+    {
+      "ref": "glob-parent@6.0.2",
+      "dependsOn": [
+        "is-glob@4.0.3"
+      ]
+    },
+    {
+      "ref": "has-flag@4.0.0"
+    },
+    {
+      "ref": "ieee754@1.2.1"
+    },
+    {
+      "ref": "ignore@5.3.2"
+    },
+    {
+      "ref": "import-fresh@3.3.0",
+      "dependsOn": [
+        "parent-module@1.0.1",
+        "resolve-from@4.0.0"
+      ]
+    },
+    {
+      "ref": "imurmurhash@0.1.4"
+    },
+    {
+      "ref": "inherits@2.0.4"
+    },
+    {
+      "ref": "is-arrayish@0.3.2"
+    },
+    {
+      "ref": "is-extglob@2.1.1"
+    },
+    {
+      "ref": "is-glob@4.0.3",
+      "dependsOn": [
+        "is-extglob@2.1.1"
+      ]
+    },
+    {
+      "ref": "is-stream@2.0.1"
+    },
+    {
+      "ref": "isexe@2.0.0"
+    },
+    {
+      "ref": "js-yaml@4.3.1",
+      "dependsOn": [
+        "argparse@2.0.1"
+      ]
+    },
+    {
+      "ref": "json-buffer@3.0.1"
+    },
+    {
+      "ref": "json-schema-traverse@0.4.1"
+    },
+    {
+      "ref": "json-stable-stringify-without-jsonify@1.0.1"
+    },
+    {
+      "ref": "keyv@4.5.4",
+      "dependsOn": [
+        "json-buffer@3.0.1"
+      ]
+    },
+    {
+      "ref": "kuler@2.0.0"
+    },
+    {
+      "ref": "levn@0.4.1",
+      "dependsOn": [
+        "prelude-ls@1.2.1",
+        "type-check@0.4.0"
+      ]
+    },
+    {
+      "ref": "locate-path@6.0.0",
+      "dependsOn": [
+        "p-locate@5.0.0"
+      ]
+    },
+    {
+      "ref": "lodash.merge@4.6.2"
+    },
+    {
+      "ref": "logform@2.6.1",
+      "dependsOn": [
+        "@colors/colors@1.6.0",
+        "@types/triple-beam@1.3.5",
+        "fecha@4.2.3",
+        "ms@2.1.3",
+        "safe-stable-stringify@2.5.0",
+        "triple-beam@1.4.1"
+      ]
+    },
+    {
+      "ref": "loupe@3.1.4"
+    },
+    {
+      "ref": "module-alias@2.2.3"
+    },
+    {
+      "ref": "ms@2.1.3"
+    },
+    {
+      "ref": "natural-compare@1.4.0"
+    },
+    {
+      "ref": "one-time@1.0.0",
+      "dependsOn": [
+        "fn.name@1.1.0"
+      ]
+    },
+    {
+      "ref": "optionator@0.9.4",
+      "dependsOn": [
+        "deep-is@0.1.4",
+        "fast-levenshtein@2.0.6",
+        "levn@0.4.1",
+        "prelude-ls@1.2.1",
+        "type-check@0.4.0",
+        "word-wrap@1.2.5"
+      ]
+    },
+    {
+      "ref": "p-limit@3.1.0",
+      "dependsOn": [
+        "yocto-queue@0.1.0"
+      ]
+    },
+    {
+      "ref": "p-locate@5.0.0",
+      "dependsOn": [
+        "p-limit@3.1.0"
+      ]
+    },
+    {
+      "ref": "parent-module@1.0.1",
+      "dependsOn": [
+        "callsites@3.1.0"
+      ]
+    },
+    {
+      "ref": "path-exists@4.0.0"
+    },
+    {
+      "ref": "path-expression-matcher@1.5.0"
+    },
+    {
+      "ref": "path-key@3.1.1"
+    },
+    {
+      "ref": "pathval@2.0.1"
+    },
+    {
+      "ref": "prelude-ls@1.2.1"
+    },
+    {
+      "ref": "prettier@3.3.3"
+    },
+    {
+      "ref": "process@0.11.10"
+    },
+    {
+      "ref": "punycode@2.3.1"
+    },
     {
       "ref": "qt-qml@1.19.0",
       "dependsOn": [
@@ -874,6 +5154,7 @@
         "qt-qml@1.19.0|module-alias@2.2.3",
         "qt-qml@1.19.0|promise-socket@8.0.0",
         "qt-qml@1.19.0|qt-lib@1.19.0",
+        "qt-qml@1.19.0|sql.js@1.17.0",
         "qt-qml@1.19.0|vscode-languageclient@10.1.1",
         "qt-qml@1.19.0|yauzl@3.4.0"
       ]
@@ -922,10 +5203,30 @@
       "ref": "qt-qml@1.19.0|promise-writable@8.0.0"
     },
     {
-      "ref": "qt-qml@1.19.0|qt-lib@1.19.0"
+      "ref": "qt-qml@1.19.0|qt-lib@1.19.0",
+      "dependsOn": [
+        "@types/async@3.2.24",
+        "@types/chai@5.2.2",
+        "@types/node@20.17.0",
+        "@types/vscode@1.94.0",
+        "@vscode/extension-telemetry@1.1.0",
+        "async@3.2.6",
+        "chai@5.2.1",
+        "eslint@9.39.5",
+        "fast-xml-parser@5.8.0",
+        "module-alias@2.2.3",
+        "prettier@3.3.3",
+        "typescript@5.6.3",
+        "untildify@5.0.0",
+        "winston-transport-vscode@0.1.0",
+        "winston@3.15.0"
+      ]
     },
     {
       "ref": "qt-qml@1.19.0|semver@7.8.5"
+    },
+    {
+      "ref": "qt-qml@1.19.0|sql.js@1.17.0"
     },
     {
       "ref": "qt-qml@1.19.0|tslib@2.8.0"
@@ -975,6 +5276,150 @@
       "dependsOn": [
         "qt-qml@1.19.0|pend@1.2.0"
       ]
+    },
+    {
+      "ref": "readable-stream@3.6.2",
+      "dependsOn": [
+        "inherits@2.0.4",
+        "string_decoder@1.3.0",
+        "util-deprecate@1.0.2"
+      ]
+    },
+    {
+      "ref": "resolve-from@4.0.0"
+    },
+    {
+      "ref": "safe-buffer@5.2.1"
+    },
+    {
+      "ref": "safe-stable-stringify@2.5.0"
+    },
+    {
+      "ref": "shebang-command@2.0.0",
+      "dependsOn": [
+        "shebang-regex@3.0.0"
+      ]
+    },
+    {
+      "ref": "shebang-regex@3.0.0"
+    },
+    {
+      "ref": "simple-swizzle@0.2.2",
+      "dependsOn": [
+        "is-arrayish@0.3.2"
+      ]
+    },
+    {
+      "ref": "stack-trace@0.0.10"
+    },
+    {
+      "ref": "string_decoder@1.3.0",
+      "dependsOn": [
+        "safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "strip-json-comments@3.1.1"
+    },
+    {
+      "ref": "strnum@2.3.0"
+    },
+    {
+      "ref": "supports-color@7.2.0",
+      "dependsOn": [
+        "has-flag@4.0.0"
+      ]
+    },
+    {
+      "ref": "text-hex@1.0.0"
+    },
+    {
+      "ref": "triple-beam@1.4.1"
+    },
+    {
+      "ref": "tslib@2.8.1"
+    },
+    {
+      "ref": "type-check@0.4.0",
+      "dependsOn": [
+        "prelude-ls@1.2.1"
+      ]
+    },
+    {
+      "ref": "typescript@5.6.3"
+    },
+    {
+      "ref": "undici-types@6.19.8"
+    },
+    {
+      "ref": "untildify@5.0.0"
+    },
+    {
+      "ref": "uri-js@4.4.1",
+      "dependsOn": [
+        "punycode@2.3.1"
+      ]
+    },
+    {
+      "ref": "util-deprecate@1.0.2"
+    },
+    {
+      "ref": "which@2.0.2",
+      "dependsOn": [
+        "isexe@2.0.0"
+      ]
+    },
+    {
+      "ref": "winston-transport-vscode@0.1.0",
+      "dependsOn": [
+        "logform@2.6.1",
+        "triple-beam@1.4.1",
+        "winston-transport@4.8.0",
+        "winston@3.15.0"
+      ]
+    },
+    {
+      "ref": "winston-transport@4.8.0",
+      "dependsOn": [
+        "logform@2.6.1",
+        "triple-beam@1.4.1",
+        "winston-transport@4.8.0|readable-stream@4.5.2"
+      ]
+    },
+    {
+      "ref": "winston-transport@4.8.0|readable-stream@4.5.2",
+      "dependsOn": [
+        "abort-controller@3.0.0",
+        "buffer@6.0.3",
+        "events@3.3.0",
+        "process@0.11.10",
+        "string_decoder@1.3.0"
+      ]
+    },
+    {
+      "ref": "winston@3.15.0",
+      "dependsOn": [
+        "@colors/colors@1.6.0",
+        "@dabh/diagnostics@2.0.3",
+        "async@3.2.6",
+        "is-stream@2.0.1",
+        "logform@2.6.1",
+        "one-time@1.0.0",
+        "readable-stream@3.6.2",
+        "safe-stable-stringify@2.5.0",
+        "stack-trace@0.0.10",
+        "triple-beam@1.4.1",
+        "winston-transport@4.8.0"
+      ]
+    },
+    {
+      "ref": "word-wrap@1.2.5"
+    },
+    {
+      "ref": "xml-naming@0.1.0"
+    },
+    {
+      "ref": "yocto-queue@0.1.0"
     }
   ]
 }

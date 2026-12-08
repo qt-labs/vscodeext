@@ -1,15 +1,8 @@
 {
   "name": "qt-lib",
   "version": "1.19.0",
-  "exports": {
-    ".": {
-      "types": "./out/index.d.ts",
-      "default": "./out/index.js"
-    },
-    "./src/*": "./src/*.ts",
-    "./src/*.ts": "./src/*.ts",
-    "./qch/types": "./src/qch/types.ts"
-  },
+  "main": "out/index.js",
+  "types": "out/index.d.ts",
   "files": [
     "out"
   ],
@@ -26,7 +19,6 @@
     "@types/async": "^3.2.24",
     "@types/chai": "^5.2.2",
     "@types/node": "^20.17.0",
-    "@types/sql.js": "^1.16.1",
     "@types/vscode": "^1.94.0",
     "chai": "^5.2.1",
     "eslint": "^9.21.0",
@@ -38,7 +30,6 @@
     "async": "^3.2.6",
     "fast-xml-parser": "^5.3.4",
     "module-alias": "^2.2.3",
-    "sql.js": "^1.17.0",
     "untildify": "^5.0.0",
     "winston": "^3.15.0",
     "winston-transport-vscode": "^0.1.0"
