@@ -10,15 +10,16 @@ import {
   getCurrentGlobalAdditionalQtPaths,
   getCurrentGlobalQtInstallationRoot
 } from '@/installation-root';
-import { fsDir, fsFile } from 'qt-lib';
-import { QchReader } from '@/qch/reader';
+import { fsFile } from 'qt-lib';
+import { QchLibrary } from '@/qch/library';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 import { findDocRoots } from './doc-discovery';
 import { HtmlFullTextIndex } from './text-search';
-import { createSqlJsService } from '@/api-services';
+import { getSqlJs } from '@/api-services';
 
 export class QtHelpDataManager {
-  private _readersPromise: Promise<QchReader[]> = Promise.resolve([]);
+  private _libraryPromise: Promise<QchLibrary | undefined> =
+    Promise.resolve(undefined);
   private readonly _fullTextIndex = new HtmlFullTextIndex();
   private _fullTextIndexBuild: Promise<void> = Promise.resolve();
   private _selectedPackage: DocRootInfo | undefined;
@@ -43,7 +44,7 @@ export class QtHelpDataManager {
     }
 
     this._selectedPackage = p;
-    void this._rebuild(p.fsPath);
+    this._rebuild(p.fsPath);
   }
 
   public getHomeUri() {
@@ -57,17 +58,13 @@ export class QtHelpDataManager {
   }
 
   public async readToc() {
-    const readers = await this._readersPromise;
-    const results = await Promise.all(readers.map((r) => r.readToc()));
-
-    return results.flat();
+    const library = await this._libraryPromise;
+    return library?.readToc() ?? [];
   }
 
   public async readIndexes() {
-    const readers = await this._readersPromise;
-    const results = await Promise.all(readers.map((r) => r.readIndexes()));
-
-    return results.flat();
+    const library = await this._libraryPromise;
+    return library?.readIndexes() ?? [];
   }
 
   public async searchFullText(keyword: string) {
@@ -76,13 +73,17 @@ export class QtHelpDataManager {
     return Promise.resolve(results);
   }
 
-  private async _rebuild(docRootDir: string) {
-    const sqlJs = await createSqlJsService().start();
+  private _rebuild(docRootDir: string) {
+    const prev = this._libraryPromise;
+    this._libraryPromise = getSqlJs().then((sqlJs) =>
+      QchLibrary.open(sqlJs, docRootDir)
+    );
 
-    this._readersPromise = Promise.all(
-      fsDir(docRootDir)
-        .findFiles('*.qch')
-        .map((filePath) => new QchReader(sqlJs, filePath))
+    void prev.then(
+      (lib) => {
+        lib?.dispose();
+      },
+      () => undefined
     );
 
     this._fullTextIndexBuild = this._fullTextIndex.build(docRootDir);

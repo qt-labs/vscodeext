@@ -12,6 +12,22 @@ import { TmScopesFinder } from './textmate/scopes-finder';
 
 let sqlPromise: Promise<SqlJsStatic> | undefined;
 
+export async function getSqlJs() {
+  if (!sqlPromise) {
+    // here we need 'sql-wasm.wasm'
+    const qtcore = getQtExtInfo('qt-core');
+    const wasmDist = path.join(qtcore.path ?? '', 'res', 'others');
+
+    sqlPromise = initSqlJs({
+      locateFile: (file) => {
+        return path.join(wasmDist, file);
+      }
+    });
+  }
+
+  return sqlPromise;
+}
+
 export function createCoreServices(): CoreServices {
   return {
     qch: createQchService(),
@@ -20,7 +36,8 @@ export function createCoreServices(): CoreServices {
   };
 }
 
-export function createQchService() {
+// helpers
+function createQchService() {
   return {
     lookupIndex: async (
       rootDir: string,
@@ -34,7 +51,7 @@ export function createQchService() {
         return [];
       }
 
-      const lib = await QchLibrary.open(sqlJs, rootDir);
+      const lib = QchLibrary.open(sqlJs, rootDir);
       const result = lib.lookupIndex(name, fileNameLike, anchor);
       lib.dispose();
 
@@ -43,27 +60,13 @@ export function createQchService() {
   };
 }
 
-export function createSqlJsService() {
+function createSqlJsService() {
   return {
-    start: async () => {
-      if (!sqlPromise) {
-        // here we need 'sql-wasm.wasm'
-        const qtcore = getQtExtInfo('qt-core');
-        const wasmDist = path.join(qtcore.path ?? '', 'res', 'others');
-
-        sqlPromise = initSqlJs({
-          locateFile: (file) => {
-            return path.join(wasmDist, file);
-          }
-        });
-      }
-
-      return sqlPromise;
-    }
+    start: getSqlJs
   };
 }
 
-export function createTextmateService() {
+function createTextmateService() {
   return {
     findScopesAt: async (scope: string, doc: TextDocument, pos: Position) => {
       const tm = getTmContext();

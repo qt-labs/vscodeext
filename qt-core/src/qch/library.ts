@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import { SqlJsStatic, ParamsObject } from 'sql.js';
-import { fsDir } from 'qt-lib';
+import { createLogger, fsDir } from 'qt-lib';
 import { QchReader } from './reader';
+
+const logger = createLogger('qch-library');
 
 export class QchLibrary {
   private constructor(
@@ -17,14 +19,15 @@ export class QchLibrary {
     });
   }
 
-  public static async open(sqljs: SqlJsStatic, rootDir: string) {
+  public static open(sqljs: SqlJsStatic, rootDir: string) {
     const files = fsDir(rootDir).findFiles('*.qch');
-    const results = await Promise.allSettled(
-      files.map((f) => new QchReader(sqljs, f))
-    );
-
-    const readers = results.flatMap((r) => {
-      return r.status === 'fulfilled' ? [r.value] : [];
+    const readers = files.flatMap((f) => {
+      try {
+        return [new QchReader(sqljs, f)];
+      } catch (e) {
+        logger.warn(`Failed to open ${f}: ${String(e)}`);
+        return [];
+      }
     });
 
     return new QchLibrary(rootDir, readers);
@@ -32,6 +35,14 @@ export class QchLibrary {
 
   public get rootDir() {
     return this._rootDir;
+  }
+
+  public readToc() {
+    return this._readers.flatMap((r) => r.readToc());
+  }
+
+  public readIndexes() {
+    return this._readers.flatMap((r) => r.readIndexes());
   }
 
   public lookupIndex(name: string, fileNameLike?: string, anchor?: string) {
