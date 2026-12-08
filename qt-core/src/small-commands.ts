@@ -30,7 +30,7 @@ export function registerOpenSettingsCommand() {
     telemetry.sendAction('openSettings');
     void vscode.commands.executeCommand(
       'workbench.action.openSettings',
-      AllQtExtIds.map((id) => (getQtExtInfo(id).settingKey)).join(' ')
+      AllQtExtIds.map((id) => (getQtExtInfo(id).settingsFilter)).join(' ')
     );
   });
 }
