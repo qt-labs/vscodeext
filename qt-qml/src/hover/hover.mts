@@ -10,7 +10,7 @@ import {
   ExtensionContext
 } from 'vscode';
 
-import { createMarkdownHover, CoreApiFolderView } from 'qt-lib';
+import { createMarkdownHover, CoreApiFolderAccessor } from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
 import { getQtCoreApi } from '@/extension.mjs';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic.mts';
@@ -71,7 +71,7 @@ function createLinkTextFor(topic: QmlDocTopic) {
 
 // helpers
 function findCurrentQtFor(uri: Uri) {
-  const qtcore = CoreApiFolderView.fromUri(getQtCoreApi(), uri);
+  const qtcore = CoreApiFolderAccessor.fromUri(getQtCoreApi(), uri);
   const qtworkspace = qtcore?.workspaceFeatures;
 
   if (qtworkspace?.isCMake) {

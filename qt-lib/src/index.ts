@@ -3,7 +3,7 @@ export * from './logger-wrapper';
 export * from './project';
 export * from './util';
 export * from './core-api';
-export * from './core-api-helper';
+export * from './core-api-accessor';
 export * from './constants';
 export * from './state';
 export * from './telemetry';

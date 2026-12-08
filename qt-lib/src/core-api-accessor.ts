@@ -12,7 +12,7 @@ import {
 } from './core-api';
 import { CoreKey } from './constants';
 
-export class CoreApiFolderView {
+export class CoreApiFolderAccessor {
   constructor(
     private readonly _api: CoreAPI,
     private readonly _folder: WorkspaceFolder
@@ -41,7 +41,7 @@ export class CoreApiFolderView {
   // factories
   static fromUri(api: CoreAPI | undefined, uri: Uri) {
     const folder = workspace.getWorkspaceFolder(uri);
-    return CoreApiFolderView.fromFolder(api, folder);
+    return CoreApiFolderAccessor.fromFolder(api, folder);
   }
 
   static fromFolder(
@@ -52,7 +52,7 @@ export class CoreApiFolderView {
       return undefined;
     }
 
-    return new CoreApiFolderView(api, folder);
+    return new CoreApiFolderAccessor(api, folder);
   }
 }
 
