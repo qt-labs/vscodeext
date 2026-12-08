@@ -12,8 +12,8 @@ import {
   setupVSCodeSettings,
   installRequiredExtensions
 } from './runTestHelper.mjs';
-import { ExtensionInstallInfo } from 'qt-lib/src/test-vscode-install.ts';
 import {
+  ExtensionInstallInfo,
   resolveVSCodeExecutable,
   getSharedVSCodeCachePath
 } from '../../qt-lib/src/test-vscode-install.js';

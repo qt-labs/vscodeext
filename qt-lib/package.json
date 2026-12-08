@@ -1,8 +1,15 @@
 {
   "name": "qt-lib",
   "version": "1.19.0",
-  "main": "out/index.js",
-  "types": "out/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./out/index.d.ts",
+      "default": "./out/index.js"
+    },
+    "./src/*": "./src/*.ts",
+    "./src/*.ts": "./src/*.ts",
+    "./qch/types": "./src/qch/types.ts"
+  },
   "files": [
     "out"
   ],

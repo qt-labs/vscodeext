@@ -23,4 +23,4 @@ export * from './dotnet';
 export * from './settings/settings';
 export * from './fs-utils';
 export * from './markdown';
-export * as Qch from './qch/index';
+export * from './qch';

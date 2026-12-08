@@ -1,16 +1,7 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-export {
-  type DocPageRef,
-  type TocEntry,
-  type IndexEntry,
-  type SearchResultEntry,
-  isTocEntry,
-  isIndexEntry,
-  isSameDocPageRef,
-  isSearchResultEntry
-} from 'qt-lib/qch';
+export * from 'qt-lib/qch/types';
 
 export interface DocRootInfo {
   source: 'insRoot' | 'qtpaths';

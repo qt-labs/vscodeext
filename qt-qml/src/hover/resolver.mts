@@ -5,14 +5,14 @@
 import * as path from 'path';
 import { Uri } from 'vscode';
 
-import { fsFile, Qch } from 'qt-lib';
+import { fsFile, QchLibrary } from 'qt-lib';
 import { type QmlDocTopic } from './topic.mts';
 import { getQtCoreApi } from '@/extension.mjs';
 
 export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
   const core = getQtCoreApi();
   const sqlJs = await core.services.sqlJs.get();
-  const lib = await Qch.QchLibrary.open(sqlJs, rootDir);
+  const lib = await QchLibrary.open(sqlJs, rootDir);
   const docPathAbs = resolveDocPathAbsFromLib(lib, topic);
   lib.dispose();
 
@@ -20,7 +20,7 @@ export async function resolveDocPathAbs(rootDir: string, topic: QmlDocTopic) {
 }
 
 // helpers
-function resolveDocPathAbsFromLib(lib: Qch.QchLibrary, topic: QmlDocTopic) {
+function resolveDocPathAbsFromLib(lib: QchLibrary, topic: QmlDocTopic) {
   switch (topic.kind) {
     case 'module': {
       // Not every import has its own module page, as `QtQuick.Controls.Basic`

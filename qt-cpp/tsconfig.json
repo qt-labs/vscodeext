@@ -1,6 +1,7 @@
 {
   "extends": "../common/tsconfig.base.json",
   "compilerOptions": {
+    "lib": ["ES2020", "DOM"],
     "outDir": "out",
     "rootDirs": ["src", "test"],
     "paths": {
