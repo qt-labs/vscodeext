@@ -96,10 +96,10 @@ export class WelcomePageDataManager {
       const info = getQtExtInfo(extId);
       this._extInfoList.push({
         id: info.fullId,
-        name: info.name,
+        name: info.staticName,
         version: info.version,
         active: info.isActive,
-        preRelease: info.preRelease
+        preRelease: info.isPreRelease
       } satisfies ExtInfo);
     }
   }

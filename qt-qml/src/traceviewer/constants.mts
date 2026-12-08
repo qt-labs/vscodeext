@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import { host } from 'qt-lib';
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 
 // Note
 // official: <host>/official_releases/qtcreator/latest/installer_source;

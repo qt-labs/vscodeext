@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 
 import { telemetry } from 'qt-lib';
 import { projectManager } from '@/extension.mjs';
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 
 export function registerRestartQmllsCommand() {
   return vscode.commands.registerCommand(`${EXTENSION_ID}.restartQmlls`, () => {

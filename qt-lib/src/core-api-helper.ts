@@ -1,17 +1,18 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
+import { workspace, WorkspaceFolder, Uri } from 'vscode';
+
 import {
   CoreAPI,
-  CoreKey,
   QtInfo,
   QtInfoResult,
   QtWorkspaceFeatures,
   PySideEnvData
-} from 'qt-lib';
-import { workspace, WorkspaceFolder, Uri } from 'vscode';
+} from './core-api';
+import { CoreKey } from './constants';
 
-export class CoreApiAccessor {
+export class CoreApiFolderView {
   constructor(
     private readonly _api: CoreAPI,
     private readonly _folder: WorkspaceFolder
@@ -38,12 +39,12 @@ export class CoreApiAccessor {
   }
 
   // factories
-  static forUri(api: CoreAPI | undefined, uri: Uri) {
+  static fromUri(api: CoreAPI | undefined, uri: Uri) {
     const folder = workspace.getWorkspaceFolder(uri);
-    return CoreApiAccessor.forFolder(api, folder);
+    return CoreApiFolderView.fromFolder(api, folder);
   }
 
-  static forFolder(
+  static fromFolder(
     api: CoreAPI | undefined,
     folder: WorkspaceFolder | undefined
   ) {
@@ -51,7 +52,7 @@ export class CoreApiAccessor {
       return undefined;
     }
 
-    return new CoreApiAccessor(api, folder);
+    return new CoreApiFolderView(api, folder);
   }
 }
 

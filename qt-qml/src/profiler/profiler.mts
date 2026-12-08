@@ -17,7 +17,7 @@ import {
   type QtBridgeProject,
   qmlSettings
 } from 'qt-lib';
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 import { projectManager, coreAPI } from '@/extension.mjs';
 import { QmlProfilerConnectionManager } from './profiler-connection-manager.mjs';
 import { ServerScheme } from '@debug/debug-connection.mjs';

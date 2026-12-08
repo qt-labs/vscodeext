@@ -3,7 +3,7 @@
 
 import * as vscode from 'vscode';
 
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 import { compoundPort } from '@/tasks/acquire-port.mjs';
 
 // This function is used when a compound launch is used. The main idea is to

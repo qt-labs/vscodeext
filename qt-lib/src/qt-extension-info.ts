@@ -46,7 +46,6 @@ class QtExtInfoView {
       : {};
   }
 
-  get uri() { return this.extension?.extensionUri; }
   get path() { return this.extension?.extensionPath }
   get version() { return getStr(this.packageJson, 'version', ''); }
   get isActive() { return this.extension?.isActive ?? false; }

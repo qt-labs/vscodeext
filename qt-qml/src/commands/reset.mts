@@ -4,7 +4,7 @@
 import * as vscode from 'vscode';
 
 import { projectManager } from '@/extension.mjs';
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 
 function reset() {
   void projectManager.restartQmlls();

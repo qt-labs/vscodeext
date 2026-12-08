@@ -4,7 +4,7 @@
 import * as vscode from 'vscode';
 
 import { telemetry } from 'qt-lib';
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 import { DecisionCode, fetchAssetAndDecide, Qmlls } from '@/qmlls.mjs';
 
 export function registerDownloadQmllsCommand() {

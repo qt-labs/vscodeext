@@ -3,7 +3,7 @@
 
 import * as vscode from 'vscode';
 
-import { EXTENSION_ID } from '@/constants.js';
+import { EXTENSION_ID } from '@/constants.mjs';
 import { DecisionCode, fetchAssetAndDecide, Qmlls } from '@/qmlls.mjs';
 import { showAutoDismissNotification, telemetry } from 'qt-lib';
 

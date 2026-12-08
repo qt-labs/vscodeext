@@ -21,7 +21,7 @@ import { registerDebugPort } from '@cmd/debug.mjs';
 import { registerCheckQmllsUpdateCommand } from '@cmd/check-qmlls-update.mjs';
 import { Qmlls, registerQmllsManifestWatcher } from '@/qmlls.mjs';
 import * as installer from '@/installer.mjs';
-import * as consts from '@/constants.js';
+import * as consts from '@/constants.mjs';
 import {
   QMLProjectManager,
   createQMLProject,
