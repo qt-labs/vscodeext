@@ -41,17 +41,17 @@
     "commands": [
       {
         "command": "qt-csharp.launchTargetPath",
-        "title": "Bridge C#: Resolve Launch Target Path",
+        "title": "%qt-csharp.command.launchTargetPath.title%",
         "category": "Qt"
       },
       {
         "command": "qt-csharp.selectQmlMetadata",
-        "title": "Bridge C#: Select QML Build Metadata",
+        "title": "%qt-csharp.command.selectQmlMetadata.title%",
         "category": "Qt"
       },
       {
         "command": "qt-csharp.selectQtDir",
-        "title": "Bridge C#: Select Qt Installation",
+        "title": "%qt-csharp.command.selectQtDir.title%",
         "category": "Qt"
       }
     ],
