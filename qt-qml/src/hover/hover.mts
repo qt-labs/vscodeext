@@ -11,9 +11,15 @@ import {
   ExtensionContext
 } from 'vscode';
 
-import { createMarkdownHover, getCoreApi } from 'qt-lib';
+import {
+  getCoreApi,
+  createWrappedLogger,
+  createMarkdownHover,
+} from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic.mts';
+
+const logger = createWrappedLogger('Hover provider');
 
 export function addHoverProvider(context: ExtensionContext) {
   const add = languages.registerHoverProvider;
@@ -28,6 +34,14 @@ class QmlHoverProvider implements HoverProvider {
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async provideHover(doc: TextDocument, pos: Position) {
     const qt = await findCurrentQtFor(doc.uri);
+    if (!qt) {
+      logger
+        .text('Cannot locate Qt version')
+        .data('file', doc.uri.fsPath)
+        .info();
+      return;
+    }
+
     const tm = (await getCoreApi())?.services.textmate;
     const scopes = (await tm?.findScopesAt('source.qml', doc, pos)) ?? [];
     const topic = identifyQmlDocTopic(scopes);
@@ -35,13 +49,19 @@ class QmlHoverProvider implements HoverProvider {
       return undefined;
     }
 
-    const docPathAbs = await resolveDocPathAbs(qt?.docsDir ?? '', topic);
+    const docPathAbs = await resolveDocPathAbs(qt.docsDir, topic);
     if (!docPathAbs) {
+      logger
+        .text('Cannot find documentation page')
+        .data('qt', qt.version)
+        .data('rootDir', qt.docsDir)
+        .data('topic', topic)
+        .info();
       return undefined;
     }
 
     return createMarkdownHover({
-      command: 'qt-core.openQtHelpFromEditor',
+      command: 'qt-core.openDocViewer', // TODO
       arg: docPathAbs,
       label: createLinkTextFor(topic),
       prefix: '$(book) Qt help: '

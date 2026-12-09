@@ -15,7 +15,6 @@ import {
 import { CoreAPIImpl } from '@/api';
 import { registerQtDocsHoverProviders } from '@/docs/hovers';
 import { registerQtDocsCommands } from '@/docs/online-docs';
-import { registerOpenQtHelpCommand } from '@/docs/viewer-command';
 import { registerSetRecommendedSettingsCommand } from '@/recommended-settings';
 import {
   checkDefaultQtInsRootPath,
@@ -30,7 +29,8 @@ import {
   registerOpenSettingsCommand,
   reportIssueCommand,
   resetCommand,
-  registerShowLogCommand
+  registerShowLogCommand,
+  registerOpenDocViewerCommand
 } from '@/small-commands';
 import {
   checkQtpathsInEnvPath,
@@ -83,7 +83,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   registerQtDocsCommands(context);
   registerQtDocsHoverProviders(context);
-  registerOpenQtHelpCommand(context);
+  registerOpenDocViewerCommand(context);
   registerWebApps(context);
   registerQtFilesSupport(context);
 

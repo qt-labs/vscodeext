@@ -5,6 +5,7 @@ import * as vscode from 'vscode';
 
 import { coreAPI, projectManager } from '@/extension';
 import { EXTENSION_ID, COMMAND_SHOW_LOG } from '@/constants';
+import { openDocViewer } from '@/webview/doc-viewer/controller';
 import {
   getLogOutputChannel,
   AllQtExtIds,
@@ -50,5 +51,20 @@ export function registerShowLogCommand() {
     () => {
       getLogOutputChannel()?.show();
     }
+  );
+}
+
+export function registerOpenDocViewerCommand(context: vscode.ExtensionContext) {
+  const command = `${EXTENSION_ID}.openDocViewer`
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand(command, (arg: unknown) => {
+      if (typeof arg === 'string') {
+        void openDocViewer(vscode.Uri.parse(arg), {
+          origin: 'hover',
+          syncPanelTitle: true
+        });
+      }
+    })
   );
 }
