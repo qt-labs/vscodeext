@@ -51,6 +51,7 @@ import {
   acquirePortTaskProvider,
   AcquirePortTaskProvider
 } from './tasks/acquire-port.mjs';
+import { addDocSupport } from './doc/doc.mts';
 
 export let projectManager: QMLProjectManager;
 export let coreAPI: CoreAPI | undefined;
@@ -112,6 +113,9 @@ export async function activate(context: vscode.ExtensionContext) {
     registerAttachQmlProfilerCommand(),
     registerStopQmlProfilerCommand()
   );
+
+  addDocSupport(context);
+
   taskProviders.push(
     vscode.tasks.registerTaskProvider(
       AcquirePortTaskProvider.type,
