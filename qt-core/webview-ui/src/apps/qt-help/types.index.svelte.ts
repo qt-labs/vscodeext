@@ -5,8 +5,8 @@ import VirtualList from "svelte-tiny-virtual-list";
 import { type AfterScrollDetail } from "svelte-tiny-virtual-list";
 
 import {
-  type IndexEntry,
-  type ParsedTitle,
+  type DocTitleParts,
+  type QchIndexEntry,
   isSameDocPageRef
  } from "@shared/qt-help";
 
@@ -27,13 +27,13 @@ export interface IndexListViewItem {
   type: IndexListViewItemType;
   name: string;
   display: string;
-  data: IndexEntry;
+  data: QchIndexEntry;
   annotation: string;
 }
 
 export class IndexListViewModel {
-  private _sortedData: IndexEntry[] = [];
-  private _filteredData: IndexEntry[] = [];
+  private _sortedData: QchIndexEntry[] = [];
+  private _filteredData: QchIndexEntry[] = [];
 
   private _items = $state<IndexListViewItem[]>([]);
   private _sections = $state<IndexListSectionInfo[]>([]);
@@ -55,7 +55,7 @@ export class IndexListViewModel {
     return this._viewState;
   }
 
-  public reset(raw: IndexEntry[]) {
+  public reset(raw: QchIndexEntry[]) {
     this._sortedData = sort(raw);
   }
 
@@ -125,7 +125,7 @@ class IndexListViewState {
 
 
 // helper
-function sort(raw: IndexEntry[]) {
+function sort(raw: QchIndexEntry[]) {
   const getScore = (s: string) => {
     const c = s[0] ?? '';
     if (/[a-z]/i.test(c)) {
@@ -151,7 +151,7 @@ function sort(raw: IndexEntry[]) {
   });
 }
 
-function filterByKeyword(source: IndexEntry[], keyword: string) {
+function filterByKeyword(source: QchIndexEntry[], keyword: string) {
   const k = keyword.trim();
   if (k.length === 0) {
     return source;
@@ -163,10 +163,10 @@ function filterByKeyword(source: IndexEntry[], keyword: string) {
   });
 }
 
-function buildGroupedItemList(raw: IndexEntry[]) {
+function buildGroupedItemList(raw: QchIndexEntry[]) {
   const all: IndexListViewItem[] = [];
 
-  function add(type: IndexListViewItemType, data: IndexEntry) {
+  function add(type: IndexListViewItemType, data: QchIndexEntry) {
     const parsedTitle = parseTitle(data.title);
     const display = (type === 'section-header')
       ? data.name.charAt(0).toUpperCase()
@@ -224,7 +224,7 @@ function buildSectionInfo(items: IndexListViewItem[]) {
 const QT_VERSION_RE = /^Qt\s+(\d+(?:\.\d+)*)$/;
 const QT_MODULE_VERSION_RE = /^(Qt\s+.+?)\s+(\d+(?:\.\d+)+)$/;
 
-function parseTitle(s: string): ParsedTitle {
+function parseTitle(s: string): DocTitleParts {
   const parts = s.split('|').map((p) => p.trim());
   const [text = '', second, third] = parts;
 
@@ -249,33 +249,3 @@ function parseTitle(s: string): ParsedTitle {
   // 1-part
   return { text };
 }
-
-// const QT_MODULE_RE = /^Qt\s+\S/;
-// const QT_VERSION_RE = /^Qt\s+(\d+(?:\.\d+)*)$/;
-
-// function parseTitle(s: string): ParsedTitle {
-//   const [first = '', ...rest] = s
-//     .split('|')
-//     .map((p) => p.trim());
-
-//   const titleParts = [first];
-//   let module: string | undefined;
-//   let version: string | undefined;
-
-//   for (const p of rest) {
-//     const v = QT_VERSION_RE.exec(p);
-//     if (v && !version) {
-//       version = v[1];
-//     } else if (!module && QT_MODULE_RE.test(p)) {
-//       module = p;
-//     } else {
-//       titleParts.push(p);
-//     }
-//   }
-
-//   return {
-//     text: titleParts.join(' | '),
-//     module,
-//     version
-//   };
-// };

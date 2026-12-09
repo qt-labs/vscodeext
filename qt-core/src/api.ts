@@ -5,7 +5,8 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
 import { spawnSync } from 'child_process';
-
+import { createQchService } from './qch/service';
+import { createTextmateService } from './textmate/service';
 import {
   CoreAPI,
   createLogger,
@@ -274,4 +275,9 @@ export class CoreAPIImpl implements CoreAPI {
     this._qtInfoCache.set(qtAdditionalPath.path, result);
     return { info: result };
   }
+
+  readonly services = {
+    qch: createQchService(),
+    textmate: createTextmateService()
+  };
 }
