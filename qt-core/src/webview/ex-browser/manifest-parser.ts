@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { XMLParser } from 'fast-xml-parser';
 import type { JPathOrMatcher } from 'fast-xml-parser';
 
-import { fsFile } from '@/fs-utils';
+import { fsFile } from 'qt-lib';
 import { ExEntry } from '@/webview/shared/ex-browser';
 import * as consts from './constants';
 

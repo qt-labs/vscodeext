@@ -4,7 +4,7 @@
 import _ from 'lodash';
 import { WebviewPanel as Panel, ExtensionContext as ExtContext } from 'vscode';
 
-import { fsDir } from '@/fs-utils';
+import { fsDir } from 'qt-lib';
 import { isDocRootInfo } from '@/webview/shared/qt-help';
 import { DocViewerInfra } from '@/webview/doc-viewer/infra';
 import { Command, CommandId } from '@/webview/shared/message';

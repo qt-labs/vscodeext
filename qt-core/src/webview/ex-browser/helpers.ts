@@ -15,6 +15,7 @@ import {
   getMsvcInfo,
   host,
   isMingwQtBuild,
+  fsDir,
   QtInfo,
   QtToolsPaths,
   CoreKey
@@ -31,7 +32,6 @@ import {
   ExPackagePoolDir,
   ExBrowserViewConfig
 } from '@/webview/shared/ex-browser';
-import { fsDir } from '@/fs-utils';
 import { generateProjectConfigs } from '@/project-config-generator';
 import { OpenInPreference } from '../shared/types';
 
