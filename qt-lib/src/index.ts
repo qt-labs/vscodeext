@@ -20,3 +20,4 @@ export * from './mingw';
 export * from './disposable';
 export * from './dotnet';
 export * from './settings/settings';
+export * from './qt-ext-info';
