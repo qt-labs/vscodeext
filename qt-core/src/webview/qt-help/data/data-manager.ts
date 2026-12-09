@@ -10,7 +10,7 @@ import {
   getCurrentGlobalAdditionalQtPaths,
   getCurrentGlobalQtInstallationRoot
 } from '@/installation-root';
-import { fsDir, fsFile } from '@/fs-utils';
+import { fsDir, fsFile } from 'qt-lib';
 import { DocRootInfo } from '@/webview/shared/qt-help';
 import { QchReader } from './qch-reader';
 import { findDocRoots } from './doc-discovery';

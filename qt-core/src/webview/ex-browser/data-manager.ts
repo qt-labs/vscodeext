@@ -3,7 +3,7 @@
 
 import * as path from 'path';
 
-import { createLogger, compareVersions } from 'qt-lib';
+import { createLogger, compareVersions, fsDir, fsFile } from 'qt-lib';
 import {
   ExEntry,
   ExPackage,
@@ -11,7 +11,6 @@ import {
   ExPackagePoolDir,
   ExResolvedPaths
 } from '@/webview/shared/ex-browser';
-import { fsDir, fsFile } from '@/fs-utils';
 import * as consts from './constants';
 import * as catHelpers from './helpers-category';
 import * as searchHelpers from './helpers-search';
