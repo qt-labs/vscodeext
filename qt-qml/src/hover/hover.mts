@@ -11,11 +11,7 @@ import {
   ExtensionContext
 } from 'vscode';
 
-import {
-  getCoreApi,
-  createWrappedLogger,
-  createMarkdownHover,
-} from 'qt-lib';
+import { getCoreApi, createWrappedLogger, createMarkdownHover } from 'qt-lib';
 import { resolveDocPathAbs } from './resolver.mts';
 import { identifyQmlDocTopic, type QmlDocTopic } from './topic.mts';
 
@@ -60,9 +56,14 @@ class QmlHoverProvider implements HoverProvider {
       return undefined;
     }
 
+    const options = {
+      origin: 'hover-provider',
+      syncPanelTitle: true
+    }
+
     return createMarkdownHover({
       command: 'qt-core.openDocViewer', // TODO
-      arg: docPathAbs,
+      arg: [Uri.parse(docPathAbs), options],
       label: createLinkTextFor(topic),
       prefix: '$(book) Qt help: '
     });

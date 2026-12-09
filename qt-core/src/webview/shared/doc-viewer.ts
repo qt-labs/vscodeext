@@ -5,8 +5,9 @@ const OpenOriginNames = [
   'unspecified',
   'qt-help',
   'ex-browser',
-  'hover'
+  'hover-provider'
 ] as const;
+
 const OpenInTargetNames = [
   'new',
   'current',

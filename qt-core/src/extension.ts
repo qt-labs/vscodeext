@@ -29,8 +29,7 @@ import {
   registerOpenSettingsCommand,
   reportIssueCommand,
   resetCommand,
-  registerShowLogCommand,
-  registerOpenDocViewerCommand
+  registerShowLogCommand
 } from '@/small-commands';
 import {
   checkQtpathsInEnvPath,
@@ -83,7 +82,6 @@ export async function activate(context: vscode.ExtensionContext) {
 
   registerQtDocsCommands(context);
   registerQtDocsHoverProviders(context);
-  registerOpenDocViewerCommand(context);
   registerWebApps(context);
   registerQtFilesSupport(context);
 
