@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import * as vscode from 'vscode';
+import { createMarkdownString } from 'qt-lib';
 
 const QtGeneralPatterns: RegExp[] = [
   /Q[A-Za-z][A-Za-z0-9_]*/, // Classes/types, e.g. QString, QColor, Qt
@@ -23,7 +24,15 @@ class QtHoverProvider implements vscode.HoverProvider {
       return undefined;
     }
 
-    return createHoverLink(doc.getText(range));
+    const text = doc.getText(range);
+    const md = createMarkdownString({
+      command: 'qt-core.documentationSearchForCurrentWord',
+      arg: [text],
+      label: text,
+      prefix: '$(book)'
+    });
+
+    return new vscode.Hover(md);
   }
 }
 
@@ -31,7 +40,6 @@ export function registerQtDocsHoverProvider(context: vscode.ExtensionContext) {
   const generalSelector = [
     { language: 'h' },
     { language: 'cpp' },
-    { language: 'qml' },
     { language: 'qt-ui' },
     { language: 'python' }
   ];
@@ -43,20 +51,4 @@ export function registerQtDocsHoverProvider(context: vscode.ExtensionContext) {
     register(cmakeSelector, new QtHoverProvider(QtCMakePattern)),
     register(generalSelector, new QtHoverProvider(QtGeneralPatternsMerged))
   );
-}
-
-// helper
-function createHoverLink(linkText: string): vscode.Hover {
-  const guide = '$(book)';
-  const linkTarget = [
-    'command:qt-core.documentationSearchForCurrentWord',
-    encodeURIComponent(JSON.stringify([linkText]))
-  ].join('?');
-
-  const link = `${guide} [${linkText}](${linkTarget})`;
-  const markdown = new vscode.MarkdownString(link);
-  markdown.isTrusted = true;
-  markdown.supportThemeIcons = true;
-
-  return new vscode.Hover(markdown);
 }
