@@ -4,7 +4,7 @@
 import * as path from 'path';
 import { workspace, Disposable, EventEmitter, RelativePattern } from 'vscode';
 
-import { fsFile } from '@/fs-utils';
+import { fsFile } from 'qt-lib';
 
 export class DocViewerCssManager implements Disposable {
   private _content = '';
