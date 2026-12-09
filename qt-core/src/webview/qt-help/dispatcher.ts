@@ -24,7 +24,7 @@ export class QtHelpDispatcher extends DocViewerDispatcher {
       syncPanelTitle: false
     });
 
-    this._data = new QtHelpDataManager(extContext);
+    this._data = new QtHelpDataManager();
     this.setHandlers([
       [CommandId.QtHelpGetDocRoots, this._onGetDocRoots],
       [CommandId.QtHelpSelectDocRoot, this._onSelectDocRoot],

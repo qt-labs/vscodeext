@@ -17,7 +17,7 @@ import {
   fsFile,
   coreSettings,
   createWrappedLogger,
-  DisposableStore,
+  DisposableStore
 } from 'qt-lib';
 import { FilePathResolver } from './file-resolver';
 import { WebviewDispatcher } from '@/webview/dispatcher';
