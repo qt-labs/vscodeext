@@ -1,0 +1,5 @@
+{
+  "qt-csharp.command.launchTargetPath.title": "Bridge C#: Resolve Launch Target Path",
+  "qt-csharp.command.selectQmlMetadata.title": "Bridge C#: Select QML Build Metadata",
+  "qt-csharp.command.selectQtDir.title": "Bridge C#: Select Qt Installation"
+}
