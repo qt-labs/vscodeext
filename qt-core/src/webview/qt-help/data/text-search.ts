@@ -6,7 +6,7 @@ import * as path from 'path';
 import fg from 'fast-glob';
 import MiniSearch, { SearchResult } from 'minisearch';
 
-import { SearchResultEntry } from '@/webview/shared/qt-help';
+import { QchSearchResultEntry } from '@/webview/shared/qt-help';
 
 const NumBatch = 25;
 const NumConcurrency = 4;
@@ -146,11 +146,11 @@ export class HtmlFullTextIndex {
     }
   }
 
-  public search(query: string): SearchResultEntry[] {
+  public search(query: string): QchSearchResultEntry[] {
     const bodyHits = this._searchBodies(query);
     const titleHits = this._searchTitles(query);
 
-    const result: SearchResultEntry[] = [];
+    const result: QchSearchResultEntry[] = [];
     const seenIds = new Set<string>();
 
     const addToResult = (candidates: SearchResult[]) => {

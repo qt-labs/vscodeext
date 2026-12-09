@@ -1,11 +1,11 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import { type TocEntry } from "@shared/qt-help";
+import { type QchTocEntry } from "@shared/qt-help";
 
 export interface TocTreeViewNode {
   id: number;
-  data: TocEntry;
+  data: QchTocEntry;
   children: TocTreeViewNode[];
 }
 
@@ -69,7 +69,7 @@ export class TocTreeViewModel {
     }
   }
 
-  public rebuild(all: TocEntry[]) {
+  public rebuild(all: QchTocEntry[]) {
     const { topLevels, expandableIds } = buildTopLevelEntries(all);
 
     this._topLevels = topLevels;
@@ -79,7 +79,7 @@ export class TocTreeViewModel {
 }
 
 // helpers
-function buildTopLevelEntries(all: TocEntry[]) {
+function buildTopLevelEntries(all: QchTocEntry[]) {
   const stack: TocTreeViewNode[] = [];
   const expandableIds: number[] = [];
   const topLevels: TocTreeViewNode[] = [];

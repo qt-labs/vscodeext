@@ -4,9 +4,9 @@
 import VirtualList from 'svelte-tiny-virtual-list';
 
 import {
-  type TocEntry,
-  type IndexEntry,
-  type SearchResultEntry,
+  type QchTocEntry,
+  type QchIndexEntry,
+  type QchSearchResultEntry,
   type DocRootInfo,
 } from '@shared/qt-help';
 import { TaskBusyRunner } from '@/comps/TaskBusyRunner.svelte';
@@ -20,10 +20,10 @@ import {
 
 export const data = $state({
   docs: [] as DocRootInfo[],
-  toc: [] as TocEntry[],
-  index: [] as IndexEntry[],
+  toc: [] as QchTocEntry[],
+  index: [] as QchIndexEntry[],
   search: {
-    result: [] as SearchResultEntry[],
+    result: [] as QchSearchResultEntry[],
     searchedKeyword: ''
   }
 });
@@ -35,20 +35,20 @@ export const ui = $state({
 
   toc: {
     model: new TocTreeViewModel(),
-    selected: undefined as TocEntry | undefined
+    selected: undefined as QchTocEntry | undefined
   },
 
   index: {
     filter: '',
     model: new IndexListViewModel(),
-    selected: undefined as IndexEntry | undefined,
+    selected: undefined as QchIndexEntry | undefined,
     viewComp: undefined as VirtualList | undefined,
     get viewState() { return this.model.viewState; }
   },
 
   search: {
     keyword: '',
-    selected: undefined as SearchResultEntry | undefined
+    selected: undefined as QchSearchResultEntry | undefined
   },
 
   mode: 'toc' as UiMode,

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import * as vscode from 'vscode';
+import { CoreApiServices } from './core-api-services';
 import { CORE_EXTENSION_ID } from './constants';
 
 export interface QtAdditionalPath {
@@ -126,6 +127,8 @@ export interface CoreAPI {
   getQtInfo(qtPathsExecutable: QtAdditionalPath): QtInfoResult;
   getQtInfoFromPath(qtPathsExe: string): QtInfoResult;
   reset(): void;
+
+  readonly services: CoreApiServices;
 }
 
 export async function getCoreApi(): Promise<CoreAPI | undefined> {
