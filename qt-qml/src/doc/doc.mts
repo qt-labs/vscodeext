@@ -2,25 +2,62 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import {
+  window,
+  commands,
   languages,
-  ExtensionContext,
   Hover,
   Position,
-  TextDocument
+  TextDocument,
+  ExtensionContext
 } from 'vscode';
 
-import { createMarkdownString } from 'qt-lib';
+import { createMarkdownString, showAutoDismissNotification } from 'qt-lib';
 import { DocFinder } from './finder.mts';
-import * as consts from './constants.ts';
 import { QmlDocTopic } from './topic.mts';
+
+const openDocViewerCmd = 'qt-core.openDocViewer';
+const openDocAtCursorCmd = 'qt-qml.openDocAtCursor';
 
 export function addDocSupport(context: ExtensionContext) {
   context.subscriptions.push(
+    commands.registerCommand(openDocAtCursorCmd, openDocAtCursor),
     languages.registerHoverProvider([{ language: 'qml' }], { provideHover })
   );
 }
 
 // internal
+async function openDocAtCursor() {
+  const editor = window.activeTextEditor;
+  if (editor?.document.languageId !== 'qml') {
+    return;
+  }
+
+  const sel = editor.selection;
+  const pos = sel.isEmpty ? sel.active : sel.start;
+
+  const finder = new DocFinder(editor.document, pos);
+  const output = await finder.find();
+  if (!output) {
+    if (!finder.topic) {
+      return;
+    }
+
+    const msg = finder.word
+      ? `Nothing found for '${finder.word}'`
+      : 'Nothing found at the cursor';
+
+    showAutoDismissNotification('Qt documentation', msg);
+    return;
+  }
+
+  const options = {
+    origin: 'code-editor',
+    syncPanelTitle: true
+  };
+
+  await commands.executeCommand(openDocViewerCmd, output.docUri, options);
+}
+
 async function provideHover(doc: TextDocument, pos: Position) {
   const finder = new DocFinder(doc, pos);
   const output = await finder.find();
@@ -34,7 +71,7 @@ async function provideHover(doc: TextDocument, pos: Position) {
   };
 
   const md = createMarkdownString({
-    command: consts.OpenDocViewerCmd,
+    command: openDocViewerCmd,
     arg: [output.docUri, options],
     label: createHoverLabel(finder.topic),
     prefix: '$(book) ',

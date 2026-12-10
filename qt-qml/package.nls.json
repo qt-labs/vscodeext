@@ -12,6 +12,7 @@
   "qt-qml.command.startQmlProfiler.title": "Profile QML application",
   "qt-qml.command.attachQmlProfiler.title": "Attach to running QML application for profiling",
   "qt-qml.command.stopQmlProfiler.title": "Stop QML Profiler",
+  "qt-qml.command.openDocAtCursor.title": "Open Qt documentation for the symbol at the cursor",
   "qt-qml.task.previewLaunch.label": "Qt: QML Preview: Launch",
   "qt-qml.task.previewLaunch.description": "Launch a QML application with live preview support",
   "qt-qml.task.previewAttach.label": "Qt: QML Preview: Attach",

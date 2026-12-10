@@ -123,10 +123,27 @@
           "light": "res/icons/stop-light.svg",
           "dark": "res/icons/stop-dark.svg"
         }
+      },
+      {
+        "command": "qt-qml.openDocAtCursor",
+        "title": "%qt-qml.command.openDocAtCursor.title%",
+        "category": "Qt"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "qt-qml.openDocAtCursor",
+        "key": "ctrl+f1",
+        "mac": "cmd+f1",
+        "when": "editorTextFocus && editorLangId == qml"
       }
     ],
     "menus": {
       "commandPalette": [
+        {
+          "command": "qt-qml.openDocAtCursor",
+          "when": "false"
+        },
         {
           "command": "qt-qml.stopQmlPreview",
           "when": "qt-qml.qmlPreviewRunning"
