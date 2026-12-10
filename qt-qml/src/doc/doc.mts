@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 import {
+  window,
+  commands,
   languages,
   ExtensionContext,
   Hover,
@@ -16,11 +18,33 @@ import { type QmlDocTopic } from './types.mts';
 
 export function addDocSupport(context: ExtensionContext) {
   context.subscriptions.push(
+    commands.registerCommand(consts.OpenDocAtCursorCmd, openDocAtCursor),
     languages.registerHoverProvider([{ language: 'qml' }], { provideHover })
   );
 }
 
 // internal
+async function openDocAtCursor() {
+  const editor = window.activeTextEditor;
+  if (editor?.document.languageId !== 'qml') {
+    return;
+  }
+
+  const sel = editor.selection;
+  const pos = sel.isEmpty ? sel.active : sel.start;
+  const r = await findDocAt(editor.document, pos);
+  if (!r.output) {
+    void window.showInformationMessage('No Qt documentation for this symbol');
+    return;
+  }
+
+  await commands.executeCommand(
+    consts.OpenDocViewerCmd,
+    r.output.docUri,
+    consts.DocOpenOptions
+  );
+}
+
 async function provideHover(doc: TextDocument, pos: Position) {
   const r = await findDocAt(doc, pos);
   if (!r.output || !r.steps.docTopic) {
