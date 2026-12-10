@@ -17,6 +17,38 @@ export function getExtensionVersion(extensionRoot: string): string {
   return packageJson.version;
 }
 
+// Returns the path of the <name>-<version>.vsix that matches the version in
+// the package.json of the extension.
+export function findExtensionPackage(
+  extensionRoot: string,
+  extensionName: string
+): string {
+  const outputDir = path.join(extensionRoot, 'out');
+  const files = fs.readdirSync(outputDir);
+  const extensionFiles = files.filter(
+    (file) => file.startsWith(`${extensionName}-`) && file.endsWith('.vsix')
+  );
+  if (extensionFiles.length === 0) {
+    throw new Error(
+      `No extension files found in the output directory for ${extensionName}`
+    );
+  }
+  const packageVersion = getExtensionVersion(extensionRoot);
+  if (!packageVersion) {
+    throw new Error('Failed to get package version');
+  }
+  const extension = extensionFiles.find((file) => {
+    const version = file.split('-')[2]?.split('.vsix')[0] ?? '';
+    return version === packageVersion;
+  });
+  if (!extension) {
+    throw new Error(
+      `No extension file found for version ${packageVersion} in the output directory`
+    );
+  }
+  return path.join(outputDir, extension);
+}
+
 export function pushTag(
   extensionRoot: string,
   extension: string,
