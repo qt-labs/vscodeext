@@ -14,6 +14,7 @@ import {
 
 import {
   exists,
+  fsFile,
   coreSettings,
   createWrappedLogger,
   DisposableStore
@@ -23,7 +24,6 @@ import { WebviewDispatcher } from '@/webview/dispatcher';
 import { Command, CommandId } from '@/webview/shared/message';
 import { QtProfilerCommandReply } from '@/webview/shared/qt-profiler';
 import { QtProfilerDoc } from './doc';
-import { fsFile } from '@/fs-utils';
 
 const logger = createWrappedLogger('qtprofiler-controller');
 

@@ -5,7 +5,7 @@ import _ from 'lodash';
 import * as path from 'path';
 import * as vscode from 'vscode';
 
-import { normalizeDriveLetter } from 'qt-lib';
+import { normalizeDriveLetter, fsDir, fsFile } from 'qt-lib';
 import { WebviewDispatcher } from '@/webview/dispatcher';
 import { Command, CommandId } from '@/webview/shared/message';
 import {
@@ -18,7 +18,6 @@ import {
 import { getNewProjectBaseDir } from '@/qtcli/commands';
 import { QtcliRestClient, QtcliRestError } from '@/qtcli/rest';
 import * as texts from '@/texts';
-import { fsDir, fsFile } from '@/fs-utils';
 import * as helpers from './helpers';
 import { ExDataManager } from './data-manager';
 import { ExImageUriResolver } from './resolvers';

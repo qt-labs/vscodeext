@@ -71,6 +71,53 @@ Item {
 }
 
 //------------------------------------------------------------------------------
+// documentation scopes: Qt object and its enum values, properties and methods
+//------------------------------------------------------------------------------
+Item {
+    color: Qt.rgba(1, 0, 0, 1)
+//         ^^ meta.doc.qt-object.qml
+//         ^^ - meta.doc.type.Qt.qml
+//            ^^^^ meta.doc.qt-object.method.rgba.qml
+//            ^^^^ - meta.doc.qt-object.qml
+    horizontalAlignment: Qt.AlignLeft
+//                       ^^ meta.doc.qt-object.qml
+//                          ^^^^^^^^^ meta.doc.qt-object.enum.AlignLeft.qml
+//                          ^^^^^^^^^ - meta.doc.qt-object.qml
+    Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
+//                    ^^ meta.doc.qt-object.qml
+//                    ^^ - meta.doc.type.Qt.qml
+//                       ^^^^^^^^^^^ meta.doc.qt-object.enum.AlignHCenter.qml
+//                                      ^^ meta.doc.qt-object.qml
+//                                      ^^ - meta.doc.type.Qt.qml
+//                                         ^^^^^^^^^^ meta.doc.qt-object.enum.AlignBottom.qml
+    property bool lightMode: Qt.styleHints.colorScheme === Qt.Light
+//                              ^^^^^^^^^^ meta.doc.qt-object.property.styleHints.qml
+//                                         ^^^^^^^^^^^ - meta.doc.qt-object.property.colorScheme.qml
+//                                                             ^^^^^ meta.doc.qt-object.enum.Light.qml
+    property var q: Qt
+//                  ^^ meta.doc.qt-object.qml
+//                  ^^ - meta.doc.type.Qt.qml
+}
+
+//------------------------------------------------------------------------------
+// documentation scopes: translation functions are methods of Qt
+//------------------------------------------------------------------------------
+Item {
+    text: qsTr("Hello")
+//        ^^^^ meta.doc.qt-object.method.qsTr.qml
+//        ^^^^ - meta.doc.type.Qt.qml
+//            ^^^^^^^^^ - meta.doc.qt-object.method.qsTr.qml
+    title: qsTranslate("Context", "Title")
+//         ^^^^^^^^^^^ meta.doc.qt-object.method.qsTranslate.qml
+    label: qsTrId("id-label")
+//         ^^^^^^ meta.doc.qt-object.method.qsTrId.qml
+    names: [QT_TR_NOOP("a")]
+//          ^^^^^^^^^^ meta.doc.qt-object.method.QT_TR_NOOP.qml
+    font { family: qsTr("x") }
+//                 ^^^^ meta.doc.qt-object.method.qsTr.qml
+}
+
+//------------------------------------------------------------------------------
 // not the Qt global object
 //------------------------------------------------------------------------------
 Item {

@@ -6,9 +6,9 @@ import _ from 'lodash';
 import { vscode } from '@/apps/vscode';
 import { CommandId } from '@shared/message';
 import {
-  isTocEntry,
-  isIndexEntry,
-  isSearchResultEntry,
+  isQchTocEntry,
+  isQchIndexEntry,
+  isQchSearchResultEntry,
   isDocRootInfo,
   type DocPageRef,
   type DocRootInfo,
@@ -82,7 +82,7 @@ export async function revealDocRootFolder(doc: DocRootInfo) {
 export async function loadToc() {
   const r = await vscode.post(CommandId.QtHelpReadToc);
 
-  if (Array.isArray(r) && r.every(isTocEntry)) {
+  if (Array.isArray(r) && r.every(isQchTocEntry)) {
     data.toc = r;
     ui.toc.model.rebuild(r);
     ui.toc.selected = undefined;
@@ -91,7 +91,7 @@ export async function loadToc() {
 
 export async function loadIndexes() {
   const r = await vscode.post(CommandId.QtHelpReadIndexes);
-  if (!Array.isArray(r) || !r.every(isIndexEntry)) {
+  if (!Array.isArray(r) || !r.every(isQchIndexEntry)) {
     return;
   }
 
@@ -119,7 +119,7 @@ export async function search(keyword: string) {
     const r = await vscode.post(CommandId.QtHelpSearchFullText, { keyword });
     const result = _.get(r, 'result', []);
 
-    if (Array.isArray(result) && result.every(isSearchResultEntry)) {
+    if (Array.isArray(result) && result.every(isQchSearchResultEntry)) {
       data.search.result = result;
       data.search.searchedKeyword = String(_.get(r, 'keyword', keyword)).trim();
     }

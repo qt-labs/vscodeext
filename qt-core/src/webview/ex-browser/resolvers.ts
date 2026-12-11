@@ -4,7 +4,7 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 
-import { fsDir, fsFile } from '@/fs-utils';
+import { fsDir, fsFile } from 'qt-lib';
 import { ExEntry, ExResolvedPaths } from '@/webview/shared/ex-browser';
 import * as helpers from './helpers';
 import * as consts from './constants';
