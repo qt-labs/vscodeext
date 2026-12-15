@@ -24,7 +24,7 @@ export async function onAppMount() {
 
   await loadConfig();
   await loadTraceData();
-  await loadProfiler(data.trace, {
+  await loadProfiler(data.trace, data.traceFiles, {
     distUri: data.config.profilerDistUri,
     containerEl: ui.containerEl,
     onRpcMessage,
@@ -35,13 +35,25 @@ export async function onAppMount() {
 // helpers
 async function loadConfig() {
   const r = await vscode.post(CommandId.QtProfilerGetConfig);
-  data.config.profilerDistUri = _.get(r, 'profilerDistUri', '');
+
+  const c = data.config;
+  c.isFolder = _.get(r, 'isFolder', c.isFolder);
+  c.profilerDistUri = _.get(r, 'profilerDistUri', c.profilerDistUri);
 }
 
 async function loadTraceData() {
   const start = performance.now();
   const r = await vscode.post(CommandId.QtProfilerReadTraceData);
   const rawBytes = _.get(r, 'bytes');
+
+  if (data.config.isFolder) {
+    const files = _.get(r, 'files', []) as { path: string; bytes: ArrayLike<number> }[];
+    data.traceFiles = files.map(f => ({
+      path: f.path,
+      bytes: new Uint8Array(f.bytes)
+    }));
+    return;
+  }
 
   data.trace = {
     filePath: _.get(r, 'filePath', ''),
@@ -51,12 +63,12 @@ async function loadTraceData() {
       : new Uint8Array()
   }
 
-  const { bytes, ...traceInfo } = data.trace;
+  // const { bytes, ...traceInfo } = data.trace;
 
   log('QML trace loaded', {
     took_ms: (performance.now() - start).toFixed(3),
-    length: bytes.length,
-    filePath: traceInfo.filePath,
+    length: data.config.isFolder ? data.traceFiles.length : data.trace.bytes.length,
+    // filePath: traceInfo.filePath,
   });
 }
 
