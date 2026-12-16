@@ -45,6 +45,7 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
   >
     {#if !error}
       {@render actionButton('openInFileManager')}
+      {@render actionButton('openOnlineVersion')}
 
       <div class='w-full flex flex-row items-center justify-center gap-2'>
         {@render titleSectionText(value)}

@@ -12,6 +12,7 @@ import {
   ExtensionContext as ExtContext
 } from 'vscode';
 
+import { urlExists, createWrappedLogger } from 'qt-lib';
 import {
   NamedUri,
   OpenOptions,
@@ -23,10 +24,13 @@ import {
 import { fsFile } from '@/fs-utils';
 import { WebviewDispatcher } from '@/webview/dispatcher';
 import { Command, CommandId } from '@/webview/shared/message';
+import { docViewer as texts } from '@/texts';
 import { DocViewerInfra } from './infra';
 import { openDocViewer } from './controller';
 import { DocViewerHttpServer } from './server/http-server';
 import * as consts from './constants';
+
+const logger = createWrappedLogger('doc-viewer-dispatcher');
 
 export class DocViewerDispatcher extends WebviewDispatcher {
   private readonly _currentUri: NamedUri = { uri: '', title: '' };
@@ -44,6 +48,7 @@ export class DocViewerDispatcher extends WebviewDispatcher {
       [CommandId.DocViewerGetConfig, this._onGetConfig],
       [CommandId.DocViewerSetViewerState, this._onSetViewerState],
       [CommandId.DocViewerOpenDoc, this._onOpenDoc],
+      [CommandId.DocViewerOpenOnlineVersion, this._onOpenOnlineVersion],
       [CommandId.DocViewerGetBookmarks, this._onGetBookmarks],
       [CommandId.DocViewerEditBookmarks, this._onEditBookmarks],
       [CommandId.DocViewerGetHistories, this._onGetHistories],
@@ -123,6 +128,36 @@ export class DocViewerDispatcher extends WebviewDispatcher {
     }
 
     this.channel.replyData(cmd, resolve);
+  };
+
+  private readonly _onOpenOnlineVersion = async (cmd: Command) => {
+    try {
+      // if the given url is like .../Qt-6.12.0/qtcore/qtcore-index.html
+      // online version would be, 'https://doc.qt.io/qt-6/qtcore-index.html'
+      const localUri_s = String(_.get(cmd.payload, 'uri', '')).trim();
+      const localUri = Uri.parse(localUri_s, true);
+
+      const fileName = path.posix.basename(localUri.path);
+      const onlineUri = Uri.joinPath(
+        Uri.parse('https://doc.qt.io/qt-6/'),
+        fileName
+      ).with({ fragment: localUri.fragment });
+
+      if (fileName.endsWith('.html')) {
+        if (!(await urlExists(onlineUri.toString()))) {
+          void env.openExternal(onlineUri);
+        } else {
+          logger
+            .text(texts.error.noOnlineVersion)
+            .data('file', fileName)
+            .info({ showMessage: true });
+        }
+      }
+    } catch {
+      // do nothing
+    }
+
+    this.channel.replyDone(cmd);
   };
 
   private readonly _onGetBookmarks = (cmd: Command) => {

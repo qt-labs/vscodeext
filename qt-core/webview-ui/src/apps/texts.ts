@@ -381,6 +381,7 @@ export const docBrowser = {
       showFindInPage: 'Find in page',
       openInNewViewer: 'Open in separate tab',
       openInFileManager: 'Open in file manager',
+      openOnlineVersion: 'Open online in browser',
       toggleBookmark: 'Add/Remove bookmark',
       bookmarkView: 'Show bookmarks',
       historyView: 'Show history'

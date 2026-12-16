@@ -14,7 +14,10 @@ export const qtHelp = {
 };
 
 export const docViewer = {
-  tabText: 'Qt documentation'
+  tabText: 'Qt documentation',
+  error: {
+    noOnlineVersion: 'This page is not available online'
+  }
 };
 
 export const exBrowser = {

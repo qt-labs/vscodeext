@@ -10,6 +10,7 @@ import {
   FolderOpen,
   ArrowRight,
   SquareArrowOutUpRight,
+  Globe,
 } from "@lucide/svelte";
 
 import { docBrowser as texts } from '@/apps/texts';
@@ -20,7 +21,7 @@ import * as viewlogic from '../viewlogic.svelte';
 export type Action =
   | 'back' | 'forward'
   | 'showFindInPage' | 'toggleBookmark'
-  | 'openInNewViewer' | 'openInFileManager'
+  | 'openInNewViewer' | 'openInFileManager' | 'openOnlineVersion'
   | 'bookmarkView' | 'historyView';
 
 const icons: Record<Action, typeof ArrowLeft> = {
@@ -30,6 +31,7 @@ const icons: Record<Action, typeof ArrowLeft> = {
   toggleBookmark: Star,
   openInNewViewer: SquareArrowOutUpRight,
   openInFileManager: FolderOpen,
+  openOnlineVersion: Globe,
   bookmarkView: Bookmark,
   historyView: Clock4
 };
@@ -47,6 +49,7 @@ export function isEnabled(role: Action) {
     case 'toggleBookmark':
     case 'openInNewViewer':
     case 'openInFileManager':
+    case 'openOnlineVersion':
       return !error && !empty;
 
     case 'bookmarkView':
@@ -93,6 +96,10 @@ export function onClicked(role: Action) {
 
     case 'openInFileManager':
       viewlogic.openDoc(ui.iframe.uri, 'file-manager');
+      break;
+
+    case 'openOnlineVersion':
+      viewlogic.openOnlineVersion(ui.iframe.uri);
       break;
 
     case 'toggleBookmark':

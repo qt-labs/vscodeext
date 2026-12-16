@@ -76,6 +76,10 @@ export async function openDoc(uri: string, target: OpenInTarget = 'current') {
   }
 }
 
+export async function openOnlineVersion(uri: string) {
+  await vscode.post(CommandId.DocViewerOpenOnlineVersion, { uri });
+}
+
 export function navigate(dir: 'back' | 'forward') {
   openDoc(ui.navigation.go(dir)?.uri ?? '');
 }
