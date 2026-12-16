@@ -65,6 +65,7 @@ export enum CommandId {
   DocViewerGetConfig,
   DocViewerSetViewerState,
   DocViewerOpenDoc,
+  DocViewerOpenOnlineVersion,
   DocViewerReloadPage,
   DocViewerGetBookmarks,
   DocViewerEditBookmarks,

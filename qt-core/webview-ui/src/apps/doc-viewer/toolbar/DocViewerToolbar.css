@@ -49,7 +49,8 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
   [data-role='showFindInPage'],
   [data-role='toggleBookmark'],
-  [data-role='openInFileManager'] {
+  [data-role='openInFileManager'],
+  [data-role='openOnlineVersion'] {
     border: none;
     background: none;
     padding: 2px;

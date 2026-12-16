@@ -282,6 +282,30 @@ export async function fetchWithAbort(
   });
 }
 
+export async function urlExists(url: string) {
+  try {
+    const timeout = AbortSignal.timeout(5000);
+    const res = await fetch(url, {
+      method: 'HEAD',
+      signal: timeout
+    });
+
+    // when the server doesn't support 'HEAD' method
+    if (res.status === 405 || res.status === 501) {
+      const r = await fetch(url, {
+        method: 'GET',
+        signal: timeout
+      });
+
+      return r.ok;
+    }
+
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function findQtPathsInInstallationPath(dir: string): string | undefined {
   const qtpathsVersions = ['qtpaths', 'qtpaths6'];
   const suffixes = [host.exeSuffix];
