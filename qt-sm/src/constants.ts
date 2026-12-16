@@ -60,6 +60,11 @@ export const STATE_WALKTHROUGH_SIGN_IN_ACKNOWLEDGED =
 // The two "Privacy & data" opt-ins of the signed-in card.
 export const STATE_PRIVACY_USAGE_DATA = 'privacyUsageDataOptIn';
 export const STATE_PRIVACY_CRASH_DUMPS = 'privacyCrashDumpsOptIn';
+// Telemetry of the walkthrough: the steps already reported as completed, so
+// each is sent once, and when the walkthrough was first opened.
+export const STATE_TELEMETRY_REPORTED_STEPS = 'telemetryReportedSteps';
+export const STATE_TELEMETRY_WALKTHROUGH_FIRST_OPENED =
+  'telemetryWalkthroughFirstOpened';
 
 // Newest available Qt Framework version last reported by the service.
 export const STATE_LATEST_FRAMEWORK_VERSION = 'latestFrameworkVersion';

@@ -8,12 +8,15 @@ import {
   EXTENSION_ID,
   STATE_PRIVACY_CRASH_DUMPS,
   STATE_PRIVACY_USAGE_DATA,
+  STATE_TELEMETRY_REPORTED_STEPS,
+  STATE_TELEMETRY_WALKTHROUGH_FIRST_OPENED,
   STATE_WALKTHROUGH_FIRST_APP_DONE,
   STATE_WALKTHROUGH_SIGN_IN_ACKNOWLEDGED
 } from '@/constants';
 import { isAnyVersionInstalled } from '@/installed-packages-store';
 import { isLatestFrameworkInstalled } from '@/latest-framework';
 import { setUsageDataConsent } from '@/service-connection';
+import { EVENT, sendEvent } from '@/telemetry-events';
 import type { SignInPhase } from '@/auth-provider';
 import {
   getAccountLabel,
@@ -63,6 +66,25 @@ class WalkthroughStateManager extends BaseStateManager {
 
   set signInAcknowledged(value: boolean) {
     void this._update(STATE_WALKTHROUGH_SIGN_IN_ACKNOWLEDGED, value);
+  }
+
+  get telemetryReportedSteps(): string[] {
+    return this._get<string[]>(STATE_TELEMETRY_REPORTED_STEPS, []);
+  }
+
+  set telemetryReportedSteps(value: string[]) {
+    void this._update(STATE_TELEMETRY_REPORTED_STEPS, value);
+  }
+
+  get telemetryFirstOpened(): number | undefined {
+    return this._get<number | undefined>(
+      STATE_TELEMETRY_WALKTHROUGH_FIRST_OPENED,
+      undefined
+    );
+  }
+
+  set telemetryFirstOpened(value: number | undefined) {
+    void this._update(STATE_TELEMETRY_WALKTHROUGH_FIRST_OPENED, value);
   }
 
   get privacyUsageData(): boolean {
@@ -370,6 +392,48 @@ function allStepsComplete(c: StepCompletion): boolean {
   return c.signin && c.extensions && c.framework && c.firstApp;
 }
 
+/** The ids of the steps that are complete, in walkthrough order. */
+function completedStepIds(c: StepCompletion): string[] {
+  const steps: [string, boolean][] = [
+    ['signin', c.signin],
+    ['extensions', c.extensions],
+    ['framework', c.framework],
+    ['first-app', c.firstApp]
+  ];
+  return steps.filter(([, done]) => done).map(([id]) => id);
+}
+
+/**
+ * Send walkthrough.stepCompleted for each step completed for the first time,
+ * with the minutes since the walkthrough was first opened. A step completed
+ * while the panel is closed is sent when the panel shows it. A step that
+ * reverts (for example after a sign-out) is not sent again.
+ */
+function reportCompletedSteps(
+  context: vscode.ExtensionContext,
+  completion: StepCompletion
+): void {
+  const state = getWalkthroughState(context);
+  const reported = state.telemetryReportedSteps;
+  const fresh = completedStepIds(completion).filter(
+    (id) => !reported.includes(id)
+  );
+  if (fresh.length === 0) {
+    return;
+  }
+  const firstOpened = state.telemetryFirstOpened;
+  const measures =
+    firstOpened !== undefined
+      ? {
+          minutesSinceFirstOpen: Math.round((Date.now() - firstOpened) / 60_000)
+        }
+      : undefined;
+  for (const stepId of fresh) {
+    sendEvent(EVENT.walkthroughStep, { stepId }, measures);
+  }
+  state.telemetryReportedSteps = [...reported, ...fresh];
+}
+
 /**
  * Post the full walkthrough config to the live panel, keeping the persisted
  * `getStartedDone` flag in sync. Completing the walkthrough naturally (all
@@ -391,6 +455,7 @@ function postConfig(completion: StepCompletion, explicitDone?: boolean): void {
     payload: getDefaultConfig(panelContext, completion, done)
   };
   void currentPanel.webview.postMessage(msg);
+  reportCompletedSteps(panelContext, completion);
 }
 
 /**
@@ -446,6 +511,7 @@ function wirePanel(
             if (msg.stepId === 'first-app') {
               getWalkthroughState(context).firstAppDone = true;
               notifyStepCompleted('first-app');
+              reportCompletedSteps(context, computeLiveCompletion(context));
               // first-app is the last step, so completing it finishes the
               // walkthrough naturally — persist the global flag.
               if (allStepsComplete(computeLiveCompletion(context))) {
@@ -473,12 +539,20 @@ function wirePanel(
           } else if (msg.key === 'crash') {
             state.privacyCrashDumps = msg.enabled === true;
           }
+          sendEvent(EVENT.walkthroughPrivacy, {
+            key: msg.key,
+            enabled: msg.enabled === true
+          });
           logger.info(
             `Privacy opt-in "${msg.key ?? ''}" set to ${String(msg.enabled === true)}`
           );
           break;
         }
         case 'markDone': {
+          sendEvent(EVENT.walkthroughDone, undefined, {
+            completedSteps: completedStepIds(computeLiveCompletion(context))
+              .length
+          });
           logger.info('Walkthrough marked done by webview');
           void setGetStartedDone(true);
           // Close the walkthrough once the user explicitly marks it done.
@@ -486,6 +560,7 @@ function wirePanel(
           break;
         }
         case 'resetAll': {
+          sendEvent(EVENT.walkthroughReset);
           logger.info('Walkthrough reset requested by webview');
           void resetWalkthroughState(context);
           break;
@@ -509,6 +584,17 @@ export function showWalkthroughPanel(
     currentPanel.reveal(vscode.ViewColumn.Active);
     return;
   }
+
+  const state = getWalkthroughState(context);
+  const firstOpen = state.telemetryFirstOpened === undefined;
+  if (firstOpen) {
+    state.telemetryFirstOpened = Date.now();
+  }
+  sendEvent(
+    EVENT.walkthroughOpened,
+    { firstOpen },
+    { completedSteps: completedStepIds(completion).length }
+  );
 
   const panel = vscode.window.createWebviewPanel(
     `${EXTENSION_ID}.walkthrough`,
@@ -579,6 +665,9 @@ export async function resetWalkthroughState(
   state.signInAcknowledged = false;
   state.privacyUsageData = false;
   state.privacyCrashDumps = false;
+  // The walkthrough starts over, and so does its funnel.
+  state.telemetryReportedSteps = [];
+  state.telemetryFirstOpened = undefined;
   setUsageDataConsent(false);
   // Await so the re-render below reads the cleared flag.
   await setGetStartedDone(false);

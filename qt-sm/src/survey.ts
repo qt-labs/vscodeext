@@ -11,6 +11,7 @@ import {
   STATE_SURVEY_DISMISSED,
   STATE_SURVEY_LAST_PROMPT
 } from '@/constants';
+import { EVENT, sendAction, sendEvent } from '@/telemetry-events';
 
 const logger = createLogger('survey');
 
@@ -120,6 +121,17 @@ async function showSurveyPrompt(): Promise<void> {
     dontAskAgain
   );
 
+  // The answer only, as a fixed code.
+  const answer =
+    result === takeTheSurvey
+      ? 'take'
+      : result === maybeLater
+        ? 'later'
+        : result === dontAskAgain
+          ? 'never'
+          : 'dismissed';
+  sendEvent(EVENT.survey, { answer });
+
   switch (result) {
     case takeTheSurvey:
       logger.info('User chose to take the survey');
@@ -154,6 +166,7 @@ async function showSurveyPrompt(): Promise<void> {
  * shown any more once the user opened the survey this way.
  */
 export function shareFeedback(): void {
+  sendAction('shareFeedback');
   logger.info('User opened the survey from the sidebar');
   if (surveyState) {
     surveyState.surveyCompleted = true;

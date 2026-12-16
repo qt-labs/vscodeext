@@ -27,6 +27,20 @@ export function getInstallRoot(): string | undefined {
 }
 
 /**
+ * Whether the user changed `qt-sm.installationPath` from its default. The
+ * setting has a default, so getInstallRoot() does not tell.
+ */
+export function isInstallRootCustom(): boolean {
+  const setting = vscode.workspace
+    .getConfiguration(EXTENSION_ID)
+    .inspect<string>(CONF_INSTALLATION_PATH);
+  return (
+    setting?.globalValue !== undefined &&
+    setting.globalValue !== setting.defaultValue
+  );
+}
+
+/**
  * The installation to name in a service request. Empty when no root is
  * configured: a search then reports every package as not installed, and
  * the requests that need an installation fail with error 9001.

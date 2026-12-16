@@ -16,6 +16,7 @@ import {
   type OidcLoginOptions
 } from 'sms-api';
 import { createLogger } from 'qt-lib';
+import { EVENT, TrackedOperation } from '@/telemetry-events';
 import {
   OIDC_STAGING_CLIENT_ID,
   PERSONAL_ACCESS_TOKEN_URL,
@@ -103,6 +104,8 @@ export class QtAccountAuthenticationProvider
   private _session: vscode.AuthenticationSession | undefined;
   private _signInState: SignInState = { phase: 'idle' };
   private pendingLogin: Promise<vscode.AuthenticationSession> | undefined;
+  // The telemetry of the pending browser login.
+  private signInOp: TrackedOperation | undefined;
   private stallTimer: ReturnType<typeof setTimeout> | undefined;
   private expiryTimer: ReturnType<typeof setTimeout> | undefined;
   private expired = false;
@@ -195,12 +198,15 @@ export class QtAccountAuthenticationProvider
     if (this.storage.personalAccessToken) {
       ok = this.storage.clearPersonalAccessToken() && ok;
     }
+    const signOutOp = new TrackedOperation(EVENT.signOut);
     if (!ok) {
+      signOutOp.fail(undefined, { errorCode: 'storage' });
       const message = `Could not sign out of Qt Account: ${this.storage.errorString}`;
       logger.error(message);
       void vscode.window.showErrorMessage(message);
       return Promise.resolve();
     }
+    signOutOp.succeed();
     this.setForceLoginPrompt(true);
     this.setSignInState({ phase: 'idle' });
     this.syncSession();
@@ -228,6 +234,7 @@ export class QtAccountAuthenticationProvider
     if (!this.authenticator.isActive || !url) {
       return;
     }
+    this.signInOp?.set({ browserReopened: true });
     this.openBrowser(url);
   }
 
@@ -246,6 +253,7 @@ export class QtAccountAuthenticationProvider
   async signInWithPersonalAccessToken(): Promise<
     vscode.AuthenticationSession | undefined
   > {
+    const op = new TrackedOperation(EVENT.signIn, { method: 'pat' });
     const token = await vscode.window.showInputBox({
       title: 'Qt Account Personal Access Token',
       prompt: `Paste a personal access token created at ${PERSONAL_ACCESS_TOKEN_URL}`,
@@ -255,10 +263,12 @@ export class QtAccountAuthenticationProvider
         value.trim() ? undefined : 'A personal access token is required'
     });
     if (!token?.trim()) {
+      op.cancel();
       return undefined;
     }
     this.storage.personalAccessToken = token.trim();
     if (!this.storage.savePersonalAccessToken()) {
+      op.fail(undefined, { errorCode: 'storage' });
       void vscode.window.showErrorMessage(
         `Cannot store the personal access token: ${this.storage.errorString}`
       );
@@ -266,11 +276,13 @@ export class QtAccountAuthenticationProvider
     }
     if (!this.storage.clearOidcTokens()) {
       // The service would keep using the OIDC tokens first, so this is a failure.
+      op.fail(undefined, { errorCode: 'storage' });
       void vscode.window.showErrorMessage(
         `Cannot clear the stored Qt Account login: ${this.storage.errorString}`
       );
       return undefined;
     }
+    op.succeed();
     this.setSignInState({ phase: 'signedIn' });
     this.syncSession();
     logger.info('Stored a personal access token for the Qt Account');
@@ -309,10 +321,14 @@ export class QtAccountAuthenticationProvider
     ) {
       return;
     }
+    const op = new TrackedOperation(EVENT.loginRenewal);
     try {
       await this.authenticator.refresh();
+      op.succeed();
       logger.info('Renewed the stored Qt Account login');
     } catch (err) {
+      // oidc.InvalidGrant: the login was revoked and the user is signed out.
+      op.fail(err);
       if (err instanceof OidcAuthError && err.code === OidcError.InvalidGrant) {
         logger.warn('The stored Qt Account login was revoked, signed out');
       } else {
@@ -355,6 +371,10 @@ export class QtAccountAuthenticationProvider
     options?: OidcLoginOptions
   ): Promise<vscode.AuthenticationSession> {
     this.resetExpiry();
+    const op = new TrackedOperation(EVENT.signIn, {
+      method: options?.screenHint === 'signup' ? 'signUp' : 'browser'
+    });
+    this.signInOp = op;
     this.setSignInState({ phase: 'signing' });
     // After a sign-out, ask for the credentials again so that another
     // account can sign in. The flag stays set when the login fails or is
@@ -366,24 +386,29 @@ export class QtAccountAuthenticationProvider
       await this.authenticator.login(loginOptions);
     } catch (err) {
       this.clearTimers();
+      this.signInOp = undefined;
       if (err instanceof OidcAuthError && err.code === OidcError.Cancelled) {
         if (this.expired) {
+          op.fail(err, { errorCode: 'expired' });
           const message =
             "You weren't signed in within 10 minutes, so this link expired.";
           logger.warn(`Qt Account login expired: ${message}`);
           this.setSignInState({ phase: 'failed', errorMessage: message });
           throw new Error(message);
         }
+        op.cancel();
         logger.info('Qt Account login cancelled');
         this.setSignInState({ phase: 'idle' });
         throw new Error(LOGIN_CANCELLED_MESSAGE);
       }
+      op.fail(err);
       const message = err instanceof Error ? err.message : String(err);
       logger.error(`Qt Account login failed: ${message}`);
       this.setSignInState({ phase: 'failed', errorMessage: message });
       throw new Error(message);
     }
     this.clearTimers();
+    this.signInOp = undefined;
 
     // Only one credential type is active at a time, like qtcli login.
     if (
@@ -399,11 +424,13 @@ export class QtAccountAuthenticationProvider
     this.syncSession();
     const session = this._session;
     if (!session) {
+      op.fail(undefined, { errorCode: 'noCredentials' });
       const message = 'The Qt Account login stored no usable credentials.';
       logger.error(message);
       this.setSignInState({ phase: 'failed', errorMessage: message });
       throw new Error(message);
     }
+    op.succeed();
     this.setForceLoginPrompt(false);
     logger.info(`Signed in to Qt Account as ${session.account.label}`);
     void vscode.window.showInformationMessage(
@@ -448,6 +475,7 @@ export class QtAccountAuthenticationProvider
         logger.info(
           'No answer from the browser yet, reporting the sign-in as stalled'
         );
+        this.signInOp?.set({ stalled: true });
         const url = this.authenticator.authorizationUrl;
         this.setSignInState(
           url

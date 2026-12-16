@@ -34,6 +34,15 @@ import {
 } from '@/commands';
 import { disconnect, setUsageDataConsent } from '@/service-connection';
 import {
+  EVENT,
+  errorCode,
+  sendAction,
+  sendEvent,
+  trackOperation
+} from '@/telemetry-events';
+import { QT_FRAMEWORK, listProductVersions } from '@/install-layout';
+import { getInstallRoot, isInstallRootCustom } from '@/install-root';
+import {
   registerAuthenticationProvider,
   type QtAccountAuthenticationProvider,
   type SignInState
@@ -47,7 +56,8 @@ import {
   refreshWalkthrough,
   refreshLatestFrameworkState,
   markSignedOut,
-  getUsageDataOptIn
+  getUsageDataOptIn,
+  isGetStartedDone
 } from '@/walkthrough-panel';
 
 import { installBootstrap } from '@/bootstrap';
@@ -65,6 +75,9 @@ import { publishQtToolsPaths, watchQtToolsOnDisk } from '@/qt-tools-store';
 import { initLatestFrameworkState } from '@/latest-framework';
 
 const logger = createLogger('extension');
+
+// The part of the activation that is running, for the activationFailed event.
+let activationStage = 'start';
 
 const VERSIONED_EXTENSIONS: string[] = [];
 const QT_PRERELEASE_EXTENSIONS = [
@@ -180,6 +193,7 @@ async function ensureRequiredVersions(
     false
   );
   if (coreInstalled || cppInstalled) {
+    activationStage = 'reload';
     await vscode.commands.executeCommand('workbench.action.reloadWindow');
   }
 }
@@ -224,6 +238,50 @@ async function installRequiredExtensions(
     (context.extension.packageJSON as Record<string, unknown>).version
   );
 
+  // The operation ends before the reload prompt below: reloading the window
+  // restarts the extension host, and an event sent after that is lost.
+  const reloadNeeded = await trackOperation(
+    EVENT.requiredExtensions,
+    undefined,
+    async (op) => {
+      await installMissingExtensions(context);
+      await updateRequiredExtensionsContext(requiredVersion);
+      // An extension that was already loaded keeps its old version until
+      // the window reloads, and the walkthrough step stays open until then.
+      const reload = MIN_VERSION_EXTENSIONS.some(isOlderThanRequired);
+      // "succeeded" says that no install threw. Whether every required
+      // extension is there is `installed`. VS Code can list a new extension
+      // a moment after its install returned, so false is not a failure.
+      op.set({
+        reloadNeeded: reload,
+        installed: areRequiredExtensionsInstalled(requiredVersion)
+      });
+      return reload;
+    }
+  );
+
+  if (reloadNeeded) {
+    const reload = 'Reload Window';
+    const choice = await vscode.window.showInformationMessage(
+      'Reload the window to load the updated Qt extensions.',
+      reload
+    );
+    if (choice === reload) {
+      await vscode.commands.executeCommand('workbench.action.reloadWindow');
+    }
+    return;
+  }
+  if (areRequiredExtensionsInstalled(requiredVersion)) {
+    void vscode.window.showInformationMessage(
+      'Required extensions installed successfully.'
+    );
+  }
+}
+
+/** Install the required extensions that are missing or too old. */
+async function installMissingExtensions(
+  context: vscode.ExtensionContext
+): Promise<void> {
   for (const extId of QT_PRERELEASE_EXTENSIONS) {
     logger.info(`Installing pre-release extension: ${extId}`);
     await installPreRelease(context, extId);
@@ -251,25 +309,6 @@ async function installRequiredExtensions(
     await vscode.commands.executeCommand(
       'workbench.extensions.installExtension',
       extId
-    );
-  }
-  await updateRequiredExtensionsContext(requiredVersion);
-  // An extension that was already loaded keeps its old version until the
-  // window reloads, and the walkthrough step stays open until then.
-  if (MIN_VERSION_EXTENSIONS.some(isOlderThanRequired)) {
-    const reload = 'Reload Window';
-    const choice = await vscode.window.showInformationMessage(
-      'Reload the window to load the updated Qt extensions.',
-      reload
-    );
-    if (choice === reload) {
-      await vscode.commands.executeCommand('workbench.action.reloadWindow');
-    }
-    return;
-  }
-  if (areRequiredExtensionsInstalled(requiredVersion)) {
-    void vscode.window.showInformationMessage(
-      'Required extensions installed successfully.'
     );
   }
 }
@@ -311,10 +350,52 @@ export async function activate(context: vscode.ExtensionContext) {
   logger.info(`Activating ${context.extension.id}`);
   telemetry.activate(context);
 
+  try {
+    return await activateExtension(context);
+  } catch (err) {
+    // The window reloading under the activation is not a failed activation.
+    if (activationStage !== 'reload') {
+      // Where it failed and the code of the error, never its message.
+      sendEvent(EVENT.activationFailed, {
+        stage: activationStage,
+        errorCode: errorCode(err)
+      });
+    }
+    throw err;
+  }
+}
+
+/**
+ * The state at activation, sent with the `activated` event: what the user
+ * has set up so far, as booleans and a count, never a path or an account.
+ */
+function sendActivated(): void {
+  const installRoot = getInstallRoot();
+  sendEvent(
+    EVENT.activated,
+    {
+      signedIn: loggedIn,
+      requiredExtensionsInstalled:
+        areRequiredExtensionsInstalled(requiredVersion),
+      customInstallationPath: isInstallRootCustom(),
+      walkthroughDone: isGetStartedDone()
+    },
+    {
+      // The version folders in the installation root. The service is not
+      // asked, it may not be running yet.
+      qtVersionsOnDisk: installRoot
+        ? listProductVersions(installRoot, QT_FRAMEWORK).length
+        : 0
+    }
+  );
+}
+
+async function activateExtension(context: vscode.ExtensionContext) {
   setExtensionContext(context);
   setUsageDataConsent(getUsageDataOptIn(context));
   initLatestFrameworkState(context);
 
+  activationStage = 'requiredVersions';
   await ensureRequiredVersions(context);
 
   await updateRequiredExtensionsContext(requiredVersion);
@@ -352,9 +433,11 @@ export async function activate(context: vscode.ExtensionContext) {
   // The Installed Packages view lists what the service has installed. Start
   // the service now, without blocking the activation: the view shows a
   // progress bar until the service is connected and has answered.
+  activationStage = 'installedPackages';
   registerInstalledPackagesView(context);
   loadInstalledPackagesAfter(installBootstrap());
 
+  activationStage = 'coreApi';
   coreAPI = await getCoreApi();
   if (!coreAPI) {
     const msg = 'Failed to get CoreAPI';
@@ -366,9 +449,11 @@ export async function activate(context: vscode.ExtensionContext) {
   // CoreAPI. Done at activation because the installation root may have changed
   // (e.g. via QtCreator) while qt-sm was not running. Also keep watching the
   // folders of the tools so external installs/uninstalls propagate live.
+  activationStage = 'buildTools';
   publishQtToolsPaths();
   watchQtToolsOnDisk(context, publishQtToolsPaths);
 
+  activationStage = 'auth';
   const authProvider = registerAuthenticationProvider(context);
   setAuthProvider(authProvider);
   authProviderRef = authProvider;
@@ -428,6 +513,8 @@ export async function activate(context: vscode.ExtensionContext) {
   // Renew an expired login in the background; a revoked one signs out.
   void authProvider.startBackgroundRenewal();
 
+  activationStage = 'commands';
+
   context.subscriptions.push(
     vscode.commands.registerCommand(
       `${EXTENSION_ID}.searchPackages`,
@@ -452,25 +539,37 @@ export async function activate(context: vscode.ExtensionContext) {
       async () => loginWithPersonalAccessToken(authProvider)
     ),
     vscode.commands.registerCommand(`${EXTENSION_ID}.reopenSignIn`, () => {
+      sendAction('reopenSignIn');
       authProvider.reopenBrowser();
     }),
     vscode.commands.registerCommand(`${EXTENSION_ID}.cancelSignIn`, () => {
+      sendAction('cancelSignIn');
       authProvider.cancelSignIn();
     }),
-    vscode.commands.registerCommand(`${EXTENSION_ID}.openTroubleshooting`, () =>
-      vscode.env.openExternal(vscode.Uri.parse(TROUBLESHOOT_URL))
+    vscode.commands.registerCommand(
+      `${EXTENSION_ID}.openTroubleshooting`,
+      () => {
+        sendAction('openTroubleshooting');
+        return vscode.env.openExternal(vscode.Uri.parse(TROUBLESHOOT_URL));
+      }
     ),
     vscode.commands.registerCommand(
       `${EXTENSION_ID}.openTelemetryStatement`,
-      () => vscode.env.openExternal(vscode.Uri.parse(TELEMETRY_STATEMENT_URL))
+      () => {
+        sendAction('openTelemetryStatement');
+        return vscode.env.openExternal(
+          vscode.Uri.parse(TELEMETRY_STATEMENT_URL)
+        );
+      }
     ),
     vscode.commands.registerCommand(
       `${EXTENSION_ID}.shareFeedback`,
       shareFeedback
     ),
-    vscode.commands.registerCommand(`${EXTENSION_ID}.resetPassword`, () =>
-      vscode.env.openExternal(vscode.Uri.parse(RESET_PASSWORD_URL))
-    ),
+    vscode.commands.registerCommand(`${EXTENSION_ID}.resetPassword`, () => {
+      sendAction('resetPassword');
+      return vscode.env.openExternal(vscode.Uri.parse(RESET_PASSWORD_URL));
+    }),
     // The browser sign-in opens on its Create Account tab, and the new
     // account is signed in when the browser comes back.
     vscode.commands.registerCommand(`${EXTENSION_ID}.createAccount`, async () =>
@@ -482,7 +581,10 @@ export async function activate(context: vscode.ExtensionContext) {
     ),
     vscode.commands.registerCommand(
       `${EXTENSION_ID}.refreshInstalledPackages`,
-      async () => refreshInstalledPackages()
+      async () => {
+        sendAction('refreshInstalledPackages');
+        await refreshInstalledPackages();
+      }
     ),
     vscode.commands.registerCommand(
       `${EXTENSION_ID}.installRequiredExtensions`,
@@ -522,7 +624,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // Initialize survey popup (shows after 30 minutes)
   initSurvey(context);
 
-  telemetry.sendEvent('activated');
+  sendActivated();
 
   return {};
 }

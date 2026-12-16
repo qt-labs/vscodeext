@@ -15,6 +15,7 @@ import {
   genericDataLocation,
   qtCompanyIniPath,
   type PackageData,
+  type Session,
   type JobCallbacks,
   type LicenseAnswer,
   type UserPrompt,
@@ -46,7 +47,7 @@ import {
   TROUBLESHOOT_URL
 } from '@/constants';
 import { ensureConnected, disconnect } from '@/service-connection';
-import { getInstallRoot } from '@/install-root';
+import { getInstallRoot, isInstallRootCustom } from '@/install-root';
 import {
   QT_FRAMEWORK,
   listProductVersionSubdirs,
@@ -95,6 +96,12 @@ import {
   setPackageOperationRunning
 } from '@/install-state';
 import { publishQtToolsPaths } from '@/qt-tools-store';
+import {
+  EVENT,
+  TrackedOperation,
+  connectErrorCode,
+  trackOperation
+} from '@/telemetry-events';
 import { resetSurveyState } from '@/survey';
 import {
   findLatestFramework,
@@ -261,14 +268,31 @@ function offerSignIn(err: SmsServiceError): void {
     });
 }
 
+/**
+ * ensureConnected() for a tracked operation. When the service cannot be
+ * started or reached, the operation fails at the stage "connect", so that
+ * this is told apart from a failure of the operation itself. The error is
+ * thrown on for the caller to show.
+ */
+async function connectTracked(op?: TrackedOperation): Promise<Session> {
+  try {
+    return await ensureConnected();
+  } catch (err) {
+    op?.fail(err, { stage: 'connect', errorCode: connectErrorCode(err) });
+    throw err;
+  }
+}
+
 async function withService<T>(
-  action: (packages: Packages) => Promise<T>
+  action: (packages: Packages) => Promise<T>,
+  op?: TrackedOperation
 ): Promise<T | undefined> {
   try {
-    const session = await ensureConnected();
+    const session = await connectTracked(op);
     const packages = new Packages(session);
     return await action(packages);
   } catch (err) {
+    op?.fail(err);
     if (
       err instanceof SmsServiceError &&
       err.category === ErrorCategory.Authentication
@@ -283,6 +307,12 @@ async function withService<T>(
 }
 
 export async function searchPackages(): Promise<void> {
+  await trackOperation(EVENT.packageSearch, undefined, async (op) =>
+    searchPackagesImpl(op)
+  );
+}
+
+async function searchPackagesImpl(op: TrackedOperation): Promise<void> {
   await withService(async (packages) => {
     const results = await vscode.window.withProgress(
       {
@@ -298,6 +328,9 @@ export async function searchPackages(): Promise<void> {
           onPrompt: handleUserPrompt
         })
     );
+
+    op.measure({ resultCount: results.length });
+    op.succeed();
 
     if (results.length === 0) {
       void vscode.window.showInformationMessage('No packages found.');
@@ -352,10 +385,14 @@ export async function searchPackages(): Promise<void> {
       );
 
       if (action === 'Install') {
-        await installPackageById(packages, selected.pkg);
+        await installPackageById(
+          packages,
+          selected.pkg,
+          new TrackedOperation(EVENT.packageInstall, { trigger: 'search' })
+        );
       }
     }
-  });
+  }, op);
 }
 
 // export async function listInstalledPackages(): Promise<void> {
@@ -423,6 +460,19 @@ export interface InstallPackageArgs {
 }
 
 export async function installPackage(args?: InstallPackageArgs): Promise<void> {
+  // How the package was chosen: the newest version (the walkthrough's
+  // "Get latest"), a given version, or picked from the list.
+  const trigger =
+    args?.version === 'latest' ? 'latest' : args?.version ? 'version' : 'pick';
+  await trackOperation(EVENT.packageInstall, { trigger }, async (op) =>
+    installPackageImpl(op, args)
+  );
+}
+
+async function installPackageImpl(
+  op: TrackedOperation,
+  args?: InstallPackageArgs
+): Promise<void> {
   await withService(async (packages) => {
     const results = await vscode.window.withProgress(
       {
@@ -461,6 +511,7 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
     }
 
     if (candidates.length === 0) {
+      op.block('noPackages');
       void vscode.window.showInformationMessage(
         'No packages available for installation.'
       );
@@ -489,6 +540,7 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
         );
         // The disk check covers versions the service does not know about.
         if (installed || isVersionInstalledOnDisk(latest.version)) {
+          op.block('alreadyInstalled');
           const variant = installed ? packageVariant(installed) : '';
           void vscode.window.showInformationMessage(
             `The latest version ${latest.version} is already installed${
@@ -499,7 +551,7 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
           void refreshLatestFrameworkState();
           return;
         }
-        await installPackageById(packages, latest);
+        await installPackageById(packages, latest, op);
         return;
       }
     }
@@ -510,9 +562,10 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
         (pkg: PackageData) => pkg.version === args.version
       );
       if (match) {
-        await installPackageById(packages, match);
+        await installPackageById(packages, match, op);
         return;
       }
+      op.block('versionNotFound');
       void vscode.window.showErrorMessage(
         `No package found with version "${args.version}".`
       );
@@ -520,6 +573,7 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
     }
 
     if (uninstalledCandidates.length === 0) {
+      op.block('noPackages');
       void vscode.window.showInformationMessage(
         'No packages available for installation.'
       );
@@ -541,10 +595,12 @@ export async function installPackage(args?: InstallPackageArgs): Promise<void> {
       matchOnDetail: true
     });
 
-    if (selected) {
-      await installPackageById(packages, selected.pkg);
+    if (!selected) {
+      op.cancel({ stage: 'pick' });
+      return;
     }
-  });
+    await installPackageById(packages, selected.pkg, op);
+  }, op);
 }
 
 /**
@@ -724,24 +780,39 @@ export async function removePackage(
   if (!qt) {
     return;
   }
+  await trackOperation(
+    EVENT.packageRemove,
+    { qtVersion: qt.version, variant: qt.variant },
+    async (op) => removePackageImpl(qt, op)
+  );
+}
+
+async function removePackageImpl(
+  qt: InstalledQtVersion,
+  op: TrackedOperation
+): Promise<void> {
   const installRoot = await requireInstallRoot();
   if (!installRoot) {
+    op.block('noInstallationPath');
     return;
   }
   const operationRunning =
     'A package operation is already in progress. Please wait for it to finish.';
   if (isPackageOperationRunning()) {
+    op.block('operationRunning');
     void vscode.window.showWarningMessage(operationRunning);
     return;
   }
   const autoRemove = vscode.workspace
     .getConfiguration(EXTENSION_ID)
     .get<boolean>(CONF_AUTO_REMOVE_UNNEEDED, true);
+  op.set({ autoRemove });
 
-  const plan = await planVersionRemoval(installRoot, qt, autoRemove);
+  const plan = await planVersionRemoval(installRoot, qt, autoRemove, op);
   if (!plan) {
     return;
   }
+  op.set({ purge: plan.purge });
 
   // The dialog only asks about the build. Whether the packages nothing
   // else needs go too is the autoRemoveUnneeded setting, and the log says
@@ -761,17 +832,19 @@ export async function removePackage(
     'Remove'
   );
   if (confirm !== 'Remove') {
+    op.cancel({ stage: 'confirm' });
     return;
   }
   // Another operation may have started while the dialog was open.
   if (isPackageOperationRunning()) {
+    op.block('operationRunning');
     void vscode.window.showWarningMessage(operationRunning);
     return;
   }
 
   setPackageOperationRunning(true);
   try {
-    await removeVersion(installRoot, qt, autoRemove, plan);
+    await removeVersion(installRoot, qt, autoRemove, plan, op);
   } finally {
     setPackageOperationRunning(false);
   }
@@ -793,18 +866,20 @@ interface VersionRemovalPlan {
 async function planVersionRemoval(
   installRoot: string,
   qt: InstalledQtVersion,
-  autoRemove: boolean
+  autoRemove: boolean,
+  op: TrackedOperation
 ): Promise<VersionRemovalPlan | undefined> {
   const { version } = qt;
   const title = installedQtTitle(qt);
   let packages: Packages;
   let installed: PackageData[];
   try {
-    packages = new Packages(await ensureConnected());
+    packages = new Packages(await connectTracked(op));
     ({ packages: installed } = await packages.listInstalledPackages({
       installRoot
     }));
   } catch (err) {
+    op.fail(err, { stage: 'plan' });
     const msg = err instanceof Error ? err.message : String(err);
     logger.error(`Cannot list the packages of ${title}: ${msg}`);
     void vscode.window.showErrorMessage(`Failed to remove ${title}: ${msg}`);
@@ -825,6 +900,7 @@ async function planVersionRemoval(
     .map((pkg) => ({ id: pkg.id, version: pkg.version }));
 
   if (refs.length === 0) {
+    op.block('notRecorded');
     // The view lists what the service records, so this means the build
     // went away between the listing and the click.
     void vscode.window.showErrorMessage(
@@ -846,7 +922,8 @@ async function removeVersion(
   installRoot: string,
   qt: InstalledQtVersion,
   autoRemove: boolean,
-  plan: VersionRemovalPlan
+  plan: VersionRemovalPlan,
+  op: TrackedOperation
 ): Promise<void> {
   const target = { installRoot };
   const { packages, refs, purge } = plan;
@@ -919,9 +996,11 @@ async function removeVersion(
       err instanceof SmsServiceError &&
       err.code === ErrorCode.UserCancelled
     ) {
+      op.cancel({ stage: 'remove' });
       logger.info(`Removal of ${title} cancelled: ${err.message}`);
       return;
     }
+    op.fail(err, { stage: 'remove' });
     const msg = err instanceof Error ? err.message : String(err);
     logger.error(`Failed to remove ${title}: ${msg}`);
     void vscode.window.showErrorMessage(`Failed to remove ${title}: ${msg}`);
@@ -930,6 +1009,7 @@ async function removeVersion(
     return;
   }
 
+  op.succeed();
   void vscode.window.showInformationMessage(
     purge
       ? `Removed ${title} and the installation folder ${installRoot}.`
@@ -1061,18 +1141,30 @@ async function requireInstallRoot(): Promise<string | undefined> {
 
 async function installPackageById(
   packages: Packages,
-  pkg: PackageData
+  pkg: PackageData,
+  op: TrackedOperation
 ): Promise<void> {
+  // What is installed, never where: the version, the product and the
+  // build it is for, for example "MSVC 2022 x86_64".
+  op.set({
+    qtVersion: pkg.version,
+    product: pkg.product,
+    variant: packageVariant(pkg)
+  }).measure({ sizeBytes: pkg.uncompressedSize });
+
   if (!(await requireLogin())) {
+    op.block('notSignedIn');
     return;
   }
   const installRoot = await requireInstallRoot();
   if (!installRoot) {
+    op.block('noInstallationPath');
     return;
   }
 
   // The service runs one package operation at a time.
   if (isPackageOperationRunning()) {
+    op.block('operationRunning');
     void vscode.window.showWarningMessage(
       'A package operation is already in progress. Please wait for it to finish.'
     );
@@ -1080,7 +1172,10 @@ async function installPackageById(
   }
   setPackageOperationRunning(true);
   try {
-    await installPackageByIdImpl(packages, pkg, installRoot);
+    await installPackageByIdImpl(packages, pkg, installRoot, op);
+  } catch (err) {
+    op.fail(err, { stage: 'requirements' });
+    throw err;
   } finally {
     setPackageOperationRunning(false);
   }
@@ -1089,7 +1184,8 @@ async function installPackageById(
 async function installPackageByIdImpl(
   packages: Packages,
   pkg: PackageData,
-  installRoot: string
+  installRoot: string,
+  op: TrackedOperation
 ): Promise<void> {
   await resetLicenseConsents();
 
@@ -1121,6 +1217,7 @@ async function installPackageByIdImpl(
     (r) => !r.isResolvableByUser
   );
   if (hardBlockers.length > 0) {
+    op.block('unsatisfiedRequirements');
     const messages = hardBlockers.map((r) => r.userMessage);
     void vscode.window.showErrorMessage(
       `Cannot install ${packageTitle(pkg)}: ${messages.join('; ')}`
@@ -1134,9 +1231,12 @@ async function installPackageByIdImpl(
     );
   }
 
+  op.measure({ licenseAgreements: requirements.licenseAgreements.length });
+
   // Present license agreements in a webview panel
   if (requirements.licenseAgreements.length > 0) {
     if (!extensionContext) {
+      op.block('noExtensionContext');
       void vscode.window.showErrorMessage(
         'Extension context not available for license UI.'
       );
@@ -1147,6 +1247,7 @@ async function installPackageByIdImpl(
       requirements.licenseAgreements
     );
     if (!accepted) {
+      op.cancel({ stage: 'license' });
       return;
     }
     for (const agreement of requirements.licenseAgreements) {
@@ -1182,6 +1283,10 @@ async function installPackageByIdImpl(
   // Resolvers to end each withProgress notification from outside
   let endDownloadPhase: (() => void) | undefined;
   let endInstallPhase: (() => void) | undefined;
+
+  // The download and the install take minutes. When the window is closed
+  // meanwhile, the operation never ends and this is the only event of it.
+  op.markStarted();
 
   const installDone = packages
     .install(target, [pkgRef], options, {
@@ -1251,6 +1356,7 @@ async function installPackageByIdImpl(
     .then((result) => {
       endDownloadPhase?.();
       endInstallPhase?.();
+      op.succeed();
       logger.info(`Install result: ${result.message}`);
       for (const item of result.launch) {
         logger.info(`Launch item (${item.type}): ${item.uri}`);
@@ -1270,16 +1376,22 @@ async function installPackageByIdImpl(
     .catch((err: unknown) => {
       endDownloadPhase?.();
       endInstallPhase?.();
+      // The phase the install got to: download or install.
+      const stage =
+        currentPhase === ProgressType.Install ? 'install' : 'download';
       if (cancelledByUser) {
+        op.cancel({ stage });
         return;
       }
       if (
         err instanceof SmsServiceError &&
         err.code === ErrorCode.UserCancelled
       ) {
+        op.cancel({ stage });
         logger.info(`Installation cancelled: ${err.message}`);
         return;
       }
+      op.fail(err, { stage });
       const msg = err instanceof Error ? err.message : String(err);
       const errMsg = `Failed to install ${pkgLabel} : ${msg}`;
       logger.error(errMsg);
@@ -1351,7 +1463,16 @@ async function installPackageByIdImpl(
 }
 
 export async function setInstallationPath(): Promise<void> {
+  await trackOperation(EVENT.installationPath, undefined, async (op) =>
+    setInstallationPathImpl(op)
+  );
+}
+
+async function setInstallationPathImpl(op: TrackedOperation): Promise<void> {
   const currentRoot = getInstallRoot();
+  // Only whether the path was already changed from its default, never the
+  // path.
+  op.set({ hadCustomPath: isInstallRootCustom() });
 
   const dirUris = await vscode.window.showOpenDialog({
     title: 'Select installation directory',
@@ -1362,10 +1483,11 @@ export async function setInstallationPath(): Promise<void> {
   });
   const dirUri = dirUris?.[0];
   if (!dirUri) {
+    op.cancel({ stage: 'pick' });
     return;
   }
 
-  await validateAndSetInstallationPath(dirUri.fsPath);
+  await validateAndSetInstallationPath(dirUri.fsPath, op);
 }
 
 /**
@@ -1403,10 +1525,13 @@ export async function onInstallationPathChanged(): Promise<void> {
  * stores nothing) and save it as the installation path when it can be
  * installed into.
  */
-async function validateAndSetInstallationPath(insPath: string): Promise<void> {
+async function validateAndSetInstallationPath(
+  insPath: string,
+  op: TrackedOperation
+): Promise<void> {
   const config = vscode.workspace.getConfiguration(EXTENSION_ID);
   try {
-    const session = await ensureConnected();
+    const session = await connectTracked(op);
     const installRoot =
       (await new Packages(session).validateInstallRoot({
         installRoot: insPath
@@ -1420,6 +1545,7 @@ async function validateAndSetInstallationPath(insPath: string): Promise<void> {
       `Installation path set to: ${installRoot}`
     );
   } catch (err) {
+    op.fail(err);
     const msg = err instanceof Error ? err.message : String(err);
     void vscode.window.showErrorMessage(`Invalid installation path: ${msg}`);
   }
