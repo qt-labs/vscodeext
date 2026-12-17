@@ -36,6 +36,7 @@ import {
 } from '@/project';
 import { KitManager, tryToUseCMakeFromQtTools } from '@/kit-manager';
 import { wasmStartTaskProvider, WASMStartTaskProvider } from '@task/wasm-start';
+import { addDocSupport } from '@/doc/doc';
 import { EXTENSION_ID } from '@/constants';
 
 export let kitManager: KitManager;
@@ -109,6 +110,8 @@ export async function activate(context: vscode.ExtensionContext) {
   if (isAnyOfProjectsUsingKits()) {
     await kitManager.checkForAllQtInstallations();
   }
+
+  addDocSupport(context);
 
   // Do not block activation on this. For kit-based projects it resolves the
   // active kit through the `cmake.buildKit` substitution command, which since

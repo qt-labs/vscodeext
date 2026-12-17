@@ -10,7 +10,7 @@ const QtGeneralPatterns: RegExp[] = [
   /Q_[A-Z][A-Za-z0-9_]*/ // Macros, e.g. Q_ASSERT, Q_UNUSED
 ];
 
-const QtCMakePattern = /\bqt_[a-z][a-z0-9_]*\b/; // e.g. qt_add_executable, qt_add_qml_module
+// const QtCMakePattern = /\bqt_[a-z][a-z0-9_]*\b/; // e.g. qt_add_executable, qt_add_qml_module
 const QtGeneralPatternsMerged = new RegExp(
   `\\b(?:${QtGeneralPatterns.map((p) => p.source).join('|')})\\b`
 );
@@ -44,11 +44,11 @@ export function registerQtDocsHoverProvider(context: vscode.ExtensionContext) {
     { language: 'python' }
   ];
 
-  const cmakeSelector = [{ language: 'cmake' }];
+  // const cmakeSelector = [{ language: 'cmake' }];
   const register = vscode.languages.registerHoverProvider;
 
   context.subscriptions.push(
-    register(cmakeSelector, new QtHoverProvider(QtCMakePattern)),
+    // register(cmakeSelector, new QtHoverProvider(QtCMakePattern)),
     register(generalSelector, new QtHoverProvider(QtGeneralPatternsMerged))
   );
 }
