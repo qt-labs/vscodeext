@@ -24,7 +24,7 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
   const sectionContent = [infoContent, actionContent, detailContent];
 </script>
 
-<div data-area='sidebar' class="flex flex-col gap-[20px]">
+<div data-area='sidebar' class="h-full flex flex-col gap-[20px]">
   {#each sectionContent as section, index (index)}
     <div class="flex flex-col gap-[4px]">
       {@render section()}
