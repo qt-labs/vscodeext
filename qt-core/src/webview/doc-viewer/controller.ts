@@ -59,15 +59,21 @@ export class DocViewerController {
     const col = this._getLastActiveColumn(preferredCol);
     const options: OpenOptions = {
       ...(o ?? { origin: 'unspecified' }),
-      ...(uri && { homeUri: uri.toString() })
+      ...(uri && { homeUri: uri.toString() }),
+      ...(o?.origin === 'code-editor' && { preserveFocus: true })
     };
 
     const s = this._add(context, options, col);
-    s.reveal(col);
+    s.reveal(col, options.preserveFocus);
   }
 
   private _add(context: Context, openOptions: OpenOptions, col: ViewColumn) {
-    const panel = createPanel(consts.AppId, { viewColumn: col });
+    const showOptions = {
+      viewColumn: col,
+      preserveFocus: !!openOptions.preserveFocus
+    };
+
+    const panel = createPanel(consts.AppId, showOptions);
     const s = new DocViewerSession(context, panel, openOptions);
 
     this._disposables.push(

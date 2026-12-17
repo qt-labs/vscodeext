@@ -54,7 +54,9 @@ export class DocViewerSession {
   public reveal(viewColumn?: ViewColumn, preserveFocus?: boolean) {
     this._panel.reveal(viewColumn, preserveFocus);
 
-    // to remove preview mode
-    void commands.executeCommand('workbench.action.keepEditor');
+    if (preserveFocus !== true) {
+      // to remove preview mode
+      void commands.executeCommand('workbench.action.keepEditor');
+    }
   }
 }
