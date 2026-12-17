@@ -23,6 +23,7 @@ const WebAppDirs = {
 
 export interface PanelShowOptions {
   viewColumn: ViewColumn;
+  preserveFocus?: boolean;
 }
 
 const DefaultPanelShowOptions: PanelShowOptions = {

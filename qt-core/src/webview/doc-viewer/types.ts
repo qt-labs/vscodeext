@@ -13,6 +13,7 @@ export type DocViewerOpenOrigin = (typeof DocViewerOpenOriginNames)[number];
 export interface DocViewerOpenOptions {
   origin: DocViewerOpenOrigin;
   homeUri?: string;
+  preserveFocus?: boolean;
   syncPanelTitle?: boolean;
   forceNewWindow?: boolean;
 }
@@ -33,6 +34,7 @@ export function isOpenOptions(x: unknown): x is DocViewerOpenOptions {
   return (
     isOpenOrigin(x.origin) &&
     (x.homeUri === undefined || typeof x.homeUri === 'string') &&
+    (x.preserveFocus === undefined || typeof x.preserveFocus === 'boolean') &&
     (x.syncPanelTitle === undefined || typeof x.syncPanelTitle === 'boolean') &&
     (x.forceNewWindow === undefined || typeof x.forceNewWindow === 'boolean')
   );
