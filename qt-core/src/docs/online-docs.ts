@@ -13,7 +13,8 @@ import {
 } from 'qt-lib';
 
 const QtDocHostUrl = 'https://doc.qt.io';
-const SearchHostUrl = 'https://d24zn9cw9ofw9u.cloudfront.net';
+const SearchHostUrl =
+  'https://europe-north1-qt-io-vertex-ai-search.cloudfunctions.net/search';
 
 const logger = createLogger('online-docs');
 
@@ -133,16 +134,17 @@ async function pickAndOpen(items: PickItem[]) {
 }
 
 async function search(keywords: string[], token?: vscode.CancellationToken) {
-  const queries = keywords
-    .filter((k) => k.trim().length !== 0)
-    .map((k) => `q=${k.trim()}`)
-    .join('&');
+  const query = keywords
+    .map((k) => k.trim())
+    .filter((k) => k.length !== 0)
+    .join(',');
 
-  if (!queries || token?.isCancellationRequested) {
+  if (!query || token?.isCancellationRequested) {
     return [];
   }
 
-  const raw = await fetchUrl(`${SearchHostUrl}?${queries}`, token);
+  const params = new URLSearchParams({ query });
+  const raw = await fetchUrl(`${SearchHostUrl}?${params.toString()}`, token);
   if (!raw?.ok) {
     throw new Error(`Network response: status = ${String(raw?.status)}`);
   }
