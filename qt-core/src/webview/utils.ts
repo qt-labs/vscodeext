@@ -6,6 +6,7 @@ import * as dotenv from 'dotenv';
 import {
   window,
   Uri,
+  ViewColumn,
   Webview as View,
   WebviewPanel as Panel,
   ExtensionMode as Mode,
@@ -20,12 +21,21 @@ const WebAppDirs = {
   dist: 'webview-ui/dist'
 };
 
-export function createPanel(id: WebAppId) {
+export interface PanelShowOptions {
+  viewColumn: ViewColumn;
+}
+
+const DefaultPanelShowOptions: PanelShowOptions = {
+  viewColumn: ViewColumn.One
+};
+
+export function createPanel(id: WebAppId, showOptions?: PanelShowOptions) {
   const info = getWebAppInfo(id);
+
   return window.createWebviewPanel(
     info.viewType,
     info.title,
-    info.viewColumn,
+    showOptions ?? DefaultPanelShowOptions,
     info.panelOptions
   );
 }

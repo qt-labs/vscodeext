@@ -15,7 +15,6 @@ import {
 import { urlExists, createWrappedLogger } from 'qt-lib';
 import {
   NamedUri,
-  OpenOptions,
   OpenInTarget,
   isHistoryEdit,
   isBookmarkEdit,
@@ -25,6 +24,7 @@ import { fsFile } from 'qt-lib';
 import { WebviewDispatcher } from '@/webview/dispatcher';
 import { Command, CommandId } from '@/webview/shared/message';
 import { docViewer as texts } from '@/texts';
+import { DocViewerOpenOptions } from './types';
 import { DocViewerInfra } from './infra';
 import { openDocViewer } from './controller';
 import { DocViewerHttpServer } from './server/http-server';
@@ -40,7 +40,7 @@ export class DocViewerDispatcher extends WebviewDispatcher {
     private readonly _extContext: ExtContext,
     private readonly _panel: Panel,
     private readonly _infra: DocViewerInfra,
-    private readonly _openOptions: OpenOptions
+    private readonly _openOptions: DocViewerOpenOptions
   ) {
     super('doc-viewer', _panel);
 
