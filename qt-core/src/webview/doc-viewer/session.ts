@@ -10,7 +10,7 @@ import {
 
 import { DisposableStore } from 'qt-lib';
 import { setupWebApp } from '@/webview/utils';
-import { OpenOptions } from '../shared/doc-viewer';
+import { DocViewerOpenOptions } from './types';
 import { DocViewerDispatcher } from './dispatcher';
 import { docViewerInfra as infra } from './infra';
 import * as consts from './constants';
@@ -22,7 +22,7 @@ export class DocViewerSession {
   constructor(
     context: Context,
     private readonly _panel: Panel,
-    openOptions: OpenOptions
+    openOptions: DocViewerOpenOptions
   ) {
     setupWebApp(consts.AppId, context, this._panel);
 

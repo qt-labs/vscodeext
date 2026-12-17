@@ -5,9 +5,9 @@ import { commands, Uri, ViewColumn, ExtensionContext as Context } from 'vscode';
 
 import { telemetry, DisposableStore } from 'qt-lib';
 import { createPanel } from '@/webview/utils';
-import { OpenOptions } from '@/webview/shared/doc-viewer';
-import { docViewerInfra as infra } from './infra';
 import { DocViewerSession } from './session';
+import { DocViewerOpenOptions as OpenOptions } from './types';
+import { docViewerInfra as infra } from './infra';
 import * as consts from './constants';
 
 const openCmd = 'openDocViewer';
@@ -43,30 +43,31 @@ export class DocViewerController {
   }
 
   public open(context: Context, uri?: Uri, o?: OpenOptions) {
-    const col =
-      o?.origin === 'ex-browser' || o?.origin === 'code-editor'
-        ? this._getLastActiveColumn(ViewColumn.Beside)
-        : undefined;
-
     if (o?.forceNewWindow !== true) {
       const existing = uri && this._find(uri);
       if (existing) {
-        existing.reveal(col);
+        existing.reveal();
         return;
       }
     }
 
-    const openOptions: OpenOptions = {
+    const preferredCol =
+      o?.origin === 'ex-browser' || o?.origin === 'code-editor'
+        ? ViewColumn.Beside
+        : ViewColumn.One;
+
+    const col = this._getLastActiveColumn(preferredCol);
+    const options: OpenOptions = {
       ...(o ?? { origin: 'unspecified' }),
       ...(uri && { homeUri: uri.toString() })
     };
 
-    const s = this._add(context, openOptions);
+    const s = this._add(context, options, col);
     s.reveal(col);
   }
 
-  private _add(context: Context, openOptions: OpenOptions) {
-    const panel = createPanel(consts.AppId);
+  private _add(context: Context, openOptions: OpenOptions, col: ViewColumn) {
+    const panel = createPanel(consts.AppId, { viewColumn: col });
     const s = new DocViewerSession(context, panel, openOptions);
 
     this._disposables.push(

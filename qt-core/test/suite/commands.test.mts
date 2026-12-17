@@ -674,7 +674,7 @@ describe('command: createNewItem', () => {
   );
   // -- Helper for the current description------------------------
   // definitions for webview-panel
-  const PanelColumn = vscode.ViewColumn.One;
+  const showOptions = { viewColumn: vscode.ViewColumn.One };
   const PanelViewType = 'ViewTypeNewItem';
   // Function to run the command and wait for VS Code to be idle
   async function runCreateNewItem(): Promise<void> {
@@ -685,7 +685,7 @@ describe('command: createNewItem', () => {
   it('creates a web view panel', async () => {
     const createViewPanel = sb
       .spy(vscode.window, 'createWebviewPanel')
-      .withArgs(PanelViewType, texts.newItem.tabText, PanelColumn);
+      .withArgs(PanelViewType, texts.newItem.tabText, showOptions);
 
     await runCreateNewItem();
 

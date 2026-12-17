@@ -1,13 +1,6 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-const OpenOriginNames = [
-  'unspecified',
-  'qt-help',
-  'ex-browser',
-  'code-editor'
-] as const;
-
 const OpenInTargetNames = [
   'new',
   'current',
@@ -15,15 +8,7 @@ const OpenInTargetNames = [
   'file-manager'
 ] as const;
 
-export type OpenOrigin = (typeof OpenOriginNames)[number];
 export type OpenInTarget = (typeof OpenInTargetNames)[number];
-
-export interface OpenOptions {
-  origin: OpenOrigin;
-  homeUri?: string;
-  syncPanelTitle?: boolean;
-  forceNewWindow?: boolean;
-}
 
 export interface NamedUri {
   uri: string;
@@ -65,29 +50,10 @@ export enum IframeMessageId {
 }
 
 // type guard functions
-export function isOpenOrigin(x: unknown): x is OpenOrigin {
-  return (
-    typeof x === 'string' && (OpenOriginNames as readonly string[]).includes(x)
-  );
-}
-
 export function isOpenInTarget(x: unknown): x is OpenInTarget {
   return (
     typeof x === 'string' &&
     (OpenInTargetNames as readonly string[]).includes(x)
-  );
-}
-
-export function isOpenOptions(x: unknown): x is OpenOptions {
-  if (!isValidObject(x)) {
-    return false;
-  }
-
-  return (
-    isOpenOrigin(x.origin) &&
-    (x.homeUri === undefined || typeof x.homeUri === 'string') &&
-    (x.syncPanelTitle === undefined || typeof x.syncPanelTitle === 'boolean') &&
-    (x.forceNewWindow === undefined || typeof x.forceNewWindow === 'boolean')
   );
 }
 

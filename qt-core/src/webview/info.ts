@@ -1,7 +1,7 @@
 // Copyright (C) 2025 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-import { ViewColumn, WebviewPanelOptions } from 'vscode';
+import { WebviewPanelOptions } from 'vscode';
 import { WebAppId } from '@/webview/shared/types';
 import * as texts from '@/texts';
 
@@ -9,13 +9,11 @@ interface WebAppInfo {
   appId: WebAppId;
   title: string;
   viewType: string;
-  viewColumn: ViewColumn;
   iconPathPrefix: string;
   panelOptions: WebviewPanelOptions;
 }
 
 export function getWebAppInfo(appId: WebAppId): WebAppInfo {
-  const viewColumn = ViewColumn.One;
   const iconPathPrefix = 'res/icons/qt-webview';
 
   switch (appId) {
@@ -24,7 +22,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.newItem.tabText,
         viewType: 'ViewTypeNewItem',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: false }
       };
@@ -34,7 +31,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.qtHelp.tabText,
         viewType: 'ViewTypeQtHelp',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: true }
       };
@@ -44,7 +40,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.qtProfiler.tabText,
         viewType: 'ViewTypeQtProfiler',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: true }
       };
@@ -54,7 +49,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.docViewer.tabText,
         viewType: 'ViewTypeDocViewer',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: true }
       };
@@ -64,7 +58,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.exBrowser.tabText,
         viewType: 'ViewTypeExBrowser',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: true }
       };
@@ -74,7 +67,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.welcomePage.tabText,
         viewType: 'ViewTypeWelcomePage',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: false }
       };
@@ -84,7 +76,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.coursesBrowser.tabText,
         viewType: 'ViewTypeCoursesBrowser',
-        viewColumn,
         iconPathPrefix,
         panelOptions: { retainContextWhenHidden: true }
       };
@@ -94,7 +85,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.uiFile.tabText,
         viewType: '',
-        viewColumn,
         iconPathPrefix: 'res/icons/qt-ui',
         panelOptions: { retainContextWhenHidden: false }
       };
@@ -104,7 +94,6 @@ export function getWebAppInfo(appId: WebAppId): WebAppInfo {
         appId,
         title: texts.qrcEditor.tabText,
         viewType: '',
-        viewColumn,
         iconPathPrefix: 'res/icons/qrc',
         panelOptions: { retainContextWhenHidden: true }
       };
