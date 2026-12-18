@@ -55,6 +55,12 @@ export class QtProfilerController {
 
   private readonly _onGetConfig = (cmd: Command) => {
     this._reply(cmd, {
+      // filePath: this._doc.tracePath,
+      // fileName: path.basename(this._doc.tracePath),
+      // fileUri: this._panel.webview
+      //   .asWebviewUri(Uri.file(this._doc.tracePath))
+      //   .toString(),
+      isFolder: this._doc.isFolder,
       profilerDistUri: this._panel.webview
         .asWebviewUri(this._qtProfilerDistDirUri)
         .toString()
@@ -62,6 +68,14 @@ export class QtProfilerController {
   };
 
   private readonly _onReadTraceData = (cmd: Command) => {
+    if (this._doc.isFolder) {
+      this._reply(cmd, {
+        filePath: this._doc.tracePath,
+        files: this._doc.readFolder()
+      });
+      return;
+    }
+
     const pathAbs = this._doc.uri.fsPath;
 
     this._reply(cmd, {

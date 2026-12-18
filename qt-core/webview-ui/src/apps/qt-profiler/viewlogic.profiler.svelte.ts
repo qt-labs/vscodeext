@@ -9,11 +9,20 @@ import {
   type ProfilerConfig
 } from './types';
 
-export async function loadProfiler(trace: TraceData, c: ProfilerConfig) {
+export async function loadProfiler(
+  trace: TraceData,
+  traceFiles: {
+    path: string,
+    bytes: Uint8Array
+  }[],
+  c: ProfilerConfig
+) {
   c.log('Loading application', { dist: c.distUri });
 
   const w = window as unknown as QtWasmWindow;
   const fileToLoad = `/traces/${trace.fileName}`;
+  const tracePath = `/traces/foldertraces`;
+
   await loadScript(`${c.distUri}/qtloader.js`);
   await loadScript(`${c.distUri}/qtprofiler.js`);
 
@@ -31,7 +40,24 @@ export async function loadProfiler(trace: TraceData, c: ProfilerConfig) {
     locateFile: (p) => `${c.distUri}/${p}`,
     preRun: [module => {
       module.FS.mkdir('/traces');
-      module.FS.writeFile(fileToLoad, trace.bytes);
+
+      if (traceFiles.length === 0) {
+       module.FS.writeFile(fileToLoad, trace.bytes);
+       return;
+      }
+
+      // A trace folder: recreate it, subfolders included, and open the folder.
+      module.FS.mkdir(tracePath);
+
+      for (const f of traceFiles) {
+        const parts = f.path.split('/');
+        let dir = tracePath;
+        for (const part of parts.slice(0, -1)) {
+          dir = `${dir}/${part}`;
+          try { module.FS.mkdir(dir); } catch { /* exists */ }
+        }
+        module.FS.writeFile(`${tracePath}/${f.path}`, f.bytes);
+      }
     }]
   });
 }

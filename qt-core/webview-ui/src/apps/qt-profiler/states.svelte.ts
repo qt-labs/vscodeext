@@ -11,7 +11,13 @@ export const data = $state({
     bytes: new Uint8Array(),
   } as TraceData,
 
+  traceFiles: [] as {
+    path: string,
+    bytes: Uint8Array
+  }[],
+
   config: {
+    isFolder: false,
     profilerDistUri: ''
   }
 });

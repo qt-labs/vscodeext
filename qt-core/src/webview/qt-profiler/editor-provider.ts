@@ -4,6 +4,8 @@
 import {
   Uri,
   window,
+  commands,
+  ViewColumn,
   WebviewPanel as Panel,
   ExtensionContext as Context,
   CancellationToken as Token,
@@ -16,6 +18,7 @@ import { setupWebApp, exposeDirs } from '@/webview/utils';
 import { EXTENSION_ID } from '@/constants';
 import { QtProfilerDoc as Doc } from './doc';
 import { QtProfilerController as Controller } from './controller';
+import * as texts from '@/texts';
 
 export function addQtProfilerSupport(context: Context) {
   const type = `${EXTENSION_ID}.qtProfiler`;
@@ -25,7 +28,11 @@ export function addQtProfilerSupport(context: Context) {
     provider,
     window.registerCustomEditorProvider(type, provider, {
       webviewOptions: { retainContextWhenHidden: true }
-    })
+    }),
+    commands.registerCommand(
+      `${EXTENSION_ID}.openQmlTraceFolder`,
+      async (uri?: Uri) => provider.openFolder(uri)
+    )
   );
 }
 
@@ -47,6 +54,49 @@ class QtProfilerEditorProvider implements EditorProvider<Doc> {
   public async resolveCustomEditor(doc: Doc, panel: Panel, token: Token) {
     void token;
 
+    // Not CTF after all: show the file as the text it is.
+    if (doc.isMetadataFile && !doc.isCtfMetadata()) {
+      panel.dispose();
+      await commands.executeCommand('vscode.openWith', doc.uri, 'default');
+      return;
+    }
+
+    this._setup(doc, panel);
+  }
+
+  // A custom editor cannot be opened on a directory, so a trace folder gets
+  // a plain webview panel that runs the same app.
+  public async openFolder(uri?: Uri) {
+    let folder = uri;
+    if (!folder) {
+      const picked = await window.showOpenDialog({
+        canSelectMany: false,
+        canSelectFiles: false,
+        canSelectFolders: true,
+        openLabel: texts.qtProfiler.folderSelectTitle
+      });
+      folder = picked?.[0];
+    }
+    if (!folder) {
+      return;
+    }
+
+    const doc = new Doc(folder);
+    if (!doc.isFolder) {
+      void window.showErrorMessage(`${folder.fsPath} is not a folder`);
+      return;
+    }
+
+    const panel = window.createWebviewPanel(
+      `${EXTENSION_ID}.qmlTraceFolder`,
+      path.basename(folder.fsPath),
+      ViewColumn.Active,
+      { enableScripts: true, retainContextWhenHidden: true }
+    );
+    this._setup(doc, panel);
+  }
+
+  private _setup(doc: Doc, panel: Panel) {
     const qtProfilerDistUri = Uri.file(
       path.join(this._context.extensionPath, 'res/others/qtprofiler')
     );
@@ -62,6 +112,6 @@ class QtProfilerEditorProvider implements EditorProvider<Doc> {
       this._controllers.delete(panel);
     });
 
-    return Promise.resolve();
+    // return Promise.resolve();
   }
 }
