@@ -7,7 +7,7 @@ import {
   CoreKey,
   QchService,
   QchDirHandle,
-  QchKeywordFilter,
+  QchIndexQuery,
   QtWorkspaceConfigMessage
 } from 'qt-lib';
 import { coreAPI } from '@/extension';
@@ -76,12 +76,12 @@ class QchDirHandleImpl implements QchDirHandle {
     private readonly _service: QchServiceImpl
   ) {}
 
-  public async findIndexByKeyword(keyword: string, filter?: QchKeywordFilter) {
+  public async findIndex(query: QchIndexQuery, limit?: number) {
     try {
       const reader = await this._service.readerOf(this.rootDir);
-      return reader.findIndexByKeyword(keyword, filter);
+      return reader.findIndex(query, limit);
     } catch {
-      return undefined;
+      return [];
     }
   }
 }
