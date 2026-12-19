@@ -130,6 +130,11 @@
         "command": "qt-core.openQtHelp",
         "title": "%qt-core.command.openQtHelp.title%",
         "category": "Qt"
+      },
+      {
+        "command": "qt-core.openQmlTraceFolder",
+        "title": "%qt-core.command.openQmlTraceFolder.title%",
+        "category": "Qt"
       }
     ],
     "customEditors": [
@@ -150,6 +155,9 @@
         "selector": [
           {
             "filenamePattern": "*.{qtd,qzt}"
+          },
+          {
+            "filenamePattern": "metadata"
           }
         ]
       },
@@ -409,6 +417,13 @@
         {
           "command": "qt-core.openInWidgetsDesigner",
           "when": "editorLangId == qt-ui"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "qt-core.openQmlTraceFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@100"
         }
       ]
     }

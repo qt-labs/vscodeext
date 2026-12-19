@@ -15,5 +15,6 @@
   "qt-core.command.openExamplesBrowser.title": "Open Qt examples",
   "qt-core.command.openCoursesBrowser.title": "Open Qt Academy courses",
   "qt-core.command.openWelcomePage.title": "Welcome",
-  "qt-core.command.openQtHelp.title": "Open Qt help"
+  "qt-core.command.openQtHelp.title": "Open Qt help",
+  "qt-core.command.openQmlTraceFolder.title": "Open QML Profiler trace folder"
 }

@@ -3,7 +3,14 @@
 
 export type QtProfilerCommandReply =
   | { status: 'done' }
-  | { profilerDistUri: string }
+  | {
+      isFolder: boolean;
+      profilerDistUri: string;
+    }
+  | {
+      filePath: string;
+      files: { path: string; bytes: Uint8Array }[];
+    }
   | {
       filePath: string;
       fileName: string;

@@ -40,7 +40,8 @@ export const uiFile = {
 };
 
 export const qtProfiler = {
-  tabText: 'Qt Profiler'
+  tabText: 'Qt Profiler',
+  folderSelectTitle: 'Select directory'
 };
 
 export const qrcEditor = {
