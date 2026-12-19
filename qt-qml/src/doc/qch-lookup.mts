@@ -6,7 +6,7 @@ import * as path from 'path';
 import {
   fsFile,
   getCoreApi,
-  QchKeywordFilter,
+  type QchIndexQuery,
   type QchDirHandle,
   type QchIndexEntry
 } from 'qt-lib';
@@ -50,7 +50,7 @@ class QchLookup {
         );
 
       case 'qt-enum':
-        return await this._findQch(`Qt::${this._topic.name}`);
+        return await this._findQch({ keyword: `Qt::${this._topic.name}` });
 
       default:
         return undefined;
@@ -62,7 +62,8 @@ class QchLookup {
 
     for (let n = parts.length; n > 0; n--) {
       const keyword = parts.slice(0, n).join('.');
-      const found = await this._findQch(keyword, {
+      const found = await this._findQch({
+        keyword,
         fileNameLike: '%-qmlmodule.html'
       });
 
@@ -75,7 +76,8 @@ class QchLookup {
   }
 
   private async _findTypePage(name: string) {
-    return this._findQch(name, {
+    return this._findQch({
+      keyword: name,
       fileNameLike: 'qml-%',
       anchor: 'none'
     });
@@ -124,15 +126,16 @@ class QchLookup {
   }
 
   private async _findPageTitle(keyword: string, filePathRel: string) {
-    const found = await this._findQch(keyword, {
+    const found = await this._findQch({
+      keyword,
       fileNameLike: path.basename(filePathRel)
     });
 
     return found?.title ?? '';
   }
 
-  private async _findQch(keyword: string, filter?: QchKeywordFilter) {
-    return await this._qch.findIndexByKeyword(keyword, filter);
+  private async _findQch(query: QchIndexQuery) {
+    return (await this._qch.findIndex(query, 1))[0];
   }
 }
 

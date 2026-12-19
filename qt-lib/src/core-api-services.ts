@@ -11,7 +11,8 @@ export interface CoreApiServices {
 }
 
 // qch
-export interface QchKeywordFilter {
+export interface QchIndexQuery {
+  keyword?: string;
   fileNameLike?: string; // SQL LIKE pattern, e.g. 'qml-%'
   anchor?: 'any' | 'none'; // 'none': the page itself, not a section
 }
@@ -19,10 +20,7 @@ export interface QchKeywordFilter {
 export interface QchDirHandle {
   readonly rootDir: string;
 
-  findIndexByKeyword(
-    keyword: string,
-    filter?: QchKeywordFilter
-  ): Promise<QchIndexEntry | undefined>;
+  findIndex(query: QchIndexQuery, limit?: number): Promise<QchIndexEntry[]>;
 }
 
 export interface QchService {

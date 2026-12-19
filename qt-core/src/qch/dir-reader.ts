@@ -3,7 +3,7 @@
 
 import { SqlJsStatic, ParamsObject } from 'sql.js';
 
-import { createLogger, fsDir, QchKeywordFilter } from 'qt-lib';
+import { createLogger, fsDir, QchIndexEntry, QchIndexQuery } from 'qt-lib';
 import { QchFileReader } from './file-reader';
 
 const logger = createLogger('qch-dir');
@@ -46,7 +46,7 @@ export class QchDirReader {
     return this._readers.flatMap((r) => r.readIndexes());
   }
 
-  public findIndexByKeyword(keyword: string, filter?: QchKeywordFilter) {
+  public findIndex(query: QchIndexQuery, limit?: number) {
     const conds: string[] = [];
     const params: ParamsObject = {};
 
@@ -57,27 +57,34 @@ export class QchDirReader {
       }
     }
 
-    const anchor = filter?.anchor === 'none' ? '' : undefined;
+    const anchor = query.anchor === 'none' ? '' : undefined;
 
-    add('Name = :name', ':name', keyword);
+    add('Name = :name', ':name', query.keyword);
     add('Anchor = :anchor', ':anchor', anchor);
-    add('FileName LIKE :fileNameLike', ':fileNameLike', filter?.fileNameLike);
+    add('FileName LIKE :fileNameLike', ':fileNameLike', query.fileNameLike);
 
-    const table = 'IndexDetailView';
-    const query = `
-      SELECT *
-        FROM ${table}
-        WHERE ${conds.join(' AND ')}
-      LIMIT 1
-    `;
-
-    for (const r of this._readers) {
-      const hit = r.readIndexesFrom(query, params)[0];
-      if (hit) {
-        return hit;
-      }
+    if (conds.length === 0) {
+      return [];
     }
 
-    return undefined;
+    const all: QchIndexEntry[] = [];
+    for (const r of this._readers) {
+      const remaining = limit === undefined ? undefined : limit - all.length;
+      if (remaining !== undefined && remaining <= 0) {
+        break;
+      }
+
+      const table = 'IndexDetailView';
+      const sql = `
+        SELECT *
+          FROM ${table}
+          WHERE ${conds.join(' AND ')}
+        ${remaining === undefined ? '' : `LIMIT ${String(remaining)}`}
+      `;
+
+      all.push(...r.readIndexesFrom(sql, params));
+    }
+
+    return all;
   }
 }
