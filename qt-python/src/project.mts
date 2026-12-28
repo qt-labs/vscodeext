@@ -14,10 +14,14 @@ import {
   ConfigType,
   QtWorkspaceConfigMessage,
   CoreKey,
+  QtProjectEvidence,
+  QtProjectKind,
   QtWorkspaceFeatures,
-  pythonSettings
+  pythonSettings,
+  telemetry
 } from 'qt-lib';
 import { PySideEnv } from './env.mjs';
+import { findPySideInProjectFiles } from './pyside-usage.js';
 import { PySideProjectInfo } from './types.js';
 import { pyApi, coreApi } from './extension.mjs';
 import * as texts from '@/texts.js';
@@ -82,6 +86,7 @@ export class PySideProject implements Project {
     });
 
     void vscode.commands.executeCommand(consts.COMMAND_RESTART_QMLLS);
+    void this._reportQtProject();
   }
 
   public async refreshInfo() {
@@ -99,6 +104,26 @@ export class PySideProject implements Project {
     value.projectTypes.pyside = this.isValid();
 
     this._setCoreAndNotify(key, value);
+  }
+
+  /**
+   * Report that the project uses Qt: its project files name PySide, or the
+   * selected interpreter has PySide6 installed.
+   */
+  private async _reportQtProject() {
+    if (!telemetry.wantsQtProjectDetection(this._folder)) {
+      return;
+    }
+    const evidence =
+      (await findPySideInProjectFiles(this._folder.uri.fsPath)) ??
+      (this._pySideVersion ? QtProjectEvidence.Interpreter : undefined);
+    if (evidence) {
+      telemetry.sendQtProjectDetected(
+        this._folder,
+        QtProjectKind.Python,
+        evidence
+      );
+    }
   }
 
   public static create = async (folder: Folder, context: Context) => {

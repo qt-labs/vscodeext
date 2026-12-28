@@ -16,6 +16,7 @@ await runEsbuild({
     './test/suite/extension.test.mts',
     './test/suite/commands.test.mts',
     './test/suite/mingw.test.mts',
+    './test/suite/telemetry.test.mts',
     './test/suite/project-config-generator.test.mts'
   ]
 });

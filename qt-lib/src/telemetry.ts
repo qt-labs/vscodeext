@@ -15,9 +15,36 @@ type Measures = TelemetryEventMeasurements;
 const globalConnectionString =
   'InstrumentationKey=09d5f9a1-0532-4146-b158-a653220b28b6;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=8758b8d8-22d0-459d-b1b4-1689a3a350d5';
 
+/**
+ * The kind of Qt project that was confirmed in a workspace folder. qt-core
+ * reports `Ui`, the other kinds come from the extension of the same name.
+ */
+export enum QtProjectKind {
+  Cpp = 'cpp',
+  Python = 'python',
+  CSharp = 'csharp',
+  Qml = 'qml',
+  Ui = 'ui'
+}
+
+/**
+ * What confirmed that a workspace folder uses Qt. The values are sent as
+ * they are, so they must never carry paths, names or other data of the user.
+ */
+export enum QtProjectEvidence {
+  CMakeCodeModel = 'cmakeCodeModel',
+  CMakeLists = 'cmakeLists',
+  PyProject = 'pyproject',
+  Requirements = 'requirements',
+  Interpreter = 'interpreter',
+  PackageReference = 'packageReference',
+  QtFiles = 'qtFiles'
+}
+
 class Telemetry {
   private _reporter: TelemetryReporter | undefined;
   private _context: vscode.ExtensionContext | undefined;
+  private readonly _qtProjectFolders = new Set<string>();
 
   public activate(context: vscode.ExtensionContext, connectionString?: string) {
     this._reporter = new TelemetryReporter(
@@ -48,6 +75,57 @@ class Telemetry {
 
   public sendEvent(name: string, p?: Props, m?: Measures) {
     this._report('event', name, p, m);
+  }
+
+  /**
+   * Whether it is worth looking for Qt in a workspace folder: telemetry is on
+   * and the folder was not reported in this session yet.
+   */
+  public wantsQtProjectDetection(folder: vscode.WorkspaceFolder) {
+    return (
+      vscode.env.isTelemetryEnabled &&
+      !this._qtProjectFolders.has(folder.uri.toString())
+    );
+  }
+
+  /**
+   * Report that the project in a workspace folder uses Qt. Sent at most once
+   * per session and workspace folder, so the first evidence wins.
+   */
+  public sendQtProjectDetected(
+    folder: vscode.WorkspaceFolder,
+    kind: QtProjectKind,
+    evidence: QtProjectEvidence
+  ) {
+    const key = folder.uri.toString();
+    if (this._qtProjectFolders.has(key)) {
+      return;
+    }
+    this._qtProjectFolders.add(key);
+    this.sendEvent('qtProjectDetected', { kind, evidence });
+  }
+
+  /**
+   * Report that the project in a workspace folder uses Qt if the folder
+   * contains a file that matches the glob pattern. For file types that only
+   * Qt uses.
+   */
+  public async sendQtProjectDetectedByFiles(
+    folder: vscode.WorkspaceFolder,
+    kind: QtProjectKind,
+    pattern: string
+  ) {
+    if (!this.wantsQtProjectDetection(folder)) {
+      return;
+    }
+    const files = await vscode.workspace.findFiles(
+      new vscode.RelativePattern(folder, pattern),
+      undefined,
+      1
+    );
+    if (files.length > 0) {
+      this.sendQtProjectDetected(folder, kind, QtProjectEvidence.QtFiles);
+    }
   }
 
   public sendRawEvent(name: string, p?: Props, m?: Measures) {

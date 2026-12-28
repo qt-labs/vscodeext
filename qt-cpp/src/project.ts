@@ -15,6 +15,8 @@ import {
   createLogger,
   findQtPathsInInstallationPath,
   host,
+  QtProjectEvidence,
+  QtProjectKind,
   QtWorkspaceConfigMessage,
   QtWorkspaceFeatures,
   searchForQtPathsInVCPKG,
@@ -31,7 +33,7 @@ import {
 import { analyzeKit, Kit as CMakeKit } from '@/kit-manager';
 import * as cmakeFileApi from '@/cmake-file-api';
 import { QtVersionFromKit, isValidAndString } from '@/util/util';
-import { hasCMakeSources } from '@/util/cmake-sources';
+import { cmakeListsUseQt, hasCMakeSources } from '@/util/cmake-sources';
 
 const logger = createLogger('project');
 
@@ -121,6 +123,7 @@ export class CppProject implements Project {
 
     this._disposables.push(onCodeModelChangedHandler);
     this._disposables.push(onSelectedConfigurationChangedHandler);
+    void this.reportQtInCMakeLists();
   }
   private async onCodeModelChanged() {
     if (!this._cmakeProject) {
@@ -140,6 +143,8 @@ export class CppProject implements Project {
     // Obtain used Qt modules if telemetry is enabled
     if (vscode.env.isTelemetryEnabled) {
       await this.obtainUsedQtModules();
+      // Fall back to CMakeLists.txt where the code model shows no Qt.
+      await this.reportQtInCMakeLists();
     }
   }
   private async onSelectedConfigurationChanged(
@@ -412,6 +417,11 @@ export class CppProject implements Project {
         telemetry.sendConfig('CppProjectUsedQtModules', {
           qtmodules: qtModules.join(',')
         });
+        telemetry.sendQtProjectDetected(
+          this.folder,
+          QtProjectKind.Cpp,
+          QtProjectEvidence.CMakeCodeModel
+        );
       }
 
       const prevModules = this.getStateManager().getModules();
@@ -434,6 +444,30 @@ export class CppProject implements Project {
     }
     if (changed) {
       await this.CleanupTargetsForTelemetry(targets);
+    }
+  }
+  /**
+   * Report that the project uses Qt if its CMakeLists.txt files show it.
+   * This covers the projects that the code model does not: the ones that
+   * CMake Tools has not configured yet or cannot configure.
+   */
+  private async reportQtInCMakeLists() {
+    if (
+      !telemetry.wantsQtProjectDetection(this.folder) ||
+      !this.hasCMakeSources()
+    ) {
+      return;
+    }
+    const usesQt = await cmakeListsUseQt(
+      this.folder.uri.fsPath,
+      this.getConfiguredSourceDirectory()
+    );
+    if (usesQt) {
+      telemetry.sendQtProjectDetected(
+        this.folder,
+        QtProjectKind.Cpp,
+        QtProjectEvidence.CMakeLists
+      );
     }
   }
   private async CleanupTargetsForTelemetry(targets: string[]) {
@@ -760,16 +794,24 @@ export class CppProject implements Project {
       return true;
     }
     const config = vscode.workspace.getConfiguration('cmake', this.folder.uri);
-    // Only an explicit setting counts, the default disables auto-detection.
-    const sourceDirectory = config.inspect<string | string[]>(
-      'sourceDirectory'
-    );
     return hasCMakeSources(
       this.folder.uri.fsPath,
-      sourceDirectory?.workspaceFolderValue ??
-        sourceDirectory?.workspaceValue ??
-        sourceDirectory?.globalValue,
+      this.getConfiguredSourceDirectory(),
       config.get<boolean>('autoDetectSourceDirectory', true)
+    );
+  }
+  /**
+   * The explicitly set `cmake.sourceDirectory`. The default does not count,
+   * it disables the auto-detection.
+   */
+  private getConfiguredSourceDirectory() {
+    const sourceDirectory = vscode.workspace
+      .getConfiguration('cmake', this.folder.uri)
+      .inspect<string | string[]>('sourceDirectory');
+    return (
+      sourceDirectory?.workspaceFolderValue ??
+      sourceDirectory?.workspaceValue ??
+      sourceDirectory?.globalValue
     );
   }
   /**

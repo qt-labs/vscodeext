@@ -12,6 +12,8 @@ import {
   getPySideApi,
   PySideProject,
   getQtBridgeCSharpApi,
+  QtProjectKind,
+  telemetry,
   type QtBridgeCSharpAPI,
   type QtBridgeMetadataChangeEvent,
   type QtBridgeProject
@@ -27,6 +29,8 @@ import { coreAPI, updatePreviewLaunchContext } from '@/extension.mjs';
 import { QmllsOperationQueue, QmllsOperationType } from '@/qmlls-queue.mjs';
 
 const logger = createLogger('project');
+// The files of the workspaceContains activation events in package.json.
+const QML_FILES = '**/*.{qml,qmlproject,qtd,qzt}';
 let qtBridgeApi: QtBridgeCSharpAPI | undefined;
 
 export function getQtBridgeProjectForUri(uri: vscode.Uri) {
@@ -105,6 +109,13 @@ export class QMLProjectManager extends ProjectManager<QMLProject> {
 
   async initializeProject(project: QMLProject) {
     logger.info('Initializing project:', project.folder.uri.fsPath);
+    // Being active is no evidence for Qt: qt-python activates this extension
+    // in every Python project when it restarts qmlls.
+    void telemetry.sendQtProjectDetectedByFiles(
+      project.folder,
+      QtProjectKind.Qml,
+      QML_FILES
+    );
     project.getConfigValues();
     project.refreshQtBridgeProject();
     project.updateQmllsParams();
