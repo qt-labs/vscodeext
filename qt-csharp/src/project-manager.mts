@@ -7,7 +7,10 @@ import {
   CoreKey,
   createLogger,
   getCoreApi,
+  QtProjectEvidence,
+  QtProjectKind,
   resolveConfiguration,
+  telemetry,
   type CoreAPI,
   type QtBridgeMetadataChangeEvent,
   type QtBridgeProject,
@@ -312,6 +315,13 @@ export class QtBridgeProjectManager implements vscode.Disposable {
     }
 
     this.warnAboutMissingBuildQt(folder, inspectedProjects);
+    if (inspectedProjects.some((info) => info?.packageId !== undefined)) {
+      telemetry.sendQtProjectDetected(
+        folder,
+        QtProjectKind.CSharp,
+        QtProjectEvidence.PackageReference
+      );
+    }
 
     const currentProjects = this.getProjectsForFolder(folder);
     logger.info(

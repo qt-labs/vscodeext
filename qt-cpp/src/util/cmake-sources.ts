@@ -57,6 +57,29 @@ function hasNestedCMakeLists(dir: string, depth: number): boolean {
 }
 
 /**
+ * The configured `cmake.sourceDirectory` entries with the workspace folder
+ * variables resolved. Entries with other variables keep them.
+ */
+function resolveSourceDirectories(
+  folderPath: string,
+  sourceDirectory: string | string[] | undefined
+) {
+  const variables: Record<string, string> = {
+    workspaceFolder: folderPath,
+    workspaceRoot: folderPath,
+    workspaceFolderBasename: path.basename(folderPath)
+  };
+  return (Array.isArray(sourceDirectory) ? sourceDirectory : [sourceDirectory])
+    .filter((dir): dir is string => !!dir?.trim())
+    .map((dir) =>
+      dir.replace(
+        /\$\{(\w+)\}/g,
+        (match, name: string) => variables[name] ?? match
+      )
+    );
+}
+
+/**
  * Whether a workspace folder contains CMake sources.
  *
  * `sourceDirectory` is the explicitly configured `cmake.sourceDirectory`, or
@@ -70,30 +93,97 @@ export function hasCMakeSources(
   sourceDirectory: string | string[] | undefined,
   autoDetect = true
 ) {
-  const sourceDirectories = (
-    Array.isArray(sourceDirectory) ? sourceDirectory : [sourceDirectory]
-  ).filter((dir): dir is string => !!dir?.trim());
+  const sourceDirectories = resolveSourceDirectories(
+    folderPath,
+    sourceDirectory
+  );
   if (sourceDirectories.length === 0) {
     return (
       fs.existsSync(path.join(folderPath, 'CMakeLists.txt')) ||
       (autoDetect && hasNestedCMakeLists(folderPath, 0))
     );
   }
-  const variables: Record<string, string> = {
-    workspaceFolder: folderPath,
-    workspaceRoot: folderPath,
-    workspaceFolderBasename: path.basename(folderPath)
-  };
-  return sourceDirectories.some((dir) => {
-    const resolved = dir.replace(
-      /\$\{(\w+)\}/g,
-      (match, name: string) => variables[name] ?? match
-    );
-    if (resolved.includes('${')) {
-      return true;
+  return sourceDirectories.some(
+    (dir) =>
+      dir.includes('${') ||
+      fs.existsSync(path.join(path.resolve(folderPath, dir), 'CMakeLists.txt'))
+  );
+}
+
+// Bracket comments and line comments.
+const CMAKE_COMMENTS = /#\[(=*)\[[\s\S]*?\]\1\]|#.*$/gm;
+const QT_USAGE_PATTERNS = [
+  // find_package(Qt6 ...), find_package(Qt5Widgets ...) and
+  // find_package(QT NAMES Qt6 Qt5 ...)
+  /\bfind_package\s*\(\s*(Qt[56]\w*|QT\s+NAMES\s+Qt[56])\b/i,
+  // qt_add_executable(...), qt6_add_qml_module(...) and the like
+  /\bqt[56]?_(add_\w+|standard_project_setup)\s*\(/i
+];
+
+/**
+ * Whether CMake code uses Qt: it looks for Qt 5 or Qt 6 with find_package,
+ * or it calls a Qt CMake command like qt_add_executable.
+ */
+export function cmakeCodeUsesQt(code: string) {
+  const withoutComments = code.replace(CMAKE_COMMENTS, '');
+  return QT_USAGE_PATTERNS.some((pattern) => pattern.test(withoutComments));
+}
+
+// The CMakeLists.txt files of a directory and its subdirectories, within the
+// limits of the nested scan above.
+async function* findCMakeLists(dir: string, depth = 0): AsyncGenerator<string> {
+  let entries: fs.Dirent[];
+  try {
+    entries = await fs.promises.readdir(dir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (entry.name.toLowerCase() === 'cmakelists.txt') {
+      yield path.join(dir, entry.name);
     }
-    return fs.existsSync(
-      path.join(path.resolve(folderPath, resolved), 'CMakeLists.txt')
-    );
-  });
+  }
+  if (depth >= NESTED_SCAN_MAX_DEPTH) {
+    return;
+  }
+  for (const entry of entries) {
+    if (
+      entry.isDirectory() &&
+      !NESTED_SCAN_EXCLUDED_DIRS.has(entry.name.toLowerCase())
+    ) {
+      yield* findCMakeLists(path.join(dir, entry.name), depth + 1);
+    }
+  }
+}
+
+/**
+ * Whether the CMakeLists.txt files of a workspace folder use Qt.
+ *
+ * Looks into the source directories that `hasCMakeSources` checks and into
+ * their subdirectories. Source directories that cannot be resolved here are
+ * skipped.
+ */
+export async function cmakeListsUseQt(
+  folderPath: string,
+  sourceDirectory: string | string[] | undefined
+) {
+  const configured = resolveSourceDirectories(folderPath, sourceDirectory);
+  const roots =
+    configured.length === 0
+      ? [folderPath]
+      : configured
+          .filter((dir) => !dir.includes('${'))
+          .map((dir) => path.resolve(folderPath, dir));
+  for (const root of roots) {
+    for await (const file of findCMakeLists(root)) {
+      try {
+        if (cmakeCodeUsesQt(await fs.promises.readFile(file, 'utf8'))) {
+          return true;
+        }
+      } catch {
+        // An unreadable file is no evidence.
+      }
+    }
+  }
+  return false;
 }

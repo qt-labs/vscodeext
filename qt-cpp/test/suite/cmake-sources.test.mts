@@ -6,7 +6,11 @@ import * as os from 'os';
 import * as path from 'path';
 import { expect } from 'chai';
 
-import { hasCMakeSources } from '@/util/cmake-sources.js';
+import {
+  cmakeCodeUsesQt,
+  cmakeListsUseQt,
+  hasCMakeSources
+} from '@/util/cmake-sources.js';
 
 describe('hasCMakeSources', () => {
   let folder: string;
@@ -60,5 +64,112 @@ describe('hasCMakeSources', () => {
 
   it('keeps folders with unresolvable source directories', () => {
     expect(hasCMakeSources(folder, '${env:SOURCE_DIR}')).to.equal(true);
+  });
+});
+
+describe('cmakeCodeUsesQt', () => {
+  it('detects find_package for Qt 5 and Qt 6', () => {
+    for (const code of [
+      'find_package(Qt6 REQUIRED COMPONENTS Core Quick)',
+      'find_package(Qt5 COMPONENTS Widgets REQUIRED)',
+      'find_package(Qt5Widgets REQUIRED)',
+      'find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)',
+      'FIND_PACKAGE (\n  Qt6\n  REQUIRED\n)'
+    ]) {
+      expect(cmakeCodeUsesQt(code), code).to.equal(true);
+    }
+  });
+
+  it('detects the Qt CMake commands', () => {
+    for (const code of [
+      'qt_add_executable(app main.cpp)',
+      'qt6_add_executable(app main.cpp)',
+      'qt_add_qml_module(app URI App QML_FILES Main.qml)',
+      'qt5_add_resources(SOURCES app.qrc)',
+      'qt_standard_project_setup()'
+    ]) {
+      expect(cmakeCodeUsesQt(code), code).to.equal(true);
+    }
+  });
+
+  it('ignores CMake code without Qt', () => {
+    for (const code of [
+      'project(app LANGUAGES CXX)\nadd_executable(app main.cpp)',
+      'find_package(Boost REQUIRED)',
+      'find_package(Qt4 REQUIRED)',
+      'find_package(QtAwesome REQUIRED)',
+      'my_qt_add_executable(app main.cpp)'
+    ]) {
+      expect(cmakeCodeUsesQt(code), code).to.equal(false);
+    }
+  });
+
+  it('ignores comments', () => {
+    for (const code of [
+      '# find_package(Qt6 REQUIRED)',
+      'add_executable(app main.cpp) # qt_add_executable(app main.cpp)',
+      '#[[\nfind_package(Qt6 REQUIRED)\n]]',
+      '#[==[\nqt_add_executable(app main.cpp)\n]==]'
+    ]) {
+      expect(cmakeCodeUsesQt(code), code).to.equal(false);
+    }
+  });
+});
+
+describe('cmakeListsUseQt', () => {
+  const qt = 'find_package(Qt6 REQUIRED COMPONENTS Core)';
+  const noQt = 'project(app LANGUAGES CXX)';
+  let folder: string;
+
+  function addCMakeLists(dir: string, code: string) {
+    fs.mkdirSync(path.join(folder, dir), { recursive: true });
+    fs.writeFileSync(path.join(folder, dir, 'CMakeLists.txt'), code);
+  }
+
+  beforeEach(() => {
+    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-cpp-cmake-qt-'));
+  });
+
+  afterEach(() => {
+    fs.rmSync(folder, { recursive: true, force: true });
+  });
+
+  it('detects Qt in the CMakeLists.txt of the workspace folder', async () => {
+    addCMakeLists('.', qt);
+    expect(await cmakeListsUseQt(folder, undefined)).to.equal(true);
+  });
+
+  it('detects Qt in the CMakeLists.txt of a subdirectory', async () => {
+    addCMakeLists('.', 'add_subdirectory(src)');
+    addCMakeLists(path.join('src', 'app'), qt);
+    expect(await cmakeListsUseQt(folder, undefined)).to.equal(true);
+  });
+
+  it('does not detect Qt in projects without Qt', async () => {
+    addCMakeLists('.', noQt);
+    addCMakeLists('src', noQt);
+    expect(await cmakeListsUseQt(folder, undefined)).to.equal(false);
+  });
+
+  it('does not detect Qt in folders without CMake sources', async () => {
+    expect(await cmakeListsUseQt(folder, undefined)).to.equal(false);
+  });
+
+  it('ignores the CMake projects of other builds', async () => {
+    addCMakeLists('.', noQt);
+    addCMakeLists(path.join('build', '_deps', 'qtkeychain-src'), qt);
+    addCMakeLists(path.join('third_party', 'qtlib'), qt);
+    expect(await cmakeListsUseQt(folder, undefined)).to.equal(false);
+  });
+
+  it('looks into the configured source directories only', async () => {
+    addCMakeLists('app', qt);
+    addCMakeLists('tools', noQt);
+    expect(await cmakeListsUseQt(folder, '${workspaceFolder}/app')).to.equal(
+      true
+    );
+    expect(await cmakeListsUseQt(folder, ['tools', 'app'])).to.equal(true);
+    expect(await cmakeListsUseQt(folder, 'tools')).to.equal(false);
+    expect(await cmakeListsUseQt(folder, '${env:SOURCE_DIR}')).to.equal(false);
   });
 });

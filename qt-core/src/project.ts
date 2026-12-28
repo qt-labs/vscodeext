@@ -9,6 +9,7 @@ import {
   createLogger,
   CoreKey,
   QtAdditionalPath,
+  QtProjectKind,
   compareQtAdditionalPath,
   telemetry,
   resolveConfiguration,
@@ -28,6 +29,9 @@ import { warnAboutMissingQtPath } from '@/qtpaths';
 import { UiDesignerSession } from '@/ui-file/session';
 
 const logger = createLogger('project');
+// The files of the UI editor, see the workspaceContains activation event in
+// package.json.
+const UI_FILES = '**/*.ui';
 
 export async function createCoreProject(
   folder: vscode.WorkspaceFolder,
@@ -53,6 +57,13 @@ export class CoreProject implements Project {
 
     this._disposables.push(this._uiDesignerSession);
     this.watchWorkspaceFolderConfig(_folder);
+    // The other Qt extensions activate this one in every project they open,
+    // so only a folder with UI files counts as a Qt project.
+    void telemetry.sendQtProjectDetectedByFiles(
+      _folder,
+      QtProjectKind.Ui,
+      UI_FILES
+    );
   }
   set qtInstallationRoot(value: string) {
     this._qtInstallationRoot = value;

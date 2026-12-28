@@ -14,7 +14,11 @@ import {
   QtBridgeProjectSnapshot
 } from '@/project.mjs';
 import { QtBridgeProjectManager } from '@/project-manager.mjs';
-import { findDotNetPathEntry, type QtBridgeQmlMetadata } from 'qt-lib';
+import {
+  findDotNetPathEntry,
+  telemetry,
+  type QtBridgeQmlMetadata
+} from 'qt-lib';
 
 function normalizedPath(filePath: string | undefined) {
   return process.platform === 'win32' ? filePath?.toLowerCase() : filePath;
@@ -368,6 +372,66 @@ describe('Qt Bridge project discovery', () => {
       </Project>`);
 
     expect(project).to.be.undefined;
+  });
+
+  describe('qtProjectDetected telemetry', () => {
+    const sendEvent = telemetry.sendEvent;
+    let events: unknown[][];
+
+    beforeEach(() => {
+      events = [];
+      telemetry.sendEvent = (...args: unknown[]) => {
+        events.push(args);
+      };
+    });
+
+    afterEach(() => {
+      telemetry.sendEvent = sendEvent;
+    });
+
+    async function refreshFolderWith(projectXml: string) {
+      await fs.promises.writeFile(
+        path.join(testDirectory, 'Application.csproj'),
+        projectXml,
+        'utf8'
+      );
+      const manager = new QtBridgeProjectManager();
+      try {
+        await manager.refreshFolder(
+          {
+            uri: vscode.Uri.file(testDirectory),
+            name: 'workspace',
+            index: 0
+          },
+          false
+        );
+      } finally {
+        manager.dispose();
+      }
+    }
+
+    it('reports folders that reference the Qt Bridge package', async () => {
+      await refreshFolderWith(`
+        <Project Sdk="Microsoft.NET.Sdk">
+          <ItemGroup>
+            <PackageReference Include="QtGroup.Qt.Bridge.CSharp.win-x64"
+              Version="1.2.3" />
+          </ItemGroup>
+        </Project>`);
+
+      expect(events).to.deep.equal([
+        ['qtProjectDetected', { kind: 'csharp', evidence: 'packageReference' }]
+      ]);
+    });
+
+    it('does not report folders with unrelated C# projects', async () => {
+      await refreshFolderWith(`
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+        </Project>`);
+
+      expect(events).to.deep.equal([]);
+    });
   });
 
   it('keeps multiple projects and resolves the closest containing project', async () => {
